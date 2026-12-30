@@ -423,9 +423,10 @@ h2 {
     padding: 0 8px;
 }
 
+/* On the light panel, as the checklists of the other panes are */
 .mxcw-solow-taxa {
     height: 100%;
-    background-color: #184E62;
+    background-color: transparent;
     display: flex;
     flex-direction: column;
 }
@@ -1280,6 +1281,67 @@ body {
     line-height: 1.5;
     border-radius: 4px;
 }
+/* The holder of the checklist, by which a pane may fold it away once a taxon is chosen - see
+   bioreportr.storyPage.classes - takes no part in the layout, so that the checklist is sized and scrolls within the
+   filter panel as its direct child would */
+.mxcw-checklist-holder {
+    display: contents;
+}
+/* Folded once a taxon is chosen, on a pane folding its controls - see bioreportr.storyPage.classes - the filter panel is
+   only its header, a bar at the foot of the column, with its button to reset the filters, which unfolds them. The story
+   takes the rest of the column, its resize bar giving way, whatever height a drag of it had given the panel */
+.mxcw-folded-label {
+    display: none;
+}
+
+.mxcw-viz-folded .mxcw-folded-label {
+    display: inline;
+    flex: 1 1 auto;
+}
+
+.mxcw-viz-folded :is(.imerss-filters-toggle, .imerss-main-filters, .imerss-record-reporter, .mxcw-checklist-holder) {
+    display: none !important;
+}
+
+.mxcw-viz-folded .imerss-filter-panel,
+.imerss-container.mxcw-viz-folded {
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.mxcw-container:has(> .imerss-container.mxcw-viz-folded) > .resize-bar {
+    display: none;
+}
+
+.mxcw-container:has(> .imerss-container.mxcw-viz-folded) > .mxcw-content-holder {
+    flex: 1 1 auto !important;
+    height: auto !important;
+}
+
+.mxcw-checklist-holder.fl-hidden {
+    display: none;
+}
+/* Opened, the filters take the whole of the filter panel in place of the checklist, which returns once they are closed,
+   scrolling within it if they need more - the count of records keeping its line beneath them, so that each choice is
+   seen to take effect. Nothing of the panel runs beyond its foot, over the Download list bar beneath it, however many
+   filters a story has */
+.imerss-container .imerss-filter-panel {
+    overflow: hidden;
+}
+.imerss-container .imerss-filter-panel > #imerss-main-filters {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.imerss-container .imerss-filter-panel:not(.imerss-filters-collapsed) .imerss-checklist-holder {
+    display: none;
+}
+.imerss-container .imerss-filter-panel .imerss-checklist-holder {
+    flex: 1 1 auto;
+    min-height: 0;
+}
 .imerss-filter-panel {
     padding: 2px 6px;
 }
@@ -1304,7 +1366,8 @@ body {
 #imerss-main-filters > .imerss-filter:empty {
     display: none;
 }
-#imerss-main-filters > .imerss-filter {
+#imerss-main-filters > .imerss-filter,
+#imerss-main-filters > .imerss-taxon-attribute-filters > .imerss-filter {
 
 /* Each filter row runs the full width of the panel, and an autocomplete fills what its label leaves */
     display: grid;
@@ -1319,6 +1382,54 @@ body {
 }
 #imerss-main-filters > .imerss-status-filter {
     border-top: 0;
+}
+/* The filters of the records by attributes of their taxa are held together, but each is a row of the panel as any other
+   - see bioreportr-taxonAttributeFilter.vue */
+#imerss-main-filters > .imerss-taxon-attribute-filters {
+    display: contents;
+}
+/* A filter not shown on the pane shown, as the story's paneFilters says - see bioreportr.storyPage.hiddenFilterClasses */
+#imerss-main-filters.mxcw-hide-status > .imerss-status-filter,
+#imerss-main-filters.mxcw-hide-checklist > .imerss-checklist-status-filter,
+#imerss-main-filters.mxcw-hide-recorder > .imerss-collector-filter,
+#imerss-main-filters.mxcw-hide-locality > .imerss-locality-filter,
+#imerss-main-filters.mxcw-hide-time-period > .imerss-time-filter {
+    display: none;
+}
+/* Every filter of checkboxes - the status, checklist and attribute filters - sets its values as chips running across
+   its row and wrapping, as the status filter's, rather than one beneath another, so that the panel takes little height */
+#imerss-main-filters .imerss-filter-body.imerss-region-filter-rows {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+#imerss-main-filters :is(.imerss-checklist-status-filter, .imerss-taxon-attribute-filter) .imerss-filter-row {
+    flex: 0 0 auto;
+    width: auto;
+    align-items: center;
+    margin: 0;
+    padding: 2px 10px 2px 6px;
+    font-size: var(--story-data);
+    border: 1px solid #e5e7eb;
+    border-radius: 100px;
+}
+#imerss-main-filters .imerss-taxon-attribute-filter .imerss-filter-row.mxcw-filter-fixed {
+    padding: 2px 0;
+    border: 0;
+}
+/* In the narrow panel a filter of checkboxes sets its label above its chips, which then have the panel's whole width to
+   run across in a single line, rather than wrapping beside a column of labels - as does a story's slider of years, e.g.
+   the Saanich story's time period, whose track then has that width - the filters searched by name, e.g. the
+   recorder, keep their label beside their box, which needs no more than a line */
+#imerss-main-filters > :is(.imerss-status-filter, .imerss-checklist-status-filter, .imerss-time-filter),
+#imerss-main-filters > .imerss-taxon-attribute-filters > .imerss-taxon-attribute-filter {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3px;
+    padding: 5px 0;
+}
+#imerss-main-filters :is(.imerss-status-filter, .imerss-checklist-status-filter, .imerss-taxon-attribute-filter) .imerss-filter-row {
+    padding: 1px 8px 1px 4px;
 }
 #imerss-main-filters .imerss-filter-title {
     width: auto;
@@ -1819,36 +1930,11 @@ body {
     font-weight: 700;
 }
 
-/* The chosen taxon: its photo spans the column, keeping its proportions, and its name runs beneath as elsewhere */
+/* The chosen taxon, named above its tabs - its picture is in the panel of the taxon beneath the map */
 .mxcw-curation-taxon {
     display: flex;
     flex-direction: column;
     gap: 8px;
-}
-
-/* The photo fills its holder, whose width is capped instead of the photo's height, so that the link to iNaturalist,
-   placed in the holder's corner, always sits on the photo's corner */
-.mxcw-curation-photo .taxonDisplay-image-holder {
-    display: block;
-    max-width: calc(42vh * 4 / 3);
-    margin: 0 auto;
-    padding: 0;
-}
-
-.mxcw-curation-photo .taxonDisplay-iNat-extern {
-    right: 6px;
-    bottom: 6px;
-}
-
-.mxcw-curation-photo .imerss-photo {
-    width: 100%;
-    /* Not the 300px to which imerss-core.css confines a photo, which would leave the link beyond its edge */
-    max-width: none;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    border-radius: var(--data-table-radius, 8px);
-    background-size: cover;
-    background-position: center;
 }
 
 .mxcw-curation-taxon .mxcw-taxon-name {

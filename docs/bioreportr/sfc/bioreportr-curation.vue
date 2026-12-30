@@ -21,7 +21,8 @@ fluid.def("bioreportr.curation", {
     configFile: "../curation/config.json",
     // The history of the curatorial notes on each taxon from before the site's own curation, if the project has one
     historyFile: "{storyPage}.curationHistoryFile",
-    historyById: "$compute:bioreportr.curation.loadHistory({self}.historyFile)",
+    notesFile: "{storyPage}.curationNotesFile",
+    historyById: "$compute:bioreportr.curation.loadHistory({self}.historyFile, {self}.notesFile, {storyPage}.hiddenNoteKinds)",
     taxaFile: "../curation/taxa.csv",
     observationsFile: "../curation/observations.csv",
     claimStatusFile: "../curation/claimStatus.json",
@@ -962,14 +963,24 @@ bioreportr.curation.backends.memory.submitted = [];
 
 /**
  * Load the history of the curatorial notes on each taxon, as prepared by the project, e.g. by Saanich's
- * scripts/prepare_curation_history.R - a CSV file with a row for each taxon, keyed by its id.
+ * scripts/prepare_curation_history.R - a CSV file with a row for each taxon, keyed by its id - with the notes of the
+ * source given one by one, if the project has them, as the member `splitNotes` of each taxon's history, in the order written.
  * @param {String|null} historyFile - The file, relative to the story page, or null if the project has none
+ * @param {String|null} notesFile - The file of the notes one by one, each with the `id` of its taxon, its `seq`, `author`,
+ * `kind`, any `date` and `verdict`, and its `comment`, or null if the project has none
+ * @param {String[]} hiddenNoteKinds - The kinds of note left out
  * @return {Promise<Object<String, Object>>|Object<String, Object>} The history of each taxon, by taxon id
  */
-bioreportr.curation.loadHistory = function (historyFile) {
-    return historyFile ? hortis.csvReader.load(historyFile, {header: true, skipEmptyLines: true}).then(parsed => {
+bioreportr.curation.loadHistory = function (historyFile, notesFile, hiddenNoteKinds) {
+    const load = file => hortis.csvReader.load(file, {header: true, skipEmptyLines: true}).then(parsed => parsed?.data || []);
+    return historyFile ? Promise.all([load(historyFile), notesFile ? load(notesFile) : []]).then(([rows, notes]) => {
         const togo = {};
-        (parsed?.data || []).forEach(row => togo[row.id] = row);
+        // Every taxon's notes are given one by one once the project has the file, even if none are shown
+        rows.forEach(row => togo[row.id] = notesFile ? {...row, splitNotes: []} : row);
+        const hidden = new Set(fluid.makeArray(hiddenNoteKinds));
+        notes.filter(note => togo[note.id] && !hidden.has(note.kind))
+            .sort((a, b) => +a.seq - +b.seq)
+            .forEach(note => togo[note.id].splitNotes.push(note));
         return togo;
     }) : {};
 };

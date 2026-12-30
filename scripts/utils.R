@@ -209,8 +209,172 @@ run_js <- function(js_file, args = character(), ...) {
 }
 
 # The id by which the site knows a taxon of a checklist which didn't reach its ultimate list - its iNaturalist id, or
-# "name:" and its name where it has none - see scripts/prepare_curation_history.R and scripts/prepare_excluded_taxa.R
+# where its list gives none, that which scripts/prepare_set_aside_taxa.R assigned it by its name, if the project names
+# that assignment as setAsideAssigned in bioreportr-prep.yaml and it has been made, or else "name:" and its name - see
+# scripts/prepare_curation_history.R and scripts/prepare_excluded_taxa.R
 set_aside_id <- function (link_taxon_id, taxon_name) {
   id <- as.character(link_taxon_id)
-  ifelse(is.na(id) | id == "" | id == "NA", paste0("name:", taxon_name), id)
+  missing <- is.na(id) | id == "" | id == "NA"
+  assigned_file <- if (exists("config") && !is.null(config$setAsideAssigned)) file.path("tabular_data", config$setAsideAssigned) else ""
+  if (any(missing) && file.exists(assigned_file)) {
+    assigned <- data.table::fread(assigned_file, colClasses = "character")
+    found <- assigned$iNaturalistTaxonId[match(taxon_name, assigned$scientificName)]
+    id <- ifelse(missing & !is.na(found) & found != "", found, id)
+    missing <- is.na(id) | id == "" | id == "NA"
+  }
+  ifelse(missing, paste0("name:", taxon_name), id)
+}
+
+# The working list of the project's workflow, in the format shared between the projects - see scripts/review_key.R - with the
+# decision on every name reported, if the project names one as commonWorkingList in bioreportr-prep.yaml, a path from the
+# project's root, or else NULL. Each script of the site takes from it which taxa are on the checklist, excluded or under review
+common_working_list <- function () {
+  if (is.null(config$commonWorkingList)) {
+    return(NULL)
+  }
+  as.data.frame(readr::read_csv(config$commonWorkingList, col_types = readr::cols(.default = readr::col_character()), na = character(),
+                                progress = FALSE))
+}
+
+# The rows of the ultimate list which the common working list sends to the checklist, leaving out any taxon whose decision has
+# since changed - all of them, if the project has no such list
+checklist_rows <- function (rows) {
+  common <- common_working_list()
+  if (is.null(common)) {
+    return(rows)
+  }
+  names <- rows[[project$curation$nameColumn]]
+  unknown <- setdiff(names, common$Taxon)
+  if (length(unknown)) {
+    stop("Taxa of the ultimate list are not in ", config$commonWorkingList, " - run workflow/run_workflow.R: ", paste(unknown, collapse = ", "))
+  }
+  rows[names %in% common$Taxon[common$goes_to == "checklist"], ]
+}
+
+# The names of the taxa which belong on the checklist but which the ultimate list lacks, having been built from an earlier
+# state of the working list. They are restored to the checklist by scripts/prepare_set_aside.R, until the ultimate list is
+# built again. They are those which the common working list sends to the checklist, or in a project without one, those which
+# its working list carries there by its own rules - reviewed and annotated "complete", and flagged neither doubtful,
+# persisting or waif, nor planted, as checklist-catalogue-alignment-workflow's ultimize_list applies them. By their names on
+# the working list, the files those of config, read by scripts/project.R
+working_list_restored <- function () {
+  if (is.null(config$workingList) || is.null(config$list)) {
+    return(character())
+  }
+  name <- project$curation$nameColumn
+  listed <- timedFread(file.path("tabular_data", config$list))
+  common <- common_working_list()
+  if (!is.null(common)) {
+    return(setdiff(common$Taxon[common$goes_to == "checklist"], listed[[name]]))
+  }
+  working <- timedFread(file.path("tabular_data", config$workingList))
+  blank_or_no <- function (flag) is.na(flag) | trimws(flag) %in% c("", "no")
+  carried <- working$review_status == "complete" & working$annotation_status == "complete" &
+    blank_or_no(working$is_doubtful) & blank_or_no(working$is_persisting_or_waif) & blank_or_no(working$is_planted) &
+    !is.na(working[[name]]) & working[[name]] != ""
+  setdiff(working[[name]][carried], listed[[name]])
+}
+
+# The summary of the project's taxa, each under the name which its own checklist gives it, by which its lists, records and keys are
+# joined to it. Once scripts/assign_accepted_names.R has run, the file has each under the name accepted by all the
+# projects, as the site shows it, and that of the checklist as checklistName: here the two are exchanged, the accepted name
+# becoming acceptedName, in the same place, until write_summary puts them back. So the scripts which prepare the summary may be
+# run again in any order
+read_summary <- function (file = project$summaryFile, ...) {
+  summary <- timedFread(file, ...)
+  if ("checklistName" %in% names(summary)) {
+    accepted <- summary$scientificName
+    own <- !is.na(summary$checklistName) & summary$checklistName != ""
+    summary$scientificName <- ifelse(own, summary$checklistName, accepted)
+    names(summary)[names(summary) == "checklistName"] <- "acceptedName"
+    summary$acceptedName <- ifelse(own, accepted, "")
+  }
+  summary
+}
+
+write_summary <- function (summary, file = project$summaryFile) {
+  if ("acceptedName" %in% names(summary)) {
+    own <- summary$scientificName
+    given <- !is.na(summary$acceptedName) & summary$acceptedName != ""
+    summary$scientificName <- ifelse(given, summary$acceptedName, own)
+    names(summary)[names(summary) == "acceptedName"] <- "checklistName"
+    summary$checklistName <- ifelse(given, own, "")
+  }
+  timedWrite(summary, file)
+}
+
+# Replace the value of one field of each line of a CSV file as written, any quoted field before it being taken whole. The value
+# replaced is itself unquoted
+set_field <- function (line, column, value) {
+  pattern <- paste0("^((?:\"(?:[^\"]|\"\")*\"|[^,]*),){", column - 1, "}")
+  prefix <- str_extract(line, pattern)
+  rest <- substr(line, nchar(prefix) + 1, nchar(line))
+  paste0(prefix, str_replace(rest, "^[^,]*", value))
+}
+
+# The species of a name - its first two words, or three for a hybrid written "Genus × epithet"
+species_of <- function (name) {
+  stringr::str_extract(name, "^\\S+ (× )?\\S+")
+}
+
+# Every name under which a list knows its taxa - its verbatim names hold the synonyms under which the same plant is
+# catalogued, separated by "; ", e.g. "Urtica dioica; Urtica gracilis"
+names_of <- function (rows) {
+  names <- unique(trimws(unlist(strsplit(as.character(c(rows[[project$curation$nameColumn]], rows$link_name, rows$verbatim_taxon_name)), ";"))))
+  names[!is.na(names) & names != ""]
+}
+
+# The names of the penultimate catalogue which never reached the working list, each described by its records. The names of
+# the working list, and their species, are those under which the catalogue may name the same plant more or less finely - e.g.
+# the catalogue's "Quercus garryana" is the list's "Quercus garryana var. garryana" - and known_ids those of any taxon already known
+unlisted_names <- function (catalogue, workingList, rawList, known_ids) {
+  working_names <- names_of(workingList)
+  listed_species <- unique(species_of(working_names))
+  listed <- unique(c(working_names, names_of(rawList)))
+  catalogue %>%
+    filter(!is.na(linkName) & linkName != "" & taxonRank %in% c("species", "subspecies", "variety", "hybrid", "form")) %>%
+    filter(!(linkName %in% listed) & !(originalLinkName %in% listed) & !(species_of(linkName) %in% listed_species) &
+             !(as.character(linkTaxonID) %in% known_ids)) %>%
+    mutate(date = substr(as.character(eventDate), 1, 10), date = ifelse(is.na(date) | date == "", NA, date)) %>%
+    group_by(scientificName = linkName) %>%
+    summarise(
+      id = as.character(first(na.omit(linkTaxonID))),
+      commonName = first(na.omit(commonName[commonName != ""])),
+      family = first(na.omit(family[family != ""])),
+      n_records = n(),
+      n_research_grade = sum(quality_grade == "research", na.rm = TRUE),
+      n_specimens = sum(basisOfRecord == "PreservedSpecimen", na.rm = TRUE),
+      n_need_id = sum(quality_grade %in% c("needs_id", "casual")),
+      first_record_date = suppressWarnings(min(date, na.rm = TRUE)),
+      last_record_date = suppressWarnings(max(date, na.rm = TRUE)),
+      .groups = "drop"
+    ) %>%
+    filter(!is.na(id)) %>%
+    mutate(first_record_date = ifelse(is.infinite(first_record_date), NA, first_record_date),
+           last_record_date = ifelse(is.infinite(last_record_date), NA, last_record_date))
+}
+
+# The probability that a taxon is extirpated, from the years of its records, by Solow's (1993) method, as the site
+# computes it for a population - see bioreportr.solowBayesFactor in static/bioreportr/js/solow.js - over the period from
+# baseline_year to analysis_year, those of the earliest and latest dated records of the catalogue. It reproduces the
+# solow_EP of checklist-catalogue-alignment-workflow's ultimate list. Used by scripts/apply_record_annotations.R and
+# scripts/assign_reporting_status.R
+solow_ep <- function (years, baseline_year, analysis_year) {
+  years <- sort(years)
+  T <- analysis_year - baseline_year
+  n <- length(years)
+  tn <- years[n] - baseline_year
+  B <- if (n == 0 || tn <= 0) {
+    0
+  } else if (n == 1) {
+    # The limit of the general factor below as n tends to 1, unbounded as the last record approaches the end of the
+    # period - a record in the analysis year itself, or after it, is the strongest evidence that the taxon persists
+    ln_ratio <- log(T / tn)
+    if (ln_ratio <= 0) Inf else 1 / ln_ratio
+  } else {
+    denominator <- (T / tn) ^ (n - 1) - 1
+    if (denominator <= 0) Inf else (n - 1) / denominator
+  }
+  pp <- if (is.infinite(B)) 1 else B / (1 + B)
+  1 - pp
 }

@@ -259,9 +259,6 @@ bioreportr.protectedAreas.panelMarkup = function (taxon, records, region, status
 bioreportr.protectedAreas.choosePanel = (activePaneKey, atlasMarkup, protectedMarkup) =>
     activePaneKey === "Protected" ? protectedMarkup : atlasMarkup;
 
-// The panel is shown on the atlas and on this pane, while a plant with records is chosen
-bioreportr.protectedAreas.panelVisible = (markup, activePaneKey) => !!markup && (activePaneKey === "Status" || activePaneKey === "Protected");
-
 /**
  * Whether the Protected Areas pane is the one shown - read from the page, since the cards are shown from map events.
  * @param {Document} dokkument - The page
@@ -1002,7 +999,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <section class="mxcw-pa-card-summary" data-key="" style="--pa-colour: #eefaff">
 <h3 class="mxcw-pa-summary-title">All protected and conserved areas</h3>
-<p class="mxcw-pa-summary-text">Of the 782 native vascular plants known from the region, 569 (73%) have been recorded in at least one protected or conserved area, from provincial parks and ecological reserves to old growth management areas and private conservation lands. The remaining 213 are so far known only from outside protected areas.</p>
+<p class="mxcw-pa-summary-text">Of the 785 native vascular plants known from the region, 577 (74%) have been recorded in at least one protected or conserved area, from provincial parks and ecological reserves to old growth management areas and private conservation lands. The remaining 208 are so far known only from outside protected areas.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat">
 <b>42</b>
@@ -1013,30 +1010,30 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>hectares</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Protected areas · native species" role="button" tabindex="0">
-<b>569</b>
-<span>native species · 73% of the native flora</span>
+<b>577</b>
+<span>native species · 74% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Protected areas · species of conservation concern" role="button" tabindex="0">
-<b>5</b>
-<span>of the 17 species of conservation concern</span>
+<b>6</b>
+<span>of the 18 species of conservation concern</span>
 </div>
 </div>
 </section>
 <section class="mxcw-pa-card-summary" data-key="Unprotected native plant diversity" hidden style="--pa-colour: #e07a5f">
 <h3 class="mxcw-pa-summary-title">Unprotected native plant diversity</h3>
-<p class="mxcw-pa-summary-subtitle">213 species · 994 records</p>
-<p class="mxcw-pa-summary-text">213 native plants (27% of the region's native flora) have so far been recorded only outside protected and conserved areas. The grid on the map shows where they have been found—places protection has yet to reach, or species still to be looked for within the protected areas.</p>
+<p class="mxcw-pa-summary-subtitle">208 species · 977 records</p>
+<p class="mxcw-pa-summary-text">208 native plants (26% of the region's native flora) have so far been recorded only outside protected and conserved areas. The grid on the map shows where they have been found—places protection has yet to reach, or species still to be looked for within the protected areas.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Unprotected native plant diversity" role="button" tabindex="0">
-<b>213</b>
-<span>native species · 27% of the native flora</span>
+<b>208</b>
+<span>native species · 26% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Unprotected native plant diversity · species of conservation concern" role="button" tabindex="0">
 <b>12</b>
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Unprotected native plant diversity · within Key Biodiversity Areas" role="button" tabindex="0">
-<b>80</b>
+<b>77</b>
 <span>recorded within a Key Biodiversity Area</span>
 </div>
 </div>
@@ -1044,7 +1041,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Ecological reserve" hidden style="--pa-colour: #decb90">
 <h3 class="mxcw-pa-summary-title">Ecological reserves</h3>
 <p class="mxcw-pa-summary-subtitle">2 areas · 444 hectares</p>
-<p class="mxcw-pa-summary-text">37 of the region's 782 native vascular plants (5%) have been recorded in ecological reserves.</p>
+<p class="mxcw-pa-summary-text">37 of the region's 785 native vascular plants (5%) have been recorded in ecological reserves.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Ecological reserve · native species" role="button" tabindex="0">
 <b>37</b>
@@ -1076,7 +1073,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Protected area" hidden style="--pa-colour: #5a96d2">
 <h3 class="mxcw-pa-summary-title">Protected area</h3>
 <p class="mxcw-pa-summary-subtitle">1 area · 2 hectares</p>
-<p class="mxcw-pa-summary-text">12 of the region's 782 native vascular plants (2%) have been recorded in the protected area.</p>
+<p class="mxcw-pa-summary-text">12 of the region's 785 native vascular plants (2%) have been recorded in the protected area.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Protected area · native species" role="button" tabindex="0">
 <b>12</b>
@@ -1099,22 +1096,22 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Provincial park" hidden style="--pa-colour: #8cc084">
 <h3 class="mxcw-pa-summary-title">Provincial parks</h3>
 <p class="mxcw-pa-summary-subtitle">14 areas · 43,492 hectares</p>
-<p class="mxcw-pa-summary-text">489 of the region's 782 native vascular plants (63%) have been recorded in provincial parks.</p>
+<p class="mxcw-pa-summary-text">497 of the region's 785 native vascular plants (63%) have been recorded in provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Provincial park · native species" role="button" tabindex="0">
-<b>489</b>
+<b>497</b>
 <span>native species · 63% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Provincial park · species of conservation concern" role="button" tabindex="0">
-<b>5</b>
+<b>6</b>
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Provincial park · found in no other category" role="button" tabindex="0">
-<b>250</b>
+<b>253</b>
 <span>species found in no other category</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>18,045</b>
+<b>18,099</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1123,15 +1120,15 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <ol class="mxcw-pa-richest">
 <li>
 <span class="mxcw-pa-link" data-select="Garibaldi Park" role="button" tabindex="0">Garibaldi Park</span>
-<b>330</b>
+<b>338</b>
 </li>
 <li>
 <span class="mxcw-pa-link" data-select="Cypress Park" role="button" tabindex="0">Cypress Park</span>
-<b>251</b>
+<b>252</b>
 </li>
 <li>
 <span class="mxcw-pa-link" data-select="Alice Lake Park" role="button" tabindex="0">Alice Lake Park</span>
-<b>132</b>
+<b>133</b>
 </li>
 </ol>
 </div>
@@ -1139,7 +1136,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Conservancy" hidden style="--pa-colour: #4fae98">
 <h3 class="mxcw-pa-summary-title">Conservancy</h3>
 <p class="mxcw-pa-summary-subtitle">1 area · 728 hectares</p>
-<p class="mxcw-pa-summary-text">21 of the region's 782 native vascular plants (3%) have been recorded in the conservancy.</p>
+<p class="mxcw-pa-summary-text">21 of the region's 785 native vascular plants (3%) have been recorded in the conservancy.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Conservancy · native species" role="button" tabindex="0">
 <b>21</b>
@@ -1162,7 +1159,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Migratory bird sanctuary" hidden style="--pa-colour: #9fd0e0">
 <h3 class="mxcw-pa-summary-title">Migratory bird sanctuary</h3>
 <p class="mxcw-pa-summary-subtitle">1 area · 1 hectares</p>
-<p class="mxcw-pa-summary-text">1 of the region's 782 native vascular plants (0%) have been recorded in the migratory bird sanctuary.</p>
+<p class="mxcw-pa-summary-text">1 of the region's 785 native vascular plants (0%) have been recorded in the migratory bird sanctuary.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Migratory bird sanctuary · native species" role="button" tabindex="0">
 <b>1</b>
@@ -1185,7 +1182,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Wildlife management area" hidden style="--pa-colour: #7c86c9">
 <h3 class="mxcw-pa-summary-title">Wildlife management area</h3>
 <p class="mxcw-pa-summary-subtitle">1 area · 663 hectares</p>
-<p class="mxcw-pa-summary-text">159 of the region's 782 native vascular plants (20%) have been recorded in the wildlife management area.</p>
+<p class="mxcw-pa-summary-text">159 of the region's 785 native vascular plants (20%) have been recorded in the wildlife management area.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Wildlife management area · native species" role="button" tabindex="0">
 <b>159</b>
@@ -1196,11 +1193,11 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Wildlife management area · found in no other category" role="button" tabindex="0">
-<b>47</b>
+<b>46</b>
 <span>species found in no other category</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>1,751</b>
+<b>1,756</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1208,7 +1205,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Wildlife habitat area" hidden style="--pa-colour: #b6c7e8">
 <h3 class="mxcw-pa-summary-title">Wildlife habitat areas</h3>
 <p class="mxcw-pa-summary-subtitle">1 area · 2,078 hectares</p>
-<p class="mxcw-pa-summary-text">12 of the region's 782 native vascular plants (2%) have been recorded in wildlife habitat areas.</p>
+<p class="mxcw-pa-summary-text">12 of the region's 785 native vascular plants (2%) have been recorded in wildlife habitat areas.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Wildlife habitat area · native species" role="button" tabindex="0">
 <b>12</b>
@@ -1231,10 +1228,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Old growth management area" hidden style="--pa-colour: #c2a878">
 <h3 class="mxcw-pa-summary-title">Old growth management areas</h3>
 <p class="mxcw-pa-summary-subtitle">1 area · 8,119 hectares</p>
-<p class="mxcw-pa-summary-text">154 of the region's 782 native vascular plants (20%) have been recorded in old growth management areas.</p>
+<p class="mxcw-pa-summary-text">156 of the region's 785 native vascular plants (20%) have been recorded in old growth management areas.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Old growth management area · native species" role="button" tabindex="0">
-<b>154</b>
+<b>156</b>
 <span>native species · 20% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Old growth management area · species of conservation concern" role="button" tabindex="0">
@@ -1246,7 +1243,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species found in no other category</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>614</b>
+<b>616</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1254,10 +1251,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Wildland zone" hidden style="--pa-colour: #9fb28a">
 <h3 class="mxcw-pa-summary-title">Sea to sky wildland zones</h3>
 <p class="mxcw-pa-summary-subtitle">1 area · 5,031 hectares</p>
-<p class="mxcw-pa-summary-text">61 of the region's 782 native vascular plants (8%) have been recorded in the Sea to Sky wildland zones.</p>
+<p class="mxcw-pa-summary-text">63 of the region's 785 native vascular plants (8%) have been recorded in the Sea to Sky wildland zones.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Wildland zone · native species" role="button" tabindex="0">
-<b>61</b>
+<b>63</b>
 <span>native species · 8% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Wildland zone · species of conservation concern" role="button" tabindex="0">
@@ -1269,7 +1266,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species found in no other category</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>132</b>
+<b>134</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1277,10 +1274,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Other effective conservation measure" hidden style="--pa-colour: #c9c2b0">
 <h3 class="mxcw-pa-summary-title">Other effective conservation measures</h3>
 <p class="mxcw-pa-summary-subtitle">10 areas · 830 hectares</p>
-<p class="mxcw-pa-summary-text">12 of the region's 782 native vascular plants (2%) have been recorded in other effective conservation measures.</p>
+<p class="mxcw-pa-summary-text">13 of the region's 785 native vascular plants (2%) have been recorded in other effective conservation measures.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Other effective conservation measure · native species" role="button" tabindex="0">
-<b>12</b>
+<b>13</b>
 <span>native species · 2% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
@@ -1292,7 +1289,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species found in no other category</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>15</b>
+<b>16</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1305,7 +1302,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </li>
 <li>
 <span class="mxcw-pa-link" data-select="Strait of Georgia and Howe Sound Glass Sponge Reef Closure (Queen Charlotte Channel)" role="button" tabindex="0">Strait of Georgia and Howe Sound Glass Sponge Reef Closure (Queen Charlotte Channel)</span>
-<b>4</b>
+<b>5</b>
 </li>
 <li>
 <span class="mxcw-pa-link" data-select="Strait of Georgia and Howe Sound Glass Sponge Reef Closure (Anvil Island)" role="button" tabindex="0">Strait of Georgia and Howe Sound Glass Sponge Reef Closure (Anvil Island)</span>
@@ -1317,10 +1314,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Private conservation land" hidden style="--pa-colour: #a593d8">
 <h3 class="mxcw-pa-summary-title">Private conservation lands</h3>
 <p class="mxcw-pa-summary-subtitle">9 areas · 197 hectares</p>
-<p class="mxcw-pa-summary-text">87 of the region's 782 native vascular plants (11%) have been recorded in private conservation lands.</p>
+<p class="mxcw-pa-summary-text">90 of the region's 785 native vascular plants (11%) have been recorded in private conservation lands.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Private conservation land · native species" role="button" tabindex="0">
-<b>87</b>
+<b>90</b>
 <span>native species · 11% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Private conservation land · species of conservation concern" role="button" tabindex="0">
@@ -1328,11 +1325,11 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Private conservation land · found in no other category" role="button" tabindex="0">
-<b>13</b>
+<b>14</b>
 <span>species found in no other category</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>313</b>
+<b>323</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1341,11 +1338,11 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <ol class="mxcw-pa-richest">
 <li>
 <span class="mxcw-pa-link" data-select="Cape Roger Curtis Park" role="button" tabindex="0">Cape Roger Curtis Park</span>
-<b>45</b>
+<b>47</b>
 </li>
 <li>
 <span class="mxcw-pa-link" data-select="Fairy Fen Nature Reserve" role="button" tabindex="0">Fairy Fen Nature Reserve</span>
-<b>18</b>
+<b>19</b>
 </li>
 <li>
 <span class="mxcw-pa-link" data-select="Sandy Beach Nature Reserve" role="button" tabindex="0">Sandy Beach Nature Reserve</span>
@@ -1360,10 +1357,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Alice Lake Park</h3>
 <p class="mxcw-pa-summary-subtitle">Provincial park · 412 hectares</p>
-<p class="mxcw-pa-summary-text">132 native plants have been recorded in Alice Lake Park, 17% of the region's native flora—3rd among the 14 provincial parks.</p>
+<p class="mxcw-pa-summary-text">133 native plants have been recorded in Alice Lake Park, 17% of the region's native flora—3rd among the 14 provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Alice Lake Park · native species" role="button" tabindex="0">
-<b>132</b>
+<b>133</b>
 <span>native species · 17% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Alice Lake Park · species of conservation concern" role="button" tabindex="0">
@@ -1371,7 +1368,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>1,660</b>
+<b>1,675</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1382,18 +1379,18 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Apodaca Park</h3>
 <p class="mxcw-pa-summary-subtitle">Provincial park · 12 hectares</p>
-<p class="mxcw-pa-summary-text">58 native plants have been recorded in Apodaca Park, 7% of the region's native flora—6th among the 14 provincial parks.</p>
+<p class="mxcw-pa-summary-text">59 native plants have been recorded in Apodaca Park, 8% of the region's native flora—6th among the 14 provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Apodaca Park · native species" role="button" tabindex="0">
-<b>58</b>
-<span>native species · 7% of the native flora</span>
+<b>59</b>
+<span>native species · 8% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
 <b>0</b>
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>259</b>
+<b>262</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1492,10 +1489,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Cape Roger Curtis Park</h3>
 <p class="mxcw-pa-summary-subtitle">Private conservation land · Bowen Island Conservancy · 13 hectares</p>
-<p class="mxcw-pa-summary-text">45 native plants have been recorded in Cape Roger Curtis Park, 6% of the region's native flora—the most of the 9 private conservation lands.</p>
+<p class="mxcw-pa-summary-text">47 native plants have been recorded in Cape Roger Curtis Park, 6% of the region's native flora—the most of the 9 private conservation lands.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Cape Roger Curtis Park · native species" role="button" tabindex="0">
-<b>45</b>
+<b>47</b>
 <span>native species · 6% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
@@ -1503,7 +1500,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>118</b>
+<b>123</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1536,10 +1533,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Cypress Park</h3>
 <p class="mxcw-pa-summary-subtitle">Provincial park · 2,605 hectares</p>
-<p class="mxcw-pa-summary-text">251 native plants have been recorded in Cypress Park, 32% of the region's native flora—2nd among the 14 provincial parks.</p>
+<p class="mxcw-pa-summary-text">252 native plants have been recorded in Cypress Park, 32% of the region's native flora—2nd among the 14 provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Cypress Park · native species" role="button" tabindex="0">
-<b>251</b>
+<b>252</b>
 <span>native species · 32% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Cypress Park · species of conservation concern" role="button" tabindex="0">
@@ -1547,7 +1544,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>8,302</b>
+<b>8,318</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1602,10 +1599,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Fairy Fen Nature Reserve</h3>
 <p class="mxcw-pa-summary-subtitle">Private conservation land · Islands Trust Conservancy · 18 hectares</p>
-<p class="mxcw-pa-summary-text">18 native plants have been recorded in Fairy Fen Nature Reserve, 2% of the region's native flora—2nd among the 9 private conservation lands.</p>
+<p class="mxcw-pa-summary-text">19 native plants have been recorded in Fairy Fen Nature Reserve, 2% of the region's native flora—2nd among the 9 private conservation lands.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Fairy Fen Nature Reserve · native species" role="button" tabindex="0">
-<b>18</b>
+<b>19</b>
 <span>native species · 2% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
@@ -1613,7 +1610,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>33</b>
+<b>38</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1624,18 +1621,18 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Garibaldi Park</h3>
 <p class="mxcw-pa-summary-subtitle">Provincial park · 23,018 hectares</p>
-<p class="mxcw-pa-summary-text">330 native plants have been recorded in Garibaldi Park, 42% of the region's native flora—the most of the 14 provincial parks.</p>
+<p class="mxcw-pa-summary-text">338 native plants have been recorded in Garibaldi Park, 43% of the region's native flora—the most of the 14 provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Garibaldi Park · native species" role="button" tabindex="0">
-<b>330</b>
-<span>native species · 42% of the native flora</span>
+<b>338</b>
+<span>native species · 43% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Garibaldi Park · species of conservation concern" role="button" tabindex="0">
-<b>3</b>
+<b>4</b>
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>4,415</b>
+<b>4,442</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1646,10 +1643,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Halkett Bay Marine Park</h3>
 <p class="mxcw-pa-summary-subtitle">Provincial park · 448 hectares</p>
-<p class="mxcw-pa-summary-text">39 native plants have been recorded in Halkett Bay Marine Park, 5% of the region's native flora—10th among the 14 provincial parks.</p>
+<p class="mxcw-pa-summary-text">40 native plants have been recorded in Halkett Bay Marine Park, 5% of the region's native flora—10th among the 14 provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Halkett Bay Marine Park · native species" role="button" tabindex="0">
-<b>39</b>
+<b>40</b>
 <span>native species · 5% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
@@ -1657,7 +1654,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>225</b>
+<b>229</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1734,10 +1731,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Old Growth Management Areas (Mapped Legal)</h3>
 <p class="mxcw-pa-summary-subtitle">Old growth management area · 8,119 hectares</p>
-<p class="mxcw-pa-summary-text">154 native plants have been recorded in Old Growth Management Areas (Mapped Legal), 20% of the region's native flora.</p>
+<p class="mxcw-pa-summary-text">156 native plants have been recorded in Old Growth Management Areas (Mapped Legal), 20% of the region's native flora.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Old Growth Management Areas (Mapped Legal) · native species" role="button" tabindex="0">
-<b>154</b>
+<b>156</b>
 <span>native species · 20% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Old Growth Management Areas (Mapped Legal) · species of conservation concern" role="button" tabindex="0">
@@ -1745,7 +1742,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>614</b>
+<b>616</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1756,10 +1753,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Pinecone Burke Park</h3>
 <p class="mxcw-pa-summary-subtitle">Provincial park · 2,612 hectares</p>
-<p class="mxcw-pa-summary-text">25 native plants have been recorded in Pinecone Burke Park, 3% of the region's native flora—12th among the 14 provincial parks.</p>
+<p class="mxcw-pa-summary-text">26 native plants have been recorded in Pinecone Burke Park, 3% of the region's native flora—12th among the 14 provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Pinecone Burke Park · native species" role="button" tabindex="0">
-<b>25</b>
+<b>26</b>
 <span>native species · 3% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
@@ -1767,7 +1764,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>44</b>
+<b>45</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1789,7 +1786,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>843</b>
+<b>842</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1800,10 +1797,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Porteau Cove Park</h3>
 <p class="mxcw-pa-summary-subtitle">Provincial park · 58 hectares</p>
-<p class="mxcw-pa-summary-text">69 native plants have been recorded in Porteau Cove Park, 9% of the region's native flora—5th among the 14 provincial parks.</p>
+<p class="mxcw-pa-summary-text">67 native plants have been recorded in Porteau Cove Park, 9% of the region's native flora—5th among the 14 provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Porteau Cove Park · native species" role="button" tabindex="0">
-<b>69</b>
+<b>67</b>
 <span>native species · 9% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
@@ -1811,7 +1808,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>436</b>
+<b>426</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1844,10 +1841,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Sea To Sky Wildland Zones</h3>
 <p class="mxcw-pa-summary-subtitle">Wildland zone · 5,031 hectares</p>
-<p class="mxcw-pa-summary-text">61 native plants have been recorded in Sea To Sky Wildland Zones, 8% of the region's native flora.</p>
+<p class="mxcw-pa-summary-text">63 native plants have been recorded in Sea To Sky Wildland Zones, 8% of the region's native flora.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Sea To Sky Wildland Zones · native species" role="button" tabindex="0">
-<b>61</b>
+<b>63</b>
 <span>native species · 8% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Sea To Sky Wildland Zones · species of conservation concern" role="button" tabindex="0">
@@ -1855,7 +1852,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>132</b>
+<b>134</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1921,7 +1918,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>1,751</b>
+<b>1,756</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -1954,10 +1951,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Stawamus Chief Park</h3>
 <p class="mxcw-pa-summary-subtitle">Provincial park · 530 hectares</p>
-<p class="mxcw-pa-summary-text">103 native plants have been recorded in Stawamus Chief Park, 13% of the region's native flora—4th among the 14 provincial parks.</p>
+<p class="mxcw-pa-summary-text">104 native plants have been recorded in Stawamus Chief Park, 13% of the region's native flora—4th among the 14 provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Stawamus Chief Park · native species" role="button" tabindex="0">
-<b>103</b>
+<b>104</b>
 <span>native species · 13% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
@@ -1965,7 +1962,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>1,101</b>
+<b>1,099</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -2196,10 +2193,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Strait of Georgia and Howe Sound Glass Sponge Reef Closure (Queen Charlotte Channel)</h3>
 <p class="mxcw-pa-summary-subtitle">Other effective conservation measure · 435 hectares</p>
-<p class="mxcw-pa-summary-text">4 native plants have been recorded in Strait of Georgia and Howe Sound Glass Sponge Reef Closure (Queen Charlotte Channel), 1% of the region's native flora—2nd among the 10 other effective conservation measures.</p>
+<p class="mxcw-pa-summary-text">5 native plants have been recorded in Strait of Georgia and Howe Sound Glass Sponge Reef Closure (Queen Charlotte Channel), 1% of the region's native flora—2nd among the 10 other effective conservation measures.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Strait of Georgia and Howe Sound Glass Sponge Reef Closure (Queen Charlotte Channel) · native species" role="button" tabindex="0">
-<b>4</b>
+<b>5</b>
 <span>native species · 1% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
@@ -2207,7 +2204,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>4</b>
+<b>5</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -2218,10 +2215,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Tantalus Park</h3>
 <p class="mxcw-pa-summary-subtitle">Provincial park · 10,809 hectares</p>
-<p class="mxcw-pa-summary-text">36 native plants have been recorded in Tantalus Park, 5% of the region's native flora—11th among the 14 provincial parks.</p>
+<p class="mxcw-pa-summary-text">37 native plants have been recorded in Tantalus Park, 5% of the region's native flora—11th among the 14 provincial parks.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Tantalus Park · native species" role="button" tabindex="0">
-<b>36</b>
+<b>37</b>
 <span>native species · 5% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat">
@@ -2229,7 +2226,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>61</b>
+<b>62</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -2281,10 +2278,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <section class="mxcw-pa-card-summary" data-key="Published Key Biodiversity Areas" hidden style="--pa-colour: #FDF2CE">
 <h3 class="mxcw-pa-summary-title">Key Biodiversity Areas</h3>
 <p class="mxcw-pa-summary-subtitle">2 published, 2 of them globally significant · 0 proposed · 23,630 hectares</p>
-<p class="mxcw-pa-summary-text">Key Biodiversity Areas mark the places that matter most for the persistence of species and ecosystems. The region holds 2 published Key Biodiversity Areas, identified chiefly for the birds that gather in Howe Sound and along the Squamish River. 399 of the region's 782 native vascular plants (51%) have been recorded within them.</p>
+<p class="mxcw-pa-summary-text">Key Biodiversity Areas mark the places that matter most for the persistence of species and ecosystems. The region holds 2 published Key Biodiversity Areas, identified chiefly for the birds that gather in Howe Sound and along the Squamish River. 398 of the region's 785 native vascular plants (51%) have been recorded within them.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Published Key Biodiversity Areas · native species" role="button" tabindex="0">
-<b>399</b>
+<b>398</b>
 <span>native species · 51% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Published Key Biodiversity Areas · species of conservation concern" role="button" tabindex="0">
@@ -2292,7 +2289,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>10,123</b>
+<b>10,132</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -2305,7 +2302,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </li>
 <li>
 <span class="mxcw-pa-link" data-select="Squamish River" role="button" tabindex="0">Squamish River</span>
-<b>245</b>
+<b>242</b>
 </li>
 </ol>
 </div>
@@ -2327,7 +2324,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>5,961</b>
+<b>5,996</b>
 <span>native plant records</span>
 </div>
 </div>
@@ -2338,10 +2335,10 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 </nav>
 <h3 class="mxcw-pa-summary-title">Squamish River</h3>
 <p class="mxcw-pa-summary-subtitle">Key Biodiversity Area · Globally significant for nonvascular plants, birds · 2,264 hectares</p>
-<p class="mxcw-pa-summary-text">245 native plants have been recorded in Squamish River, 31% of the region's native flora.</p>
+<p class="mxcw-pa-summary-text">242 native plants have been recorded in Squamish River, 31% of the region's native flora.</p>
 <div class="mxcw-pa-stats">
 <div class="mxcw-pa-stat" data-select="Squamish River · native species" role="button" tabindex="0">
-<b>245</b>
+<b>242</b>
 <span>native species · 31% of the native flora</span>
 </div>
 <div class="mxcw-pa-stat" data-select="Squamish River · species of conservation concern" role="button" tabindex="0">
@@ -2349,7 +2346,7 @@ bioreportr.protectedAreas.showSelection = function (selectedRegion, baseRegion, 
 <span>species of conservation concern</span>
 </div>
 <div class="mxcw-pa-stat">
-<b>4,162</b>
+<b>4,136</b>
 <span>native plant records</span>
 </div>
 </div>

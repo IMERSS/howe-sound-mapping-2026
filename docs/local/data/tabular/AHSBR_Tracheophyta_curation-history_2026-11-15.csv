@@ -74,7 +74,7 @@ id,scientificName,notes
 494316,Carex zikae,RBCM: Grantham's Landing Witherby Pt (bet Gibsons & Langdale)
 153373,Cassiope tetragona,RBCM: Garibaldi PP
 121763,Castanea sativa,iNat: needs i.d.
-147018,Castilleja elmeri,"UBC: Garibaldi PP Little Diamond Head. see https://www.inaturalist.org/observations/29204903 Mark Egger wrote """"""""This looks like the North Cascades form of C. elmeri, which does extend into BC. Did you consider that species?"""""
+147018,Castilleja elmeri,"UBC: Garibaldi PP Little Diamond Head. see https://www.inaturalist.org/observations/29204903 Mark Egger wrote """"This looks like the North Cascades form of C. elmeri, which does extend into BC. Did you consider that species?"""
 234938,Castilleja hispida var. hispida,UBC:West Vancouver Copper Cove
 154246,Castilleja parviflora var. albida,UBC: Garibaldi PP Table Mt.
 154248,Castilleja parviflora var. parviflora,UBC: Garibaldi PP Little Diamond Head
@@ -215,7 +215,7 @@ id,scientificName,notes
 54834,Prunus serotina,UBC: near Porteau Cove
 60482,Pulsatilla occidentalis,"UBC: Garibaldi PP, historical record Anemone occidentalis"
 57254,Pyracantha coccinea,"UBC: ca 800m S of Horseshoe Bay,100m east of #99"
-78790,Pyracantha fortuneana,"is in NatureServe, FNA & I.T.I.S."
+405463,Pyracantha fortuneana,"is in NatureServe, FNA & I.T.I.S."
 60370,Pyrola asarifolia ssp. asarifolia,UBC: road to Garibaldi Black Tusk trailhead
 80169,Pyrola asarifolia ssp. bracteata,UBC: Garibaldi PP along trail to Garibaldi Lake
 78794,Pyrola minor,UBC: Garibaldi PP Sphinx Gl foreland
@@ -236,6 +236,8 @@ id,scientificName,notes
 78893,Rubus nivalis,UBC: Mt. Elphinstone slopes
 55917,Rubus vestitus,UBC: Horseshoe Bay RR tracks above the ferry
 61086,Rumex occidentalis,where it grows in the Estuary is quite wet and it is not weedy
+836878,Sabulina macra,RBCM: Bowen Island; Herbarium record Minuartia tenella (J. Gay) Mattf.
+836893,Sabulina rubella,UBC: Garibaldi PP Polemonium Ridge
 78923,Sagina saginoides,UBC: Garibaldi PP Sentinel Gl foreland
 48070,Sagittaria latifolia,iNat: needs i.d.
 78930,Salicornia depressa,UBC: Caulfield Burrard

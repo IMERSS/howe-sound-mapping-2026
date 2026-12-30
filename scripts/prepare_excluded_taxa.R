@@ -18,7 +18,9 @@ source("scripts/project.R")
 # Each taxon is given the id by which the site knows it - see set_aside_id in scripts/utils.R. The working list and the
 # penultimate catalogue, a file of big_data (not checked in), are named in bioreportr-prep.yaml, each optional: a project
 # without a working list has only unlisted taxa, and one without the catalogue none. The flags by which curators exclude
-# a row are named by project$curation$flags in scripts/project.R. The output, named in bioreportr.yaml, is copied into
+# a row are named by project$curation$flags in scripts/project.R. A project whose workflow writes the common working list,
+# named as commonWorkingList in bioreportr-prep.yaml, has the decision on each taxon, and its description, from that
+# alone - see common_working_list in scripts/utils.R. The output, named in bioreportr.yaml, is copied into
 # the site by R/build.R
 # This script is shared between the projects by copyFrameworkOut.sh, and is written against the columns of the lists
 # and catalogues of checklist-catalogue-alignment-workflow
@@ -27,23 +29,12 @@ settings <- project$curation
 list_file <- file.path("tabular_data", config$list)
 excluded_file <- file.path("tabular_data", config$excludedTaxa)
 
-# The species of a name - its first two words, or three for a hybrid written "Genus × epithet"
-species_of <- function (name) {
-  str_extract(name, "^\\S+ (× )?\\S+")
-}
-
-# Every name under which a list knows its taxa - its verbatim names hold the synonyms under which the same plant is
-# catalogued, separated by "; ", e.g. "Urtica dioica; Urtica gracilis"
-names_of <- function (rows) {
-  names <- unique(str_trim(unlist(str_split(c(rows[[settings$nameColumn]], rows$link_name, rows$verbatim_taxon_name), ";"))))
-  names[!is.na(names) & names != ""]
-}
-
 yes <- function (flag) !is.na(flag) & str_trim(flag) == "yes"
 
 blank_na <- function (text) ifelse(is.na(text) | text == "" | text == "NA", NA, text)
 
-rawList <- timedFread(list_file)
+rawList <- checklist_rows(timedFread(list_file))
+common <- common_working_list()
 workingList <- if (is.null(config$workingList)) rawList[0, ] else timedFread(file.path("tabular_data", config$workingList))
 
 # The flags each row raises, by the label of each - e.g. "doubtful; planted"
@@ -55,16 +46,26 @@ flag_labels <- function (rows) {
   str_remove(labels, "^; ")
 }
 
-# The curators' decision on each row set aside, the flags first, since a flagged row is excluded even once reviewed -
-# a row flagged, or reviewed but not carried to the list, is excluded, and any other is still under review
-setAside <- workingList %>%
-  filter(!(.data[[settings$nameColumn]] %in% rawList[[settings$nameColumn]])) %>%
-  mutate(flags = flag_labels(.),
-         group = ifelse(flags != "" | review_status == "complete", "excluded", "underReview"),
-         reason = case_when(
+# The curators' decision on each row set aside - that of the common working list, if the project has one. Otherwise the flags
+# come first, since a flagged row is excluded even once reviewed - a row flagged, or reviewed but not carried to the list, is
+# excluded, and any other is still under review
+setAsideRows <- if (is.null(common)) {
+  workingList %>%
+    filter(!(.data[[settings$nameColumn]] %in% rawList[[settings$nameColumn]])) %>%
+    # The taxa restored to the checklist, which are listed - see working_list_restored in scripts/utils.R
+    filter(!(.data[[settings$nameColumn]] %in% working_list_restored())) %>%
+    mutate(flags = flag_labels(.), group = ifelse(flags != "" | review_status == "complete", "excluded", "underReview"))
+} else {
+  common %>%
+    filter(goes_to %in% c("excluded", "under review"), review_status != "never reviewed") %>%
+    rename(all_of(setNames(c("Taxon", "ID"), c(settings$nameColumn, settings$idColumn)))) %>%
+    mutate(flags = flag_labels(.), group = ifelse(goes_to == "excluded", "excluded", "underReview"))
+}
+setAside <- setAsideRows %>%
+  mutate(reason = case_when(
+    group == "underReview" ~ paste("review", review_status),
     flags != "" ~ flags,
-    review_status == "complete" ~ "reviewed, not carried to the list",
-    TRUE ~ paste("review", review_status)
+    TRUE ~ "reviewed, not carried to the list"
   )) %>%
   transmute(
     group,
@@ -81,34 +82,26 @@ setAside <- workingList %>%
     last_record_date = blank_na(as.character(last_record_date))
   )
 
-# The names of the working list, and their species, under which the catalogue may name the same plant more or less
-# finely - e.g. the catalogue's "Quercus garryana" is the list's "Quercus garryana var. garryana" - and any taxon the
-# site already knows by id, including the parents of the list's infrataxa
-listed <- names_of(workingList)
-listed_species <- unique(species_of(listed))
-known_ids <- c(as.character(timedFread(project$summaryFile)$id), setAside$id)
-listed <- unique(c(listed, names_of(rawList)))
-
-unlisted <- if (is.null(config$penultimateCatalogue)) NULL else timedFread(file.path("big_data", config$penultimateCatalogue)) %>%
-  filter(!is.na(linkName) & linkName != "" & taxonRank %in% c("species", "subspecies", "variety", "hybrid", "form")) %>%
-  filter(!(linkName %in% listed) & !(originalLinkName %in% listed) & !(species_of(linkName) %in% listed_species) &
-           !(as.character(linkTaxonID) %in% known_ids)) %>%
-  mutate(date = substr(as.character(eventDate), 1, 10), date = ifelse(is.na(date) | date == "", NA, date)) %>%
-  group_by(scientificName = linkName) %>%
-  summarise(
-    id = as.character(first(na.omit(linkTaxonID))),
-    commonName = first(na.omit(commonName[commonName != ""])),
-    family = first(na.omit(family[family != ""])),
-    n_records = n(),
-    n_research_grade = sum(quality_grade == "research", na.rm = TRUE),
-    first_record_date = suppressWarnings(min(date, na.rm = TRUE)),
-    last_record_date = suppressWarnings(max(date, na.rm = TRUE)),
-    .groups = "drop"
-  ) %>%
-  filter(!is.na(id)) %>%
-  mutate(group = "unlisted", reason = "not yet reviewed",
-         first_record_date = ifelse(is.infinite(first_record_date), NA, first_record_date),
-         last_record_date = ifelse(is.infinite(last_record_date), NA, last_record_date))
+# The names never reviewed, from the common working list, or else from the penultimate catalogue itself
+unlisted <- if (!is.null(common)) {
+  common %>%
+    filter(goes_to == "under review", review_status == "never reviewed") %>%
+    transmute(id = ID, scientificName = Taxon, commonName = blank_na(common_name), family = blank_na(family),
+              n_records = as.integer(n_total), n_research_grade = as.integer(n_research_grade),
+              first_record_date = blank_na(first_record_date), last_record_date = blank_na(last_record_date))
+} else if (!is.null(config$penultimateCatalogue)) {
+  # The taxa the site already knows by id, including the parents of the list's infrataxa - the summary's own, not those which
+  # scripts/prepare_set_aside.R adds to it, the taxa kept off the list
+  summaryTaxa <- read_summary()
+  if ("set_aside_added" %in% names(summaryTaxa)) {
+    summaryTaxa <- summaryTaxa %>% filter(!(set_aside_added %in% c(TRUE, "TRUE")))
+  }
+  unlisted_names(timedFread(file.path("big_data", config$penultimateCatalogue)), workingList, rawList,
+                 c(as.character(summaryTaxa$id), setAside$id))
+}
+if (!is.null(unlisted)) {
+  unlisted <- unlisted %>% mutate(group = "unlisted", reason = "not yet reviewed")
+}
 
 excluded <- bind_rows(setAside, unlisted) %>%
   distinct(id, .keep_all = TRUE) %>%

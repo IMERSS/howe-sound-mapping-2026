@@ -13,6 +13,14 @@ fluid.def("bioreportr.storyPageCuration", {
     // holding its note, the name of its `source` and a `label` for its note, e.g.
     // {field: "original", source: "Szczawinski & Harrison", label: "Original account"}
     curationHistorySources: [],
+    // The notes of a source of that history given one by one, each with its author, as a CSV file relative to the story
+    // page, if the project has one - those of the source whose `oneByOne` is true, which its reviewers wrote one after another
+    // into a single field, as split by scripts/prepare_curation_history.R. Each is shown as a note of its own, cited to its
+    // author, in place of the field
+    curationNotesFile: null,
+    // The kinds of those notes left out of the history shown - an abbreviation's expansion, a note of the review's own
+    // progress, and a note without a word - see project$curation$noteKinds in scripts/project.R
+    hiddenNoteKinds: ["gloss", "working", "fragment"],
     // Community curation of the taxa - see notes/community-curation-design.md and the pane rendered by bioreportr.curationPane
     curation: {
         $component: {

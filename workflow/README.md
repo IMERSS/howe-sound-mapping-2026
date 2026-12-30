@@ -13,6 +13,7 @@ Run it all with `Rscript run_workflow.R`, or from one step on with that step's n
 | `keys` | the taxon key, the decisions on names, records and duplicates, and the order of precedence of the sources |
 | `summaries` | the summary of the taxa |
 | `synthesized` | the catalogue, and the records which are not of a taxon on the summary |
+| `working_list` | every name reported, with the decision on it and the evidence for it |
 | `scripts` | the steps |
 
 ## Duplicates
@@ -32,6 +33,18 @@ are written. No source's own script leaves out a repeat.
 The rules, in order, are a decision, the record's ID, the herbarium's number, and, only for datasets which republish herbaria, the number with its date or
 collector, and the gathering. Lists and surveys count in their own right. A record kept without a date, collector or place takes that of its repeat, and says so in
 `occurrenceRemarks`. A decision on a record which is later eliminated follows it to the one kept. `scripts/test_deduplicate_records.R` checks the rules on made-up cases.
+
+## Review
+
+`keys/common_review_key.csv` pools every decision and note on a name, one row each, with the file in which it is to be changed. From it,
+`working_list/Howe_Sound_Tracheophyta_working_list.csv` gives every name reported its decision, its records, the evidence for it, and whether it
+is still `to_review`, those with most need first. Both are written afresh on each run, in the columns which Galiano's and the Saanich Peninsula's
+have, and by the curatorial rules common to the three, in `../notes/curatorial-rules.md`.
+
+- To accept a name under review, reject it, or take one off the checklist, add a row to `keys/checklist_decisions.csv`.
+- To give it to another name, add it to `keys/vascular_plant_taxon_key_2024.csv`.
+- To keep a plant which E-Flora BC lists as not established in the province, give the reviewers' reason in the column `Kept.On.Checklist` of
+  `keys/BC_non_established_plants.csv`.
 
 ## Decisions on the sources
 

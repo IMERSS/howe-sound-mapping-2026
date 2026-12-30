@@ -62,6 +62,11 @@ FILES=(
     static/bioreportr/sfc/bioreportr-solowTaxa.vue
     static/bioreportr/sfc/bioreportr-solowTaxonInfo.vue
     static/bioreportr/sfc/bioreportr-statusFilter.vue
+    static/bioreportr/sfc/bioreportr-checklistStatusFilter.vue
+    # The filters of the records shown above every checklist, the same in each story
+    static/bioreportr/sfc/bioreportr-recordFilters.vue
+    static/bioreportr/sfc/bioreportr-taxonAttributeFilter.vue
+    static/bioreportr/sfc/bioreportr-timePeriodFilter.vue
     static/bioreportr/sfc/bioreportr-storyMap.vue
     static/bioreportr/sfc/bioreportr-storyPage.vue
     static/bioreportr/sfc/bioreportr-storyPane.vue
@@ -151,9 +156,28 @@ FILES=(
     # The curation history and the taxa kept off the checklist, read by the curation pane and the Lost Plants gallery,
     # prepared from the lists of checklist-catalogue-alignment-workflow, whose project's settings are in project.R
     scripts/prepare_curation_history.R
+    scripts/curation_notes.R
     scripts/prepare_excluded_taxa.R
-    # The conservation status of each taxon of the summary, from the BC CDC's rankings, as the Howe Sound synthesis assigns it
+    # The common curatorial rules, which each project's workflow and the preparation of its site share, and the document of them
+    notes/curatorial-rules.md
+    scripts/curatorial_rules.R
+    # The conservation status and origin of each taxon of the summary, from the BC CDC's rankings
     scripts/assign_conservation_status.R
+    # The name of each taxon accepted by all the projects, with the ids corrected and the taxa still in question
+    scripts/assign_accepted_names.R
+    scripts/taxon_id_corrections.csv
+    scripts/taxon_questions.csv
+    # The taxa kept off the checklist, and their records, brought into the story's data for the Atlas and Living Data
+    scripts/prepare_set_aside_taxa.R
+    scripts/prepare_set_aside.R
+    # The study area's boundary as KML, linked from the Atlas pane
+    scripts/write_study_area_kml.R
+    # The lost plants found again, added to the Lost Plants gallery
+    scripts/prepare_rediscovered.R
+    # The reporting status of each taxon, assigned afresh from its records
+    scripts/assign_reporting_status.R
+    # The columns and terms of the common review key and working list which each project's workflow writes, and their checks
+    scripts/review_key.R
 
     # Lint configuration
     .eslintrc.json

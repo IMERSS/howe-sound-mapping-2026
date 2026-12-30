@@ -4,10 +4,11 @@
 <fluid-import src="bioreportr-dataPane.vue"></fluid-import>
 <fluid-import src="bioreportr-storyMap.vue"></fluid-import>
 <fluid-import src="bioreportr-statusFilter.vue"></fluid-import>
+<fluid-import src="bioreportr-checklistStatusFilter.vue"></fluid-import>
+<fluid-import src="bioreportr-recordFilters.vue"></fluid-import>
 <fluid-import src="bioreportr-recordAndTaxaReporter.vue"></fluid-import>
 <fluid-import src="bioreportr-storyPageCuration.vue"></fluid-import>
 <fluid-import src="%imerss-bioinfo/src/client/sfc/filters/hortis-standardFilterControls.vue"></fluid-import>
-<fluid-import src="%imerss-bioinfo/src/client/sfc/filters/hortis-collectorFilter.vue"></fluid-import>
 <fluid-import src="%imerss-bioinfo/src/client/sfc/core/hortis-standardChecklist.vue"></fluid-import>
 <fluid-import src="%imerss-bioinfo/src/client/sfc/components/hortis-dataTable.vue"></fluid-import>
 <fluid-import src="%imerss-bioinfo/src/client/sfc/components/hortis-resizeBar.vue"></fluid-import>
@@ -39,8 +40,9 @@
 // is decoded before anything is rendered, so that the pane the URL names is the first and only one shown. When the page
 // is rendered statically there is no URL, and nothing depending on the pane is rendered until the page boots
 fluid.def("bioreportr.storyPage", {
-    // Community curation of the taxa and records - see bioreportr.storyPageCuration
-    $layers: ["hortis.vizLoader", "bioreportr.storyPageCuration"],
+    // Community curation of the taxa and records - see bioreportr.storyPageCuration - and the filters of the records which
+    // every story shares - see bioreportr.recordFilters
+    $layers: ["hortis.vizLoader", "bioreportr.storyPageCuration", "bioreportr.recordFilters"],
     // vizFile: String - the story's columnar data package, holding its observations, taxa and region indirection, named
     // in its bioreportr.yaml and supplied by the layer bioreportr.storyData, which src/js/storyBuild.js writes from it
     // The page is rendered statically from its real data, so that its static rendering shows that data, and holds the
@@ -142,18 +144,35 @@ fluid.def("bioreportr.storyPage", {
         }
     },
     filteredObs: "{self}.obsFilters.allOutput",
+    // Whether the story's records include those of the taxa kept off its checklist - see scripts/prepare_set_aside.R. Told
+    // from the records themselves, rather than from excludedTaxaFile, which a story may name for its Lost Plants gallery alone
+    hasSetAside: "$compute:bioreportr.storyPage.hasSetAside({self}.pkg)",
+    // The checklist statuses of the records shown, beside the list's own, held in the URL - see
+    // bioreportr.checklistStatusFilter
+    checklistStatuses: "{hashManager}.hash.listing",
+    checklistStatusFilter: {
+        $component: {
+            $layers: "bioreportr.checklistStatusFilter"
+        }
+    },
+    // The records of the list's own taxa, from which everything counted of the flora is counted, e.g. the totals of
+    // records - those of the taxa kept off the list are shown only when they are chosen through the filter above
+    listedPredicates: "$compute:bioreportr.storyPage.listedPredicates({self}.hasSetAside)",
+    allObs: "$compute:bioreportr.storyPage.listedObs({self}.pkg, {self}.listedPredicates)",
+    // Every record, of the taxa kept off the list too - from which the panel of a taxon chosen draws its records, so
+    // that one kept off the list shows its own
+    everyObs: "$compute:hortis.selectAllObs({self}.pkg)",
+    // The records of the checklist statuses the pane shown honours - the list's own alone, unless another status is
+    // chosen on a pane which honours it - the total of which the records shown are counted
+    shownStatusObs: "$compute:bioreportr.storyPage.listedObs({self}.pkg, {self}.checklistStatusFilter.predicates)",
     taxaFromObs: "$compute:hortis.taxaFromObs({self}.pkg, {self}.filteredObs, {self}.taxa.rowById)",
+    // The classes of the filter panel hiding the filters not shown on the pane shown, whose own templates replace the
+    // panel's slots for them - see bioreportr.storyPage.hiddenFilterClasses
+    hiddenFilterClasses: "$compute:bioreportr.storyPage.hiddenFilterClasses({self}.paneFilters, {self}.activePaneKey)",
     statusFilter: {
         $component: {
             $layers: "bioreportr.statusFilter",
-            isActive: "{storyPage}.activePane.visibleFilters"
-        }
-    },
-    collectorFilter: {
-        $component: {
-            $layers: "hortis.collectorFilter",
-            filterName: "Recorder",
-            isActive: "{storyPage}.activePane.visibleFilters"
+            isActive: "$compute:bioreportr.storyPage.filterShown({storyPage}.paneFilters, {self}.filterName, {storyPage}.activePaneKey, {storyPage}.activePane.visibleFilters)"
         }
     },
     map: {
@@ -166,14 +185,26 @@ fluid.def("bioreportr.storyPage", {
             $layers: "hortis.standardChecklist",
             label: "Plants",
             rootId: "47126", // Plantae
-            decorate: "hortis.blitzChecklistDecoration"
+            decorate: "bioreportr.checklistDecoration",
+            acceptRow: "bioreportr.acceptChecklistRow",
+            // In Living Data the search offers the taxa kept off the list too, marked by their status - see
+            // bioreportr.checklistStatusFilter.searchRows
+            search: {
+                $component: {
+                    rows: `$compute:bioreportr.checklistStatusFilter.searchRows({checklist}.idToEntry, {storyPage}.taxa.allRows,
+                        {storyPage}.activePaneKey, {storyPage}.checklistStatusFilter.curationPane)`,
+                    queryAutocomplete: "$method:bioreportr.searchTaxa({self}.rows, {0}:query, {1}:callback, {self}.maxSuggestions)",
+                    renderSuggestion: "bioreportr.checklistStatusFilter.suggestion"
+                }
+            }
         }
     },
     recordReporter: {
         $component: {
             $layers: "bioreportr.recordAndTaxaReporter",
             filtered: "{vizLoader}.finalFilteredObs",
-            all: "{vizLoader}.allObs",
+            // Of the checklist statuses shown, so that a choice of the taxa kept off the list counts them in the total
+            all: "{storyPage}.shownStatusObs",
             taxa: "{vizLoader}.taxaFromObs",
             rowById: "{vizLoader}.taxa.rowById"
         }
@@ -236,8 +267,6 @@ fluid.def("bioreportr.storyPage", {
         baselineYear: 1859,
         analysisYear: 2025
     },
-    // The filters of the analysis's table of taxa, each the members of a hortis.valueFilter
-    taxaFilterRecords: [],
     // The columns of the analysis's table of taxa, as for hortis.dataTable
     taxonColumns: [],
     solowTaxa: {
@@ -258,6 +287,9 @@ fluid.def("bioreportr.storyPage", {
     recordAnnotationsFile: null,
     // The taxa kept off the list by the curation workflow, shown by the Lost Plants gallery - see bioreportr-lostPlantsPane.vue
     excludedTaxaFile: null,
+    // The lost plants found again since the search for them began, marked so in the Lost Plants gallery - see
+    // scripts/prepare_rediscovered.R and bioreportr.lostPlants.select
+    rediscoveredFile: null,
     // The settings of the settings section of the project's bioreportr.yaml, which its R scripts read too, with their
     // defaults - see bioreportr.storyBuild.writeStoryData. Whether the Protected Areas pane keeps only the records
     // which can be mapped - see bioreportr.protectedAreas
@@ -300,7 +332,7 @@ fluid.def("bioreportr.storyPage", {
     },
     solowRecordsCollapsed: true,
     toggleSolowRecords: "$method:bioreportr.storyPage.toggle({self}, solowRecordsCollapsed)",
-    downloadSolowRecords: "$method:bioreportr.storyPage.downloadTaxonObs({self}.solowTaxa.selectedTaxon, {self}.solowTaxonObs)",
+    downloadSolowRecords: "$method:bioreportr.storyPage.downloadTaxonObs({self}.solowTaxa.selectedTaxon, {self}.solowTaxonObs, {self}.regionIndirectionRows)",
     solowClusters: "$compute:bioreportr.solow.clusters({self}.solowEPObs, {self}.solowRadius.radius, {self}.solowParams)",
     solowMapLayer: {
         $component: {
@@ -353,10 +385,20 @@ fluid.def("bioreportr.storyPage", {
     // Becomes true once the page is loaded and has rendered what it derives from its genuine data, which it does over
     // several tasks - the page's material is hidden until then, see layouts/story/baseof.html
     revealed: false,
-    reveal: "$effect:bioreportr.storyPage.reveal({self}, {self}.loaded, {global})",
+    reveal: "$effect:bioreportr.storyPage.reveal({self}, {self}.loaded, {self}.map.map, {global})",
+    revealLater: "$effect:bioreportr.storyPage.revealLater({self}, {self}.loaded, {global})",
     filtersCollapsed: true,
+    // Closes the menu of any search box which opens while the box hasn't the focus - as each does when a taxon is
+    // chosen otherwise than through it, e.g. in the checklist, whose name is then written into the box - see
+    // bioreportr.storyPage.bindAutocompleteMenus
+    autocompleteMenus: {
+        $bindable: {
+            bind: "bioreportr.storyPage.bindAutocompleteMenus({global})",
+            unbind: "bioreportr.unbind({boundValue})"
+        }
+    },
     toggleFilters: "$method:bioreportr.storyPage.toggleFilters({self})",
-    downloadObs: "$method:bioreportr.storyPage.downloadObs({self}.pkg, {self}.finalFilteredObs)",
+    downloadObs: "$method:bioreportr.storyPage.downloadObs({self}.pkg, {self}.finalFilteredObs, {self}.regionIndirectionRows)",
     recordsExpanded: "$compute:hortis.negate({self}.recordsCollapsed)",
     solowRecordsExpanded: "$compute:hortis.negate({self}.solowRecordsCollapsed)",
     solowRecordsSpecies: "$compute:bioreportr.storyPage.taxonLabel({self}.solowTaxa.selectedTaxon)"
@@ -364,8 +406,8 @@ fluid.def("bioreportr.storyPage", {
 
 /**
  * Compute the classes of the parts of the story page which are shown or hidden according to the active pane. A pane
- * whose settings have foldVizControlsOnTaxon, e.g. the curation pane, folds away the checklist once a taxon, or a
- * record, is chosen.
+ * whose settings have foldVizControlsOnTaxon, e.g. the curation pane, folds away its filters and checklist once a taxon,
+ * or a record, is chosen, to a bar at the foot of the column whose button resets the filters, and so unfolds them.
  * @param {PaneSettings} pane - The active pane
  * @param {TaxonRow|null} chosenTaxon - The taxon chosen in the checklist's search, if any
  * @param {String|null} recordId - The id of the record selected, if any
@@ -373,10 +415,16 @@ fluid.def("bioreportr.storyPage", {
  */
 bioreportr.storyPage.classes = function (pane, chosenTaxon, recordId) {
     const hidden = visible => visible ? "" : "fl-hidden";
+    const folded = !!(pane.foldVizControlsOnTaxon && (chosenTaxon || hortis.isValue(recordId)));
     return {
         map: pane.visibleMap ? "" : "mxcw-hideMap",
-        vizControls: hidden(pane.visibleVizControls && !(pane.foldVizControlsOnTaxon && (chosenTaxon || hortis.isValue(recordId)))),
+        vizControls: hidden(pane.visibleVizControls),
+        checklist: hidden(!folded),
+        // Folded, the filters and checklist give way to a bar at the foot of the column, holding the button which resets
+        // the filters - which clears the taxon chosen too, so unfolding them again
+        folded: folded ? "mxcw-viz-folded" : "",
         obsFilters: hidden(pane.visibleObsFilters),
+        list: hidden(pane.visibleObsFilters && pane.visibleListDownload),
         filters: hidden(pane.visibleFilters),
         obsTable: hidden(pane.visibleObsTable),
         solow: hidden(pane.visibleSolow)
@@ -399,7 +447,7 @@ bioreportr.storyPage.renderedClasses = function (that) {
     };
     const classes = read(that.classes) || {};
     const leftPane = read(that.leftPaneClass);
-    const parts = ["map", "vizControls", "obsFilters", "filters", "obsTable", "solow"];
+    const parts = ["map", "vizControls", "checklist", "folded", "obsFilters", "list", "filters", "obsTable", "solow"];
     return {
         ...Object.fromEntries(parts.map(part => [part, typeof(classes[part]) === "string" ? classes[part] : ""])),
         leftPane: typeof(leftPane) === "string" ? leftPane : ""
@@ -492,26 +540,29 @@ bioreportr.storyPage.hasMarkup = markup => !!markup;
                         <div class="mxcw-content imerss-nodismiss-map" data-mxcw-startup-hidden @id="storyPanes"></div>
                     </div>
                     <div @id="contentResizeBar"></div>
-                    <div class="imerss-container @{renderedClasses.vizControls}" data-mxcw-startup-hidden>
+                    <div class="imerss-container @{renderedClasses.vizControls} @{renderedClasses.folded}" data-mxcw-startup-hidden>
                         <div class="imerss-filter-panel @{renderedClasses.obsFilters}" @class="imerss-filters-collapsed:@{filtersCollapsed}">
                             <div class="imerss-panel-label imerss-filters-header">
                                 <button type="button" class="imerss-filters-toggle" aria-expanded="@{filtersCollapsed}"
                                     aria-controls="imerss-main-filters" @onclick="{self}.toggleFilters()">Filters:</button>
+                                <span class="mxcw-folded-label" title="Reset the filters to return to the checklist">Checklist</span>
                                 <div @id="filterControls"></div>
                             </div>
-                            <div id="imerss-main-filters" class="imerss-filters imerss-main-filters @{renderedClasses.filters}">
+                            <div id="imerss-main-filters" class="imerss-filters imerss-main-filters @{renderedClasses.filters} @{hiddenFilterClasses}">
                                 <div class="imerss-filter"></div>
                                 <div class="imerss-status-filter imerss-filter" @id="statusFilter"></div>
+                                <div class="imerss-checklist-status-filter imerss-filter" @id="checklistStatusFilter"></div>
+                                <div class="imerss-taxon-attribute-filters" @id="taxonAttributeFilters"></div>
                                 <div class="imerss-collector-filter imerss-filter" @id="collectorFilter"></div>
                                 <!-- Filled only by a story defining these filters, as the Saanich story does -->
                                 <div class="imerss-locality-filter imerss-filter" @id="localityFilter"></div>
                                 <div class="imerss-time-filter imerss-filter" @id="timePeriodFilter"></div>
                             </div>
                             <div @id="recordReporter"></div>
-                            <div @id="checklist"></div>
+                            <div class="mxcw-checklist-holder @{renderedClasses.checklist}"><div @id="checklist"></div></div>
                         </div>
                         <!-- The Download list panel, filled by a story bearing bioreportr.atlasPanel - see bioreportr-list.vue -->
-                        <div class="mxcw-list-download-holder @{renderedClasses.obsFilters}" @id="list"></div>
+                        <div class="mxcw-list-download-holder @{renderedClasses.list}" @id="list"></div>
                         <div class="mxcw-solow-taxa @{renderedClasses.solow}" @id="solowTaxa"></div>
                     </div>
                 </div>

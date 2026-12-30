@@ -1,0 +1,21 @@
+name,id,correctId,reason
+Anthoxanthum aristatum ssp. aristatum,79576,75472,the id of a taxon which iNaturalist no longer has
+Campanula rotundifolia,984576,62312,the id of the complex rather than the species
+Carex flava,1264456,85484,the id of the complex rather than the species
+Cynosurus echinatus,47695,1628703,the id of a taxon which iNaturalist no longer has
+Eleocharis palustris,1419558,76782,the id of the complex rather than the species
+Eschscholzia californica,48224,48225,the id of its ssp. californica
+Galium aparine,1403902,53059,the id of the complex rather than the species
+Geranium molle,1178020,53076,the id of the complex rather than the species
+Leucanthemum vulgare,1404861,56057,the id of the complex rather than the species
+Mentha piperita,360186,181525,the id of its f. citrata
+Montia parvifolia var. flagellaris,237322,78123,the id of var. parvifolia; iNaturalist has var. flagellaris within the species
+Ornithogalum umbellatum,1125873,56137,the id of the complex rather than the species
+Polygonum aviculare,1290817,78678,the id of the complex rather than the species
+Pyracantha fortuneana,78790,405463,the id of P. crenulata; iNaturalist has it as P. crenatoserrata
+Rosa canina,1125370,55884,the id of a complex which iNaturalist no longer has
+Rosa rubiginosa,1150845,78886,the id of a complex which iNaturalist no longer has
+Solanum nigrum,1351686,79141,the id of the complex rather than the species
+Stellaria media,1087592,53298,the id of the complex rather than the species
+Symphytum officinale,1247945,55724,the id of the complex rather than the species
+Veratrum viride var. eschscholzianum,79484,360545,the id of its species

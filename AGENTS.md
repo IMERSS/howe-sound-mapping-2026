@@ -229,6 +229,12 @@ Any code that manipulates data must respect the structure of the existing data p
   `scripts/project.R`.
 * `R/build.R` copies the files the published site uses into `static/local/data/tabular/`.
 * Shared helpers live in `scripts/utils.R`. Use `timedFread` and `timedWrite` for reading and writing CSV.
+* The projects name, describe and review their plants by one common set of curatorial rules, for the upstream and
+  downstream review processes alike: `notes/curatorial-rules.md`. `scripts/curatorial_rules.R` holds their code, and
+  `scripts/assign_conservation_status.R` and `scripts/assign_accepted_names.R` apply them to each site's summary. Read
+  and write that summary with `read_summary` and `write_summary` of `scripts/utils.R`, which keep the checklist's own
+  name of each plant beside the accepted name shown. Whether a plant is on the checklist, doubtful or planted remains
+  the judgement of each project's reviewers.
 
 Extend these scripts, or add new R scripts in the same style, rather than introducing a separate pipeline.
 

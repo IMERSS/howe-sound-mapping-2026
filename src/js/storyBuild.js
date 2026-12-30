@@ -336,8 +336,10 @@ bioreportr.storyBuild.writeStoryData = function (projectDir, outDir) {
         regionIndirectionFile: file(data.regionIndirection),
         taxaFile: file(data.summary),
         curationHistoryFile: file(data.curationHistory),
+        curationNotesFile: file(data.curationNotes),
         recordAnnotationsFile: file(data.recordAnnotations),
         excludedTaxaFile: file(data.excludedTaxa),
+        rediscoveredFile: file(data.rediscovered),
         ...fluid.transform(settings, value => JSON.stringify(value))
     };
     const text = `<script>

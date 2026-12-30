@@ -16,10 +16,10 @@ data:
   # The taxa set aside from the checklist by that review, written by scripts/prepare_working_list.R and read by
   # scripts/prepare_curation_history.R and scripts/prepare_excluded_taxa.R
   workingList: AHSBR_Tracheophyta_working-list_2026-11-15.csv
-  # The conservation rankings of the region's vascular plants - BC list, COSEWIC status and SARA listing - from
-  # adfsimon-bioinfo's Howe_Sound/2026_synthesis/ranked/Howe_Sound_vascular_plants_reviewed_ranked_curated.csv, read by
-  # scripts/prepare_summary.R
-  rankings: AHSBR_Tracheophyta_conservation-rankings_2026-04-21.csv
+  # The BC Conservation Data Centre's table of rankings, assigned to the iNaturalist taxonomy, a file of big_data (not
+  # checked in), from adfsimon-bioinfo/Howe_Sound/2026_synthesis/rankings, read by scripts/assign_conservation_status.R
+  # and the workflow
+  conservationRanks: bc-cdc_full_2026-04-10-assigned.csv
   # The sources of the ultimate checklist and catalogue above, built by scripts/prepare_ultimate_list.R - each a file of
   # adfsimon-bioinfo, under its checkout named in scripts/project.R. The summary of the 2026 synthesis of the review:
   synthesisSummary: Howe_Sound/2026_synthesis/summary/Howe_Sound_Tracheophyta_summary_2026-04-20.csv

@@ -35,10 +35,14 @@ fluid.def("bioreportr.lostPlants", {
         // Taxa the curators have excluded from the list - flagged doubtful, persisting or planted
         excluded: {label: "Excluded", group: "excluded", title: "Taxa the curators have excluded from the checklist"},
         // Taxa still awaiting review, followed by those never reviewed, most recorded first in each
-        underReview: {label: "Under review", group: ["underReview", "unlisted"], title: "Taxa not yet on the checklist, awaiting review"}
+        // Ordered by the weight of the evidence for each, as the curation workflow scores it - see bioreportr.lostPlants.byConfidence
+        underReview: {label: "Under review", group: ["underReview", "unlisted"], title: "Taxa not yet on the checklist, awaiting review",
+            order: "confidence"}
     },
     // The taxa kept off the list
     excluded: "$compute:bioreportr.lostPlants.loadExcluded({storyPage}.excludedTaxaFile)",
+    // The lost plants found again since the search for them began - shown in the "lost" gallery too, marked as found
+    rediscovered: "$compute:bioreportr.lostPlants.loadExcluded({storyPage}.rediscoveredFile)",
     // The gallery shown
     gallery: "lost",
     // The pane to which a plant of a gallery marked `find` is followed - the extirpation risk analysis, where its
@@ -112,13 +116,15 @@ bioreportr.lostPlants.loadExcluded = function (file) {
  */
 bioreportr.lostPlants.plantsOnceShown = (storyPage, that, activatedPanes) => activatedPanes.LostPlants ?
     bioreportr.lostPlants.select(storyPage.taxa.allRows, storyPage.pkg, that, storyPage.recordAnnotations, storyPage.statusById,
-        storyPage.sightingPredicates, that.galleries, that.excluded) : {};
+        storyPage.sightingPredicates, that.galleries, that.excluded, that.rediscovered) : {};
 
 /**
  * Select the plants of each gallery from the site's data. The galleries of reporting statuses hold the native species
  * of their status - and the "lost" gallery, highest extirpation probability first, only those whose Solow EP is at
  * least `minEP` or which have no more than `maxRecords` records. A gallery with a `group` holds the excluded taxa of
- * that group, most recorded first.
+ * that group, most recorded first. The lost plants found again since the search for them began, by a find of research
+ * grade, are added to the "lost"
+ * gallery, each marked by its row of the rediscovered file as `found`, though they are no longer of its status.
  * @param {TaxonRow[]} taxaRows - All taxa
  * @param {VizPackage} pkg - The data package
  * @param {Object} options - Members `minEP` and `maxRecords`
@@ -129,10 +135,11 @@ bioreportr.lostPlants.plantsOnceShown = (storyPage, that, activatedPanes) => act
  * @param {Object[]} sightingPredicates - The predicates of a sighting - see the story page's member sightingPredicates
  * @param {Object<String, Object>} galleries - The galleries, by key - see bioreportr.lostPlants
  * @param {Object[]} excluded - The taxa kept off the list - see bioreportr.lostPlants.loadExcluded
+ * @param {Object[]} [rediscovered] - The lost plants found again - see scripts/prepare_rediscovered.R
  * @return {Object<String, Object[]>} The plants of each gallery, by its key, each with members `taxon`, `nRecords`,
- * `nUnmapped` and `lastRecorded`, and for an excluded taxon `excluded`, its row
+ * `nUnmapped` and `lastRecorded`, for an excluded taxon `excluded`, its row, and for a plant found again `found`, its row
  */
-bioreportr.lostPlants.select = function (taxaRows, pkg, options, annotations, statusById, sightingPredicates, galleries, excluded) {
+bioreportr.lostPlants.select = function (taxaRows, pkg, options, annotations, statusById, sightingPredicates, galleries, excluded, rediscovered) {
     // The sightings of each taxon counted towards EP, how many of them can't be mapped, and the year of the last - by one
     // query grouping them by taxon
     const year = {year: "eventDate"};
@@ -149,18 +156,35 @@ bioreportr.lostPlants.select = function (taxaRows, pkg, options, annotations, st
             nRecords: result.measures.nRecords[g], nUnmapped: result.measures.nUnmapped[g], lastRecorded: result.measures.lastRecorded[g]
         });
     }
+    const withSightings = taxon => ({taxon, ...(sightings.get(taxon.id) || {nRecords: 0, nUnmapped: 0, lastRecorded: NaN})});
     const ofStatus = status => taxaRows
         .filter(taxon => taxon.inSummary && taxon.introduction_status === "native" && statusById[taxon.id] === status)
-        .map(taxon => ({taxon, ...(sightings.get(taxon.id) || {nRecords: 0, nUnmapped: 0, lastRecorded: NaN})}));
+        .map(withSightings);
+    // Only a find confirmed by the community - of research grade - checks a plant off. Any other is left for the
+    // curators to review, its plant shown as still lost
+    const confirmed = row => row.research_grade === true || String(row.research_grade).toUpperCase() === "TRUE";
+    const foundById = new Map(fluid.makeArray(fluid.unwrapProxy(rediscovered)).filter(confirmed).map(row => [String(row.id), row]));
+    const taxonById = new Map(taxaRows.map(taxon => [String(taxon.id), taxon]));
     const ofGroup = group => (excluded || []).filter(row => fluid.makeArray(group).includes(row.group)).map(row => ({
         taxon: {id: row.id, scientificName: row.scientificName, commonName: row.commonName},
         nRecords: +row.n_records || 0, nUnmapped: 0, lastRecorded: parseInt(row.last_record_date, 10), excluded: row
     }));
-    return fluid.transform(galleries, ({status, group}, key) => {
+    return fluid.transform(galleries, ({status, group, order}, key) => {
         const plants = group ? ofGroup(group) : ofStatus(status);
-        return key === "lost" ? plants
+        if (order === "confidence") {
+            return plants.sort(bioreportr.lostPlants.byConfidence);
+        }
+        if (key !== "lost") {
+            return plants;
+        }
+        const lost = plants
             .filter(({taxon, nRecords}) => +taxon.solow_EP >= options.minEP || nRecords > 0 && nRecords <= options.maxRecords)
-            .sort((a, b) => +b.taxon.solow_EP - +a.taxon.solow_EP || a.taxon.scientificName.localeCompare(b.taxon.scientificName)) : plants;
+            .sort((a, b) => +b.taxon.solow_EP - +a.taxon.solow_EP || a.taxon.scientificName.localeCompare(b.taxon.scientificName))
+            .map(plant => foundById.has(String(plant.taxon.id)) ? {...plant, found: foundById.get(String(plant.taxon.id))} : plant);
+        const shown = new Set(lost.map(plant => String(plant.taxon.id)));
+        const found = [...foundById.values()].filter(row => !shown.has(String(row.id)) && taxonById.has(String(row.id)))
+            .map(row => ({...withSightings(taxonById.get(String(row.id))), found: row}));
+        return lost.concat(found);
     });
 };
 
@@ -175,6 +199,27 @@ bioreportr.lostPlants.nameMarkup = function (name) {
         "$1<span class=\"mxcw-lost-rank\">$2</span>");
 };
 
+// The ranks of the confidence which the curation workflow, checklist-catalogue-alignment-workflow, gives each taxon of its
+// working list from the weight of the evidence for it - its vouchers, its presence on the BC reference list, its records
+// and how many of them still need identifying. A taxon which never reached the list has none, having scored too low
+bioreportr.lostPlants.confidenceRanks = {"high": 0, "medium-high": 1, "medium-low": 2, "low": 3};
+
+/**
+ * Compare two plants kept off the checklist by the weight of the evidence for them - the most confident first, and of
+ * equal confidence, the most recorded.
+ * @param {Object} a - A plant, as selected by `bioreportr.lostPlants.select`
+ * @param {Object} b - Another
+ * @return {Number} Their order
+ */
+bioreportr.lostPlants.byConfidence = function (a, b) {
+    const rank = plant => bioreportr.lostPlants.confidenceRanks[plant.excluded?.confidence] ?? 4;
+    return rank(a) - rank(b) || b.nRecords - a.nRecords || a.taxon.scientificName.localeCompare(b.taxon.scientificName);
+};
+
+// The weight of the evidence for a plant kept off the checklist, as its card gives it
+bioreportr.lostPlants.confidenceLabel = excluded => excluded?.confidence ? `${excluded.confidence} evidence` :
+    excluded?.group === "unlisted" ? "not yet scored" : "";
+
 /**
  * Render one plant of the gallery, as a card which turns over to show its curatorial notes.
  * @param {Object} plant - A plant as selected by `bioreportr.lostPlants.select`
@@ -187,16 +232,20 @@ bioreportr.lostPlants.renderCard = function (plant, photo) {
     const name = encode(plant.taxon.scientificName);
     const details = [plant.taxon.commonName, plant.lastRecorded && "last recorded " + plant.lastRecorded].filter(Boolean).join(" · ");
     const unmapped = !plant.excluded && plant.nRecords > 0 && plant.nUnmapped === plant.nRecords ? "<span class=\"mxcw-lost-unmapped\">⚠ no mapped records</span>" : "";
-    const reason = plant.excluded ? `<span class="mxcw-lost-reason">${encode(plant.excluded.reason)}</span>` : "";
+    const confidence = bioreportr.lostPlants.confidenceLabel(plant.excluded);
+    // A lost plant found again is marked with a check over its photo, and when it was found
+    const found = plant.found ? `<span class="mxcw-lost-found-mark" aria-hidden="true">✓</span>` : "";
+    const foundLine = plant.found ? `<span class="mxcw-lost-found">Found again ${encode(String(plant.found.last_found).slice(0, 4))}</span>` : "";
+    const reason = plant.excluded ? `<span class="mxcw-lost-reason">${encode(plant.excluded.reason + (confidence ? " · " + confidence : ""))}</span>` : "";
     const credit = photo ? photo.attribution.replace(/, uploaded by .*$/, "").replace(", some rights reserved", "") : "";
     const image = photo ? `<img src="${encode(photo.medium_url)}" alt="${name}" loading="lazy">` : "<span class=\"mxcw-lost-noimage\" aria-hidden=\"true\"></span>";
     // The card turns over to show the plant's notes on its back, filled as it turns - see bioreportr.lostPlants.click
-    return `<div class="mxcw-lost-card" data-taxon-id="${encode(plant.taxon.id)}"><div class="mxcw-lost-flip">
-        <button type="button" class="mxcw-lost-front" aria-expanded="false">
-            ${image}
+    return `<div class="mxcw-lost-card${plant.found ? " mxcw-lost-card-found" : ""}" data-taxon-id="${encode(plant.taxon.id)}"><div class="mxcw-lost-flip">
+        <button type="button" class="mxcw-lost-front" aria-expanded="false"${plant.found ? " title=\"Found again since the search began\"" : ""}>
+            ${image}${found}
             <span class="mxcw-lost-name">${bioreportr.lostPlants.nameMarkup(plant.taxon.scientificName)}</span>
             <span class="mxcw-lost-details">${encode(details)}</span>
-            ${reason}${unmapped}
+            ${foundLine}${reason}${unmapped}
             <span class="mxcw-lost-credit">${encode(credit)}</span>
         </button>
         <div class="mxcw-lost-back" aria-hidden="true"></div>
@@ -417,6 +466,7 @@ bioreportr.lostPlants.backMarkup = function (plant, {historyById, sources, byTax
     // The plant's facts, run together on one line - for a taxon kept off the list, the curators' decision on it first
     const facts = (excluded ? [
         excluded.reason && excluded.reason[0].toUpperCase() + excluded.reason.slice(1),
+        bioreportr.lostPlants.confidenceLabel(excluded),
         excluded.introduction_status,
         plant.nRecords && plural(plant.nRecords, "record") + (+excluded.n_research_grade ? `, ${bioreportr.formatCount(+excluded.n_research_grade)} research grade` : ""),
         span(year(excluded.first_record_date), year(excluded.last_record_date))
@@ -446,7 +496,9 @@ bioreportr.lostPlants.backMarkup = function (plant, {historyById, sources, byTax
  * Render a plant's curatorial notes simply, as the back of its card has room for - each note a paragraph, oldest first,
  * followed by its source in parentheses, and then the notes added through the site, by their authors. A note repeated
  * word for word by a later source is shown once, citing both. A source's citation is its `cite`, if it gives one -
- * empty for a source whose notes are signed already, e.g. the reviewers' - or else its name. The curation pane's History
+ * empty for a source whose notes are signed already, e.g. the reviewers' - or else its name. A source whose `oneByOne` is
+ * true, and whose notes the history gives one by one, is shown as those notes, each cited to its author, as the notes
+ * added through the site are - see bioreportr.curation.loadHistory. The curation pane's History
  * tab shows the same notes in full, with their sources as headings - see bioreportr.curationForm.historyMarkup.
  * @param {TaxonRow} taxon - The plant
  * @param {Object<String, Object>} historyById - The history of the curatorial notes on each taxon, by id
@@ -459,7 +511,12 @@ bioreportr.lostPlants.notesMarkup = function (taxon, historyById, sources, byTax
     const linkify = bioreportr.curationForm?.linkify || encode;
     const history = historyById[taxon.id] || {};
     const notes = [];
-    sources.filter(({field}) => history[field]).forEach(({field, source, cite}) => {
+    sources.filter(({field}) => history[field]).forEach(({field, source, cite, oneByOne}) => {
+        // A source whose notes are given one by one is shown as they are, each cited to its author
+        if (oneByOne && history.splitNotes) {
+            history.splitNotes.forEach(note => notes.push({text: String(note.comment).trim(), cites: [note.author]}));
+            return;
+        }
         const text = String(history[field]).trim();
         const citation = cite ?? source;
         const same = notes.find(note => note.text === text);
@@ -512,6 +569,13 @@ bioreportr.lostPlants.click = function (storyPage, event) {
         lostPlants.gallery = tab.dataset.gallery;
     } else if (action) {
         const taxonId = action.dataset.taxonId;
+        // A taxon kept off the checklist is shown with its records only once its status is chosen in the Checklist status
+        // filter, which these actions choose together with it - see bioreportr.checklistStatusFilter
+        const plant = (lostPlants.plants[lostPlants.gallery] || []).find(candidate => String(candidate.taxon.id) === String(taxonId));
+        if (plant?.excluded && bioreportr.checklistStatusFilter) {
+            const status = plant.excluded.group === "excluded" ? "excluded" : "underReview";
+            bioreportr.checklistStatusFilter.choose(storyPage, ["listed", status]);
+        }
         if (action.dataset.action === "curate") {
             bioreportr.curation.open(storyPage, taxonId);
         } else if (action.dataset.action === "find") {
@@ -758,7 +822,13 @@ bioreportr.lostPlants.bindEvents = function (storyPage, window) {
     }
     const binding = bioreportr.binding();
     binding.listen(dokkument, "click", event => {
-        if (event.target.closest?.(".mxcw-lost-gallery-pane")) {
+        // A link in the pane's text to one of the gallery's tabs, e.g. that of the plants under review
+        const goto = event.target.closest?.(".mxcw-lost-goto[data-gallery]");
+        if (goto) {
+            storyPage.lostPlants.gallery = goto.dataset.gallery;
+            bioreportr.lostPlants.search(storyPage.lostPlants).target = null;
+            dokkument.querySelector(".mxcw-dataPane-LostPlants")?.scrollTo({top: 0, behavior: "smooth"});
+        } else if (event.target.closest?.(".mxcw-lost-gallery-pane")) {
             bioreportr.lostPlants.click(storyPage, event);
         }
     });
@@ -816,7 +886,11 @@ bioreportr.lostPlants.showText = function (gallery, activePaneKey, window) {
 
 // Blank until the gallery of lost plants has loaded, so that the text reads "The gallery shows native species" rather
 // than a count of none
-bioreportr.lostPlants.count = cards => cards.lost?.complete && cards.lost.cards.length > 0 ? String(cards.lost.cards.length) : "";
+// The number of plants still lost - those found again, though shown in the gallery, are not counted
+bioreportr.lostPlants.count = function (cards) {
+    const lost = cards.lost?.complete ? cards.lost.cards.filter(card => !card.includes("mxcw-lost-card-found")) : [];
+    return lost.length > 0 ? String(lost.length) : "";
+};
 
 // The gallery is shown in the Lost Plants pane's data pane, in place of the map
 bioreportr.lostPlants.paneMarkup = galleryMarkup => ({LostPlants: galleryMarkup});
@@ -909,6 +983,41 @@ bioreportr.lostPlants.paneMarkup = galleryMarkup => ({LostPlants: galleryMarkup}
 .mxcw-lost-card:not(.mxcw-lost-flipped) .mxcw-lost-back {
     visibility: hidden;
     transition: visibility 0s 450ms;
+}
+
+/* A lost plant found again since the search began bears a green check over its photo - see bioreportr.lostPlants.renderCard */
+.mxcw-lost-card-found .mxcw-lost-front {
+    position: relative;
+}
+
+.mxcw-lost-found-mark {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    background: #2e9d4a;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* The check in the pane's text, in the green of the cards' checks */
+.mxcw-lost-found-check {
+    color: #7fd88f;
+}
+
+.mxcw-lost-found {
+    color: #7fd88f;
+    font-size: var(--story-small);
+    font-weight: 700;
 }
 
 .mxcw-lost-front img {
@@ -1252,6 +1361,84 @@ bioreportr.lostPlants.paneMarkup = galleryMarkup => ({LostPlants: galleryMarkup}
     line-height: 1.5;
     text-align: center;
     text-wrap: pretty;
+}
+
+/* The note beneath every tab that the record is uncertain, inviting review - written in the pane's R Markdown as a
+   ::: {.mxcw-lost-review} block, with a title and a call to action of its own. Set apart by a cream outline on a lighter
+   ground, its title a size up with a warning mark, and its call to action a cream button as the gallery's actions are,
+   so that it is seen at a glance without adding to the reading */
+.mxcw-paneKey-LostPlants .mxcw-lost-review {
+    max-width: 31em;
+    margin: 0 auto clamp(14px, 2.6vh, 26px);
+    /* Its title, text and button stacked with one even gap between them, rather than each paragraph's margin */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 18px 16px;
+    background: rgba(253, 242, 206, 0.08);
+    border: 1px solid rgba(253, 242, 206, 0.55);
+    border-left: 4px solid #FDF2CE;
+    border-radius: var(--data-table-radius);
+    text-align: left;
+}
+
+.mxcw-paneKey-LostPlants .mxcw-lost-review p {
+    margin: 0;
+    color: #d6e8ee;
+    font-size: var(--story-data);
+    line-height: 1.45;
+    text-align: left;
+    text-wrap: pretty;
+}
+
+/* pandoc sets an empty paragraph either side of the title, written as raw HTML, which would add gaps of their own */
+.mxcw-paneKey-LostPlants .mxcw-lost-review p:empty {
+    display: none;
+}
+
+.mxcw-paneKey-LostPlants .mxcw-lost-review p.mxcw-lost-review-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.25;
+    color: #FDF2CE;
+    font-size: var(--story-reading-text);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.mxcw-paneKey-LostPlants .mxcw-lost-review-title::before {
+    content: "⚠";
+}
+
+.mxcw-paneKey-LostPlants .mxcw-lost-review a.mxcw-lost-review-cta {
+    display: block;
+    width: fit-content;
+    margin: 4px auto 0;
+    padding: 7px 18px;
+    color: #0d3040;
+    font-size: var(--story-data);
+    font-weight: 700;
+    text-decoration: none;
+    background: #FDF2CE;
+    border-radius: 999px;
+    transition: background 150ms;
+}
+
+.mxcw-paneKey-LostPlants .mxcw-lost-review a.mxcw-lost-review-cta:hover,
+.mxcw-paneKey-LostPlants .mxcw-lost-review a.mxcw-lost-review-cta:focus-visible {
+    background: #fff;
+}
+
+/* A link in the text to one of the gallery's tabs, set as a link though it is a button */
+.mxcw-paneKey-LostPlants .mxcw-lost-goto {
+    padding: 0;
+    font: inherit;
+    color: #FDF2CE;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
 .mxcw-paneKey-LostPlants :is(.mxcw-sectionColumn, .mxcw-lost-text) > p :is(strong, .mxcw-callout),

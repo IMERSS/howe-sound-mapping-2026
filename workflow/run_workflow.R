@@ -9,14 +9,19 @@
 #   one Darwin Core file for each keys/duplicate_decisions.csv
 # 3 pool them into the catalogue  records/digitized/DarwinCore    -> synthesized, keys/review_key.csv, keys/georeferences_to_review.csv
 #
-# The steps which follow in Galiano's workflow - the review decisions, the working list and the review workbook - are still to come, and
-# the website does not read the catalogue yet.
+# 4 pool the review decisions     keys, summaries, synthesized    -> keys/common_review_key.csv
+# 5 write the working list        keys/common_review_key.csv      -> working_list
+#
+# The last step of Galiano's workflow, the review workbook, is still to come, and the website does not read the catalogue or working
+# list yet.
 
 # The scripts of a step which are apart in its list run side by side; those together, one after the other
 steps <- list(
   list(c("digitize_GBIF.R", "digitize_CPNWH_vascular_plants.R"), "digitize_GBIF_specimens_by_locality.R", "digitize_UNESCO_2020_list.R", c("digitize_Whistler_BioBlitz_2015.R", "digitize_Biodiversity_Squamish_checklist.R"), "test_deduplicate_records.R"),
   list("write_one_DwC_file_per_source.R"),
-  list("Tracheophyta_consolidate_occurrence_records_DwC.R"))
+  list("Tracheophyta_consolidate_occurrence_records_DwC.R"),
+  list("pool_review_decisions.R"),
+  list("Tracheophyta_working_list.R"))
 
 arguments <- commandArgs(trailingOnly = TRUE)
 from <- if (length(arguments) > 0) as.integer(arguments[1]) else 1

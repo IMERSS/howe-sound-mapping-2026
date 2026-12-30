@@ -31,6 +31,9 @@ project <- list(
   filterObs = function (obs) obs %>% filter(!is.na(genus)),
   # The summary of the catalogue's taxa
   summaryFile = file.path("tabular_data", config$summary),
+  # The columns of the checklist naming each taxon and giving its provincial and national statuses, read by
+  # scripts/assign_conservation_status.R for any taxon which the BC CDC's rankings don't rank
+  conservation = list(name = "taxonName"),
   # The settings of the curation history and of the taxa kept off the checklist, read by
   # scripts/prepare_curation_history.R and scripts/prepare_excluded_taxa.R. The notes of this project's checklist, and
   # the reasons of its review for setting taxa aside, are the compiler's own, unsigned, in one column each - so there

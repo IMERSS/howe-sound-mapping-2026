@@ -41,6 +41,14 @@ fluid.def("bioreportr.storyMap", {
             renderTooltip: "$method:bioreportr.cellTooltip.render({libreMap}.obsQuantiser.grid, {vizLoader}.taxa.rowById, {0}:cellId)"
         }
     },
+    // The map's own test for having loaded may miss it - see bioreportr.storyMap.whenLoaded
+    readyMap: {
+        $effect: [{
+            namespace: "load",
+            func: "bioreportr.storyMap.whenLoaded",
+            args: "{self}.map"
+        }]
+    },
     showPane: "$effect:bioreportr.storyMap.showPane({self}, {self}.readyMap, {storyPage}.mapData, {storyPage}.activePaneKey)",
     // The map whose camera has been placed, which subsequently flies rather than jumps to each pane
     placedMap: {$transient: null},
@@ -76,4 +84,25 @@ fluid.def("bioreportr.storyMap", {
         }
     }
 });
+
+/**
+ * Wait for a map to load, as hortis.libreMap.whenLoaded does, but also when its "load" has already been fired.
+ * MapLibre fires "load" only once, and `map.loaded()` is false again whenever the map has something to redraw, e.g. after
+ * a resize. Should the map's data arrive at such a moment after the "load", a listener for "load" alone would wait
+ * for ever, leaving the map blank. "idle" is fired whenever the map finishes drawing, so either will do.
+ * TODO: offer upstream to imerss-bioinfo's libreMap.js, and remove once its release holds it
+ * @param {maplibregl.Map} map - The map
+ * @return {maplibregl.Map|Promise<maplibregl.Map>} The map if it has loaded, or else a promise for it once it has
+ */
+bioreportr.storyMap.whenLoaded = function (map) {
+    return map.loaded() ? map : new Promise(resolve => {
+        const loaded = () => {
+            map.off("load", loaded);
+            map.off("idle", loaded);
+            resolve(map);
+        };
+        map.on("load", loaded);
+        map.on("idle", loaded);
+    });
+};
 </script>

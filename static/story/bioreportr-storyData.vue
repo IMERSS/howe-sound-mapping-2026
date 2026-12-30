@@ -12,7 +12,9 @@ fluid.def("bioreportr.storyData", {
     regionIndirectionFile: "../local/data/tabular/AHSBR_Tracheophyta_ultimate-catalogue_2026-06-16-selected-regionIndirection.csv",
     taxaFile: "../local/data/tabular/AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-prepared-taxa.csv",
     curationHistoryFile: "../local/data/tabular/AHSBR_Tracheophyta_curation-history_2026-11-15.csv",
+    curationNotesFile: null,
     recordAnnotationsFile: null,
-    excludedTaxaFile: "../local/data/tabular/AHSBR_Tracheophyta_excluded-taxa_2026-11-15.csv"
+    excludedTaxaFile: "../local/data/tabular/AHSBR_Tracheophyta_excluded-taxa_2026-11-15.csv",
+    rediscoveredFile: null
 });
 </script>

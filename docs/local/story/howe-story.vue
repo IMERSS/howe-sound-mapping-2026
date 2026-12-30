@@ -73,13 +73,6 @@ fluid.def("howe.story", {
         {key: "id", label: "ID"},
         {key: "iNaturalistTaxonName", label: "Link name"}
     ],
-    taxaFilterRecords: [
-        {filterName: "Infrataxon Status", fieldName: "infrataxon_status", fieldValues: ["infrataxon", "non-infrataxon"]},
-        {filterName: "Introduction Status", fieldName: "introduction_status", fieldValues: ["native", "exotic", "unknown"]},
-        {filterName: "Provenance Status", fieldName: "provenance_status", fieldValues: ["voucher", "no_voucher", "unknown"]},
-        {filterName: "Conservation Status", fieldName: "provincial_concern", fieldValues: ["concern", "secure"]},
-        {filterName: "Graminoid status", fieldName: "graminoid", fieldValues: ["graminoid", "non-graminoid"], valueOf: "hortis.graminoidValue"}
-    ],
     // The Download list panel names the story's whole area so, and its files so - see bioreportr-list.vue
     list: {
         $component: {
