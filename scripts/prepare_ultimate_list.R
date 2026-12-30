@@ -79,14 +79,6 @@ solowByTaxon <- do.call(rbind, lapply(split(seq_len(nrow(sighted)), sighted$taxo
 # A taxon is vouchered if any record of it is a preserved specimen
 vouchered <- unique(catalogue$taxonName[catalogue$basisOfRecord %in% c("PRESERVED_SPECIMEN", "PreservedSpecimen")])
 
-# A species is of provincial concern if its BC Conservation Data Centre rank is S1 to S3 - refined by
-# scripts/prepare_summary.R, which judges the whole of a range
-provincialConcern <- function (status) {
-  status <- str_trim(status)
-  digit <- suppressWarnings(as.integer(substr(status, 2, 2)))
-  ifelse(str_detect(status, "^S\\d"), ifelse(digit <= 3, "concern", "secure"), "unknown")
-}
-
 ranks <- c("kingdom", "phylum", "subphylum", "superclass", "class", "subclass", "superorder", "order", "suborder",
            "superfamily", "family", "subfamily", "tribe", "hybrid", "subspecies", "variety")
 # The provincial status of taxa whose rank or its year in the synthesis is out of date is corrected
@@ -119,7 +111,6 @@ list <- cbind(list, data.frame(
   linkName = summary$scientificName))
 list$graminoid_status <- ifelse(list$family %in% c("Poaceae", "Cyperaceae", "Juncaceae", "Typhaceae"), "graminoid", "non-graminoid")
 list$infrataxon_status <- ifelse(str_detect(list$taxonName, " (?:ssp|subsp|var)\\. "), "infrataxon", "non-infrataxon")
-list$provincial_concern <- provincialConcern(list$provincial_conservation_status)
 list$national_concern <- ifelse(str_trim(list$national_conservation_status) != "", "concern", "unknown")
 list$provenance_status <- ifelse(list$taxonName %in% vouchered, "voucher",
   ifelse(list$taxonName %in% catalogue$taxonName, "no_voucher", "unknown"))

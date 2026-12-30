@@ -1,0 +1,6 @@
+"name","taxonID","action","newName","reason","decidedBy","date"
+"Graphephorum wolfii","361652","reject","","no record: known only from the gathering Peterson 18754, which is Trisetum cernuum","Andrew Simon","2026-12-28"
+"Agrostis canina","158132","reject","","no record: known only from a specimen of Agrostis tenuis, a synonym of A. capillaris","Andrew Simon","2026-12-28"
+"Festuca ovina","125903","reject","","no record: known only from four specimens of Festuca saximontana var. purpusiana","Andrew Simon","2026-12-28"
+"Carex tahoensis","76118","accept","","UBC V205854, identified by Frank Lomer in 2023; Carex foenea before","Andrew Simon","2026-12-28"
+"Festuca saximontana var. purpusiana","240797","accept","","four specimens of UBC","Andrew Simon","2026-12-28"

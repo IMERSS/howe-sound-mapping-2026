@@ -8,7 +8,7 @@ assignedTaxa <-    timedFread("tabular_data/AHSBR_Tracheophyta_ultimate-merged-s
 assignedSummary <- timedFread("tabular_data/AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-assigned.csv")
 assignedSummary$inSummary = 1
 
-# Each species' provincial concern, judged from its rank, and its reporting status, confirmed if found again since
+# Each species' provincial concern, judged from its BC list and national statuses, and its reporting status, confirmed if found again since
 # 2000, are those of prepare_summary.R, which writes the -orig summary - taken from there, so that a change to either
 # needs no fresh assignment of names
 origSummary <- timedFread("tabular_data/AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-orig.csv")
