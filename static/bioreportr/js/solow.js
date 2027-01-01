@@ -45,6 +45,14 @@ bioreportr.solowRadius.display = function (index) {
     };
 };
 
+bioreportr.solowRadius.decode = function (text, defaultIndex) {
+    const index = bioreportr.solowRadius.SNAP_VALUES.indexOf(Number(text));
+    return index === -1 ? defaultIndex : index;
+};
+
+bioreportr.solowRadius.encode = (index, defaultIndex) =>
+    index === defaultIndex ? fluid.deleteMarker : String(bioreportr.solowRadius.indexToRadius(index));
+
 bioreportr.solowRadius.input = function (event, that) {
     that.selectedIndex = parseInt(event.target.value, 10);
 };

@@ -3,6 +3,8 @@ title: Community contributions to our knowledge of the regional plant diversity
 shortTitle: Community Science
 weight: 6
 knit: (function(input, ...) { source(here::here("R/knit_render.R"), local = TRUE)$value(input, ...) })
+# The taxon whose photo is shown when this pane is shared, e.g. on social media - see writeSharePages in storyBuild.js
+shareTaxon: 564970 # river beauty
 ---
 
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}

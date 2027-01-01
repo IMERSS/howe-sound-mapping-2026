@@ -8,6 +8,8 @@ regionField: Protected
 visibleGrid: false
 # The component rendering this pane's section, into whose template npm run story writes it - see AGENTS.md
 paneComponent: bioreportr.protectedPane
+# The taxon whose photo is shown when this pane is shared, e.g. on social media - see writeSharePages in storyBuild.js
+shareTaxon: 1096279 # western bunchberry
 ---
 
 ## Native plant diversity within protected areas

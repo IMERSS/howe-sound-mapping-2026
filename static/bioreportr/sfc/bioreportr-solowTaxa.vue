@@ -118,67 +118,44 @@ fluid.def("bioreportr.solowTaxa", {
                 <div @id="filterControls"></div>
             </div>
             <div class="imerss-filters imerss-taxa-filters">
-                <div class="imerss-ep-filter imerss-filter" @id="epFilter"></div>
+                <div @id="epFilter"></div>
                 <div @id="filters"></div>
             </div>
         </div>
         <div class="imerss-reporter imerss-record-reporter mxcw-solow-reporter"><p>Displaying <b>@{shownCount}</b> of <span>@{allCount}</span> taxa</p></div>
-        <div class="mxcw-solow-search-holder" @id="search"></div>
+        <div @id="search"></div>
         <div @id="taxaTable"></div>
     </div>
 </template>
 
 <style>
-/* The count and the search above the species list, inset as those above the other panes' checklists are */
-.mxcw-solow-taxa .mxcw-solow-reporter {
-    flex: none;
-    padding: 2px 8px 0;
-}
-
-.mxcw-solow-taxa .mxcw-solow-search-holder {
-    flex: none;
-    padding: 0 6px;
-}
-
-/* Spaced from its label as the atlas checklist's search is, past its download button */
-.mxcw-solow-search .imerss-search-checklist {
-    margin-left: 12px;
-}
-
+/* The filters, the count and the search above the species list share two edges - their labels begin at one, and their choices
+   and the search box at the other, in the columns of the filters of the other panes, as imerss-story.css styles them */
 .mxcw-solow-taxa .mxcw-taxa-filters-holder {
     flex: none;
+    padding: 2px 12px 2px 14px;
 }
-/* The filters are styled with those of the records, in imerss-story.css, but flow along the lines of the panel, as many to
-   each as fit, and collapse as theirs do */
-.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) {
-    display: flex;
-    flex-flow: row wrap;
+
+.mxcw-solow-taxa .imerss-taxa-filters {
     flex: none;
-    align-content: flex-start;
-    gap: 4px 14px;
     height: auto;
 }
-.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter,
-.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) .imerss-ep-filter-body {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-    width: auto;
-    margin: 0;
+
+.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) {
     padding: 0;
 }
-.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-body {
-    width: auto;
+
+.mxcw-solow-taxa .mxcw-solow-reporter {
+    flex: none;
+    padding: 2px 8px 0 14px;
 }
-.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) :is(.imerss-filter-title, .imerss-filter-row) {
-    font-size: 13px;
+
+.mxcw-solow-taxa .imerss-filters-toggle {
+    margin-left: 0;
+    padding-left: 0;
 }
-.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-row {
-    padding: 0 7px;
-    line-height: 1.35;
-}
-.mxcw-solow-taxa .imerss-filters-collapsed :is(#imerss-main-filters, .imerss-taxa-filters) {
+
+.mxcw-solow-taxa .imerss-filters-collapsed .imerss-taxa-filters {
     display: none;
 }
 </style>

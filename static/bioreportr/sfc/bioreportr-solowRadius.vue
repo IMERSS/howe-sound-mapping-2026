@@ -5,10 +5,18 @@
 // The slider choosing the radius within which observations of a taxon belong to the same population
 fluid.def("bioreportr.solowRadius", {
     $layers: "fluid.component",
-    // The index of the default radius among the snap values, which a story may override along with selectedIndex
+    // The index of the default radius among the snap values, which a story may override
     // - 1000 m, the third of them
     defaultIndex: 2,
-    selectedIndex: 2,
+    // Held in the URL as the radius in metres, unless it is the default
+    selectedIndex: {
+        $lens: {
+            source: "{hashManager}.hash",
+            path: "radius",
+            forward: "bioreportr.solowRadius.decode({0}, {self}.defaultIndex)",
+            backward: "bioreportr.solowRadius.encode({0}, {self}.defaultIndex)"
+        }
+    },
     defaultRadius: "$compute:bioreportr.solowRadius.indexToRadius({self}.defaultIndex)",
     radius: "$compute:bioreportr.solowRadius.indexToRadius({self}.selectedIndex)",
     display: "$compute:bioreportr.solowRadius.display({self}.selectedIndex)",

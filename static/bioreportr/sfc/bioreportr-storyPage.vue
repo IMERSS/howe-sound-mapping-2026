@@ -88,8 +88,10 @@ fluid.def("bioreportr.storyPage", {
     // page's columns, are rendered from the first, and the main resize bar stands where it will stay
     renderedClasses: "$compute:bioreportr.storyPage.renderedClasses({self})",
     selectPane: "$method:bioreportr.storyPage.selectPane({self}, {0}:paneKey)",
-    // The reporting status chosen in the status filter, or in the legend of a map coloured by status
-    selectedStatus: null,
+    // The reporting status chosen in the status filter, or in the legend of a map coloured by status, held in the URL
+    selectedStatus: "{hashManager}.hash.status",
+    // The year to which the user moved the timeline of a pane, held in the URL
+    timelineYear: "{hashManager}.hash.year",
     // The region selected on the map or its legend, held in the URL - undefined if none is selected
     selectedRegion: "{hashManager}.hash.region",
     selectRegion: "$method:bioreportr.storyPage.selectRegion({self}, {0}:region)",
@@ -315,6 +317,22 @@ fluid.def("bioreportr.storyPage", {
     selectTopSpecies: "$effect:bioreportr.storyPage.selectTopSpecies({self}, {self}.solowShown, {self}.loaded, {self}.solowTaxa.taxaTable.displayRows)",
     // true once it has been opened on its top species - see bioreportr.storyPage.selectTopSpecies
     topSpeciesSelected: {$transient: false},
+    // That species, unless the URL named another
+    openingPlant: {$transient: null},
+    // The id of the plant chosen in the pane, held in the URL - undefined whilst it is the one the pane opened on
+    selectedPlant: "{hashManager}.hash.plant",
+    holdPlant: "$effect:bioreportr.storyPage.holdPlant({self}, {self}.solowShown, {self}.solowTaxa.selectedTaxon)",
+    restorePlant: "$effect:bioreportr.storyPage.restorePlant({self}, {self}.selectedPlant)",
+    // What is shown has an address of its own, so that it is shared with its own title and picture - see bioreportr.share
+    // The records shown and the plants of the lists are named so that the address follows them as they settle
+    showShareAddress: {
+        $effect: {
+            func: "bioreportr.share.showAddress",
+            args: ["{self}", "{hashManager}.window", "{hashManager}.hash", "{self}.loaded", "{self}.finalFilteredObs",
+                "{self}.solowTaxa.taxaTable.displayRows", "{self}.map.recordSelector.selectedRow"],
+            debounce: 250
+        }
+    },
     solowTaxa: {
         $component: {
             $layers: "bioreportr.solowTaxa",

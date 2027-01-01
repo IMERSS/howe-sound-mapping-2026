@@ -20,3 +20,9 @@ workflow/keys/*_review_list*.xlsx
 workflow/keys/review_sheet_answered*.csv
 workflow/working_list/*_penultimate_list*.csv
 ~$*.xlsx
+
+# The pages by which the story's taxa and panes are shared, written by every "npm run story" and published in docs
+static/story/taxon-*.html
+static/story/region-*.html
+static/story/selection-*.html
+static/story/pane-*.html

@@ -266,11 +266,21 @@ bioreportr.traces.showPlayback = function (that, paused) {
  */
 bioreportr.traces.bindControls = function (that, state) {
     const {play, slider} = state.overlay;
+    // The year at which the user leaves the timeline is held in the URL, from which it then starts - see createState
+    const holdYear = () => {
+        state.storyPage.timelineYear = String(slider.value);
+    };
     const release = () => {
-        that.scrubbing = false;
+        if (that.scrubbing) {
+            that.scrubbing = false;
+            holdYear();
+        }
     };
     play.addEventListener("click", () => {
         that.paused = !that.paused;
+        if (that.paused) {
+            holdYear();
+        }
     });
     slider.addEventListener("pointerdown", () => {
         that.scrubbing = true;
@@ -708,8 +718,8 @@ bioreportr.traces.seek = function (state, year) {
 };
 
 /**
- * Create the state of a timeline once its map and events are ready, starting from the year its pacing names, or else a
- * random one.
+ * Create the state of a timeline once its map and events are ready, starting from the year held in the URL, or that its
+ * pacing names, or else a random one.
  * @param {fluid.component} that - The timeline
  * @param {bioreportr.storyPage} storyPage - The story page
  * @param {maplibregl.Map} map - The story's map
@@ -730,6 +740,10 @@ bioreportr.traces.createState = function (that, storyPage, map, events, window) 
     bioreportr.traces.bindControls(that, state);
     bioreportr.traces.bindCard(state);
     bioreportr.traces.showPlayback(that, that.paused);
+    const heldYear = Number(storyPage.timelineYear);
+    if (heldYear >= firstYear && heldYear <= lastYear) {
+        bioreportr.traces.seek(state, heldYear);
+    }
     return state;
 };
 

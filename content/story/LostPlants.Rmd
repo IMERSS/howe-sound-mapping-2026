@@ -8,6 +8,8 @@ paneComponent: bioreportr.lostPlantsPane
 # Each div of class mxcw-lost-text below is the text of one tab of the gallery, named by its data-gallery - the key of
 # the gallery in bioreportr.lostPlants.galleries. Only the block of the tab chosen is shown, the "lost" block until
 # another is chosen; the others start hidden. Text outside the blocks is shown beneath whichever tab is chosen
+# The taxon whose photo is shown when this pane is shared, e.g. on social media - see writeSharePages in storyBuild.js
+shareTaxon: 158365 # small-flower anemone
 ---
 
 ## The lost plants of Átl’ḵa7tsem/Howe Sound

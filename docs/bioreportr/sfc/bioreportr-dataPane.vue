@@ -62,6 +62,8 @@ fluid.def("bioreportr.choroplethSlider", {
     isActive: "{dataPane}.active",
     labels: [],
     sliderIndex: 0,
+    // The year to which the user moved the slider, held in the URL
+    chosenYear: "{storyPage}.timelineYear",
     element: "$compute:bioreportr.choroplethSlider.element({dataPane}.widgets, {self}.slider.widgetId)",
     binding: {
         $bindable: {

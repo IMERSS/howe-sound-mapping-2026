@@ -6,7 +6,10 @@
 // and the latest on its right, the span between them highlighted. A null state shows every record,
 // including any without a date. The limits of the sliders are the first and last years of the records
 fluid.def("bioreportr.timePeriodFilter", {
-    $layers: "hortis.obsDrivenFilter",
+    // The span is held in the URL, as its first and last years
+    $layers: ["hortis.obsDrivenFilter", "hortis.urlMappedFilter"],
+    urlKey: "years",
+    urlCodec: "bioreportr.timePeriodFilter.urlCodec",
     filterName: "Time period",
     filterState: null,
     // The span shown while a handle is being moved: the records, of which there are many, are filtered only once it is let go
@@ -30,6 +33,15 @@ fluid.def("bioreportr.timePeriodFilter", {
 });
 
 fluid.registerNamespace("bioreportr.timePeriodFilter");
+
+// Translates the span to and from the text held in the URL, e.g. "1950-1980" - see hortis.urlMappedFilter
+bioreportr.timePeriodFilter.urlCodec = {
+    encode: state => state ? `${state.min}-${state.max}` : undefined,
+    decode: function (text) {
+        const [, min, max] = /^(\d+)-(\d+)$/.exec(text || "") || [];
+        return min ? {min: +min, max: +max} : null;
+    }
+};
 
 /**
  * Compute the predicates of a filter of the records to a span of years - a record without a year is outside any.

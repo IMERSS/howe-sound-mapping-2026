@@ -10,6 +10,8 @@ paneHandlerLayers: ["reknitr.obsMapPaneHandler"]
 foldVizControlsOnTaxon: true
 # The Download list panel is left to the Atlas and Protected Areas panes, a list being of no use while curating
 visibleListDownload: false
+# The taxon whose photo is shown when this pane is shared, e.g. on social media - see writeSharePages in storyBuild.js
+shareTaxon: 76409 # large-flowered blue-eyed Mary
 ---
 
 ## Community Curation

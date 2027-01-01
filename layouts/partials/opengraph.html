@@ -2,7 +2,9 @@
        may give the title it is shared under as shareTitle, a page without a title being shared under the site's, and is
        described by its own description, or else its summary, or else the site's; the
        site is named by its title, which the theme's looks for under params instead; and the page's address is given in
-       full from params.siteURL, since Facebook follows it */ -}}
+       full from params.siteURL, since Facebook follows it. The image is described by params.imageAlt, and its size given only
+       if params.imageSize names it. The taxa and panes of the story page are shared by pages of their own, written by
+       writeSharePages of src/js/storyBuild.js */ -}}
 <meta property="og:title" content="{{ .Params.shareTitle | default .Title | default .Site.Title }}" />
 {{- /* A page is described by its own description, or else its summary, or else the site's description */ -}}
 {{- $summary := "" -}}
@@ -14,9 +16,12 @@
 {{- with $.Params.images -}}
 {{- range first 6 . }}<meta property="og:image" content="{{ . | absURL }}" />{{ end -}}
 {{- else -}}
-{{- with $.Site.Params.images }}<meta property="og:image" content="{{ index . 0 | absURL }}"/>
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />{{ end -}}
+{{- with $.Site.Params.images }}<meta property="og:image" content="{{ index . 0 | absURL }}"/>{{ end -}}
+{{- with $.Site.Params.imageSize }}
+<meta property="og:image:width" content="{{ index . 0 }}" />
+<meta property="og:image:height" content="{{ index . 1 }}" />{{ end -}}
+{{- with $.Site.Params.imageAlt }}
+<meta property="og:image:alt" content="{{ . }}" />{{ end -}}
 {{- end -}}
 
 {{- with .Params.locale }}<meta property="og:locale" content="{{ . }}" />{{ end }}

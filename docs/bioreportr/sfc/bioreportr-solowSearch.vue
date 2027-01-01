@@ -73,9 +73,18 @@ bioreportr.solowSearch.reset = function (table, controlId, dokkument) {
 
 <style>
 /* The search above the species list, labelled and set as the atlas checklist's search is in its header */
-.mxcw-solow-search {
-    display: flex;
+.imerss-container .mxcw-solow-search {
+    display: grid;
+    grid-template-columns: 7.2em minmax(0, 1fr);
     align-items: center;
-    flex: none;
+    column-gap: 8px;
+    padding: 2px 12px 2px 14px;
+    font-size: inherit;
+}
+.imerss-container .mxcw-solow-search > span:first-child {
+    font-size: var(--story-data);
+}
+.imerss-container .mxcw-solow-search .imerss-search-checklist {
+    margin: 0;
 }
 </style>

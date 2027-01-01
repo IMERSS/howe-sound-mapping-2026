@@ -10,6 +10,8 @@ visibleGrid: false
 visibleObsTable: true
 # The component rendering this pane's section, into whose template npm run story writes it - see AGENTS.md
 paneComponent: howe.becPane
+# The taxon whose photo is shown when this pane is shared, e.g. on social media - see writeSharePages in storyBuild.js
+shareTaxon: 78560 # pink mountain-heather
 ---
 
 ## Howe Sound's vascular plant diversity

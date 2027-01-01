@@ -43,8 +43,15 @@ fluid.def("bioreportr.lostPlants", {
     excluded: "$compute:bioreportr.lostPlants.loadExcluded({storyPage}.excludedTaxaFile)",
     // The lost plants found again since the search for them began - shown in the "lost" gallery too, marked as found
     rediscovered: "$compute:bioreportr.lostPlants.loadExcluded({storyPage}.rediscoveredFile)",
-    // The gallery shown
-    gallery: "lost",
+    // The gallery shown, held in the URL unless it is the first
+    gallery: {
+        $lens: {
+            source: "{hashManager}.hash",
+            path: "gallery",
+            forward: "bioreportr.lostPlants.decodeGallery({0})",
+            backward: "bioreportr.lostPlants.encodeGallery({0})"
+        }
+    },
     // The pane to which a plant of a gallery marked `find` is followed - the extirpation risk analysis, where its
     // populations may be found. A story without that pane follows it to the atlas, as the other galleries do
     findPaneKey: "Solow",
@@ -96,6 +103,10 @@ fluid.def("bioreportr.lostPlantsPane", {
 });
 
 /** The gallery of lost plants **/
+
+bioreportr.lostPlants.decodeGallery = text => text || "lost";
+
+bioreportr.lostPlants.encodeGallery = gallery => gallery && gallery !== "lost" ? gallery : fluid.deleteMarker;
 
 /**
  * Load the taxa kept off the list by the curation workflow - see scripts/prepare_excluded_taxa.R.

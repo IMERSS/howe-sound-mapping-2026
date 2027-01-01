@@ -93,6 +93,13 @@ params:
     url: "https://salishseabiodiversity.org/"
 
   description: Flora of the Átl’ḵa7tsem/Howe Sound Biosphere
+
+  # The image shown when a page of the site is shared, e.g. on social media - northern rice root, photographed near
+  # Squamish by Jason Alexander (CC BY) and held by iNaturalist. Given in full, since sites fetching it need an absolute address,
+  # which relativeUrls would otherwise not give
+  images:
+    - "https://inaturalist-open-data.s3.amazonaws.com/photos/542589372/large.jpg"
+  imageAlt: "Northern rice root, Fritillaria camschatcensis. Photo: Jason Alexander, CC BY"
   # The site's address on GitHub Pages, from which a shared page gives its own address in full as its og:url - see
   # layouts/partials/opengraph.html. Facebook follows og:url, and a bare "/story/" led it to the root of github.io.
   # baseURL itself stays "/", since relativeUrls makes every link within the site relative to it

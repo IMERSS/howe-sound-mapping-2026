@@ -817,20 +817,29 @@ bioreportr.choroplethSlider.element = function (widgets, widgetId) {
 bioreportr.choroplethSlider.bind = function (that, element, Plotly) {
     const record = {element, timer: null};
     that.labels = element.layout.sliders[0].steps.map(step => step.label);
-    that.sliderIndex = element.layout.sliders[0].active || 0;
+    const show = index => {
+        Plotly.relayout(element, {"sliders.0.active": index});
+        Plotly.restyle(element, {visible: element.layout.sliders[0].steps[index].args[1]});
+        that.sliderIndex = index;
+    };
+    // The slider opens, and rests, on a year held in the URL
+    const opening = that.isActive ? that.labels.findIndex(label => String(label) === that.chosenYear) : -1;
+    if (opening === -1) {
+        that.sliderIndex = element.layout.sliders[0].active || 0;
+    } else {
+        show(opening);
+    }
     record.listener = e => {
         that.sliderIndex = e.slider.active;
+        that.chosenYear = String(that.labels[e.slider.active]);
         bioreportr.choroplethSlider.stop(record);
     };
     element.on("plotly_sliderchange", record.listener);
-    if (that.slider.animate) {
+    if (that.slider.animate && opening === -1) {
         record.timer = setInterval(() => {
             if (that.isActive) {
                 const sliders = element.layout.sliders[0];
-                const next = (sliders.active + 1) % sliders.steps.length;
-                Plotly.relayout(element, {"sliders.0.active": next});
-                Plotly.restyle(element, {visible: sliders.steps[next].args[1]});
-                that.sliderIndex = next;
+                show((sliders.active + 1) % sliders.steps.length);
             }
         }, that.slider.delay || 1000);
     }
@@ -1184,6 +1193,9 @@ bioreportr.storyPage.clearRecordOnPaneChange = function (storyPage, paneTransiti
             if (read(storyPage.selectedStatus)) {
                 storyPage.selectedStatus = null;
             }
+            if (read(storyPage.timelineYear)) {
+                storyPage.timelineYear = null;
+            }
         });
     }
 };
@@ -1377,6 +1389,7 @@ bioreportr.storyPage.solowParams = period => ({baselineYear: period.first, analy
  * @param {Boolean} isShown - Whether the pane is showing
  * @param {Boolean} loaded - `true` once the page's data is real rather than placeholders
  * @param {Object[]} displayRows - The rows of the species list, in their displayed order
+ * A plant named by the URL is chosen in place of the top species.
  */
 bioreportr.storyPage.selectTopSpecies = function (storyPage, isShown, loaded, displayRows) {
     if (isShown && loaded && !storyPage.topSpeciesSelected && displayRows.length > 0) {
@@ -1385,8 +1398,166 @@ bioreportr.storyPage.selectTopSpecies = function (storyPage, isShown, loaded, di
         fluid.invokeLater(() => {
             const table = storyPage.solowTaxa.taxaTable;
             if (!table.selectedRow) {
-                table.selectedRow = displayRows[0];
+                const shared = bioreportr.storyPage.plantRow(storyPage, storyPage.selectedPlant);
+                storyPage.openingPlant = shared ? null : displayRows[0];
+                table.selectedRow = shared || displayRows[0];
             }
         });
+    }
+};
+
+// The row of the species list of the extirpation risk pane with the given taxon id, if there is one
+bioreportr.storyPage.plantRow = (storyPage, id) => id ? storyPage.annotatedTaxa.find(row => String(row.id) === String(id)) : undefined;
+
+/**
+ * Hold the plant chosen in the extirpation risk pane in the URL whilst the pane is shown, so that it may be shared - but not
+ * the top species on which the pane opens by itself.
+ * @param {bioreportr.storyPage} storyPage - The story page
+ * @param {Boolean} isShown - Whether the pane is showing
+ * @param {TaxonRow|null} plant - The plant chosen in the pane, if any
+ */
+bioreportr.storyPage.holdPlant = function (storyPage, isShown, plant) {
+    // Deferred since an effect may not write signals
+    fluid.invokeLater(() => {
+        if (storyPage.topSpeciesSelected) {
+            const held = isShown && plant && plant.id !== storyPage.openingPlant?.id ? String(plant.id) : null;
+            if (held !== (storyPage.selectedPlant ?? null)) {
+                storyPage.selectedPlant = held;
+            }
+        }
+    });
+};
+
+/**
+ * Choose the plant held in the URL in the extirpation risk pane, as the browser's history is navigated.
+ * @param {bioreportr.storyPage} storyPage - The story page
+ * @param {String|undefined} id - The id of the plant's taxon, if the URL holds one
+ */
+bioreportr.storyPage.restorePlant = function (storyPage, id) {
+    fluid.invokeLater(() => {
+        if (storyPage.solowShown && storyPage.topSpeciesSelected) {
+            const table = storyPage.solowTaxa.taxaTable;
+            const row = bioreportr.storyPage.plantRow(storyPage, id) || storyPage.openingPlant;
+            if (row && row.id !== table.selectedRow?.id) {
+                table.selectedRow = row;
+            }
+        }
+    });
+};
+
+/** Sharing **/
+
+fluid.registerNamespace("bioreportr.share");
+
+// Whether a page was written by which a taxon may be shared - see bioreportr.storyBuild.writeSharePages, which also writes
+// the pages of the regions, selections and panes named below
+bioreportr.share.hasPage = row => !!row && !!(row.inSummary || row.checklist_status || ["genus", "family"].includes(row.rank));
+
+bioreportr.share.hasOpenPhoto = row => /inaturalist-open-data/.test(row?.iNaturalistTaxonImage);
+
+// The name of a region as it stands in the name of its page - the same as bioreportr.storyBuild.slug in storyBuild.js
+bioreportr.share.slug = label => label.normalize("NFD").replace(/\p{M}/gu, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+
+/**
+ * The page of a region selected in any pane, if it is one of the story's - a selection of some of a region's species, e.g.
+ * "Mount Work Regional Park \u00b7 native species", is shared by the page of its region.
+ * @param {String|undefined} region - The region selected, if any
+ * @param {Object[]} indirectionRows - The rows of the region indirection table
+ * @return {String|undefined} The name of the page's file
+ */
+bioreportr.share.regionFile = function (region, indirectionRows) {
+    const whole = region || "", last = whole.lastIndexOf(" \u00b7 ");
+    const label = [whole, last > 0 ? whole.substring(0, last) : ""].find(candidate => candidate &&
+        indirectionRows.some(row => row.label === candidate && ["BEC", "KBA", "ProtectedArea"].includes(row.regionField)));
+    return label && `region-${bioreportr.share.slug(label)}.html`;
+};
+
+/**
+ * Choose the plant which pictures a selection - one well recorded in the selection, and recorded there more than elsewhere, so
+ * that each is pictured by what is particular to it. A native plant is preferred, and one other than a grass, sedge or rush.
+ * @param {Object[]} candidates - The plants of the selection, each with members `row`, and `records` and `total`, its numbers
+ * of records in the selection and altogether
+ * @return {String|undefined} The name of the page's file, if the selection holds any plant which may picture it
+ */
+bioreportr.share.representative = function (candidates) {
+    const tier = ({row}) => row.introduction_status !== "native" ? 2 : hortis.graminoidValue(row) === "graminoid" ? 1 : 0;
+    const score = ({records, total}) => records * records / Math.max(records, total || 0);
+    const pictured = candidates.filter(({row}) => row?.inSummary && bioreportr.share.hasOpenPhoto(row))
+        .sort((a, b) => tier(a) - tier(b) || score(b) - score(a) || a.row.id - b.row.id);
+    const setAside = candidates.find(({row}) => ["excluded", "underReview"].includes(row?.checklist_status));
+    return pictured.length ? `selection-${pictured[0].row.id}.html` : setAside ? `selection-${setAside.row.checklist_status}.html` : undefined;
+};
+
+/**
+ * The plants of the records shown, with their numbers of records - see bioreportr.share.representative.
+ * @param {bioreportr.storyPage} storyPage - The story page
+ * @return {Object[]} The plants
+ */
+bioreportr.share.plantsShown = function (storyPage) {
+    const {keys, measures, groups} = hortis.query(storyPage.pkg, {from: "obs", groupBy: ["iNaturalistTaxonId"], measures: {records: {count: true}}},
+        storyPage.finalFilteredObs);
+    const totals = new Map(storyPage.annotatedTaxa.map(row => [String(row.id), row.n_obs]));
+    return fluid.iota(groups).map(g => {
+        const id = String(keys.iNaturalistTaxonId[g]);
+        return {row: storyPage.taxa.rowById[id], records: measures.records[g], total: totals.get(id)};
+    });
+};
+
+// The keys of the hash which select no records by themselves
+bioreportr.share.paneKeys = ["pane", "gallery", "ep", "radius", "taxon", "plant", "record"];
+
+/**
+ * The file of the page standing for what the story page shows when it is shared, so that the site it is shared on
+ * shows its title and picture - that of the plant chosen in any pane, or of the plant of the record chosen, or else of the
+ * region selected, or else of a plant of the gallery or records selected, or else of the pane.
+ * @param {bioreportr.storyPage} storyPage - The story page
+ * @param {Object} hash - The state held in the URL
+ * @return {String} The file's name, or the empty string if nothing is chosen
+ */
+bioreportr.share.file = function (storyPage, hash) {
+    const read = fluid.unwrapProxy;
+    const {rowById} = storyPage.taxa;
+    const paneKey = hash.pane;
+    const plants = [hash.taxon, hash.plant, read(storyPage.map?.recordSelector?.selectedRow)?.iNaturalistTaxonId];
+    const id = plants.find(id => hortis.isValue(id) && id !== "");
+    const region = bioreportr.share.regionFile(hash.region, storyPage.regionIndirectionRows);
+    let selection;
+    if (paneKey === "LostPlants") {
+        const shown = hash.gallery && read(storyPage.lostPlants?.plants)?.[hash.gallery];
+        selection = shown && bioreportr.share.representative(shown.map(({taxon}) => ({row: rowById[taxon.id], records: 1})));
+    } else if (paneKey === "Traces") {
+        // The plants of the timeline's latest moments by the year chosen
+        const events = hash.year ? read(storyPage.traces?.events || []).filter(event => event.year <= hash.year) : [];
+        const latest = fluid.peek(events)?.year;
+        selection = bioreportr.share.representative(events.filter(event => event.year === latest).map(({taxon}) => ({row: rowById[taxon.id], records: 1})));
+    } else if (paneKey === "Solow") {
+        // The plants of the list stand in its order, the likeliest lost first
+        const shown = hash.ep || hash.provincial_concern ? read(storyPage.solowTaxa.taxaTable.displayRows) : [];
+        const first = shown.find(bioreportr.share.hasOpenPhoto);
+        selection = first && `selection-${first.id}.html`;
+    } else if ((storyPage.activePane?.visibleFilters || hash.year) && Object.keys(hash).some(key => hortis.isValue(hash[key]) && !bioreportr.share.paneKeys.includes(key))) {
+        selection = bioreportr.share.representative(bioreportr.share.plantsShown(storyPage));
+    }
+    return bioreportr.share.hasPage(rowById[id]) ? `taxon-${id}.html` : region || selection || (paneKey ? `pane-${paneKey}.html` : "");
+};
+
+/**
+ * Show the address by which the story page is shared in the browser's address bar, before the hash holding its state. The
+ * page it names lies beside the story page, so that relative addresses resolve as before, and leads back to it. This runs
+ * once the state has rested, and so after the hash manager has written it into the URL, and without delaying the map.
+ * @param {bioreportr.storyPage} storyPage - The story page
+ * @param {Window} window - The window
+ * @param {Object} hash - The state held in the URL
+ * @param {Boolean} loaded - `true` once the page's data is real rather than placeholders
+ */
+bioreportr.share.showAddress = function (storyPage, window, hash, loaded) {
+    if (loaded) {
+        const file = bioreportr.share.file(storyPage, fluid.unwrapProxy(hash));
+        const {pathname, search, hash: urlHash} = window.location;
+        const current = pathname.substring(pathname.lastIndexOf("/") + 1);
+        const isShared = /^(taxon|region|selection|pane)-/.test(current);
+        if (file ? current !== file : isShared) {
+            window.history.replaceState(window.history.state, "", (file || "./") + search + urlHash);
+        }
     }
 };

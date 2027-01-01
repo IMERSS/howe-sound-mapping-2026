@@ -5,6 +5,8 @@ weight: 1
 knit: (function(input, ...) { source(here::here("R/knit_render.R"), local = TRUE)$value(input, ...) })
 # The component rendering this pane's section, into whose template npm run story writes it - see AGENTS.md
 paneComponent: bioreportr.tracesPane
+# The taxon whose photo is shown when this pane is shared, e.g. on social media - see writeSharePages in storyBuild.js
+shareTaxon: 57132 # white triteleia
 ---
 
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
