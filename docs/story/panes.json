@@ -63,7 +63,7 @@
     "view": {
       "type": "view",
       "lon": -123.2202,
-      "lat": 49.6819,
+      "lat": 49.6846,
       "zoom": 8.5
     },
     "selectableRegions": [],
@@ -116,9 +116,19 @@
     "layers": []
   },
   {
+    "title": "Finding the lost plants",
+    "shortTitle": "Find the Plants",
+    "weight": 7,
+    "paneKey": "Solow",
+    "file": "Solow.html",
+    "dataFile": null,
+    "widgetIds": [],
+    "layers": []
+  },
+  {
     "title": "Native plant diversity within protected areas",
     "shortTitle": "Protected Areas",
-    "weight": 7,
+    "weight": 8,
     "regionField": "Protected",
     "visibleGrid": false,
     "paneComponent": "bioreportr.protectedPane",
@@ -151,21 +161,12 @@
     ]
   },
   {
-    "title": "Finding the lost plants",
-    "shortTitle": "Find the Plants",
-    "weight": 8,
-    "paneKey": "Solow",
-    "file": "Solow.html",
-    "dataFile": null,
-    "widgetIds": [],
-    "layers": []
-  },
-  {
     "title": "Community Curation",
     "shortTitle": "Living Data",
     "weight": 9,
     "paneComponent": "bioreportr.curationPane",
     "foldVizControlsOnTaxon": true,
+    "visibleListDownload": false,
     "paneKey": "Curation",
     "file": null,
     "dataFile": null,

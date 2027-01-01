@@ -7,8 +7,7 @@ knit: (function(input, ...) { source(here::here("R/knit_render.R"), local = TRUE
 paneComponent: bioreportr.lostPlantsPane
 # Each div of class mxcw-lost-text below is the text of one tab of the gallery, named by its data-gallery - the key of
 # the gallery in bioreportr.lostPlants.galleries. Only the block of the tab chosen is shown, the "lost" block until
-# another is chosen; the others start hidden. This story's review does not track taxa under review, so it has no
-# Under review tab, and no text for one
+# another is chosen; the others start hidden. Text outside the blocks is shown beneath whichever tab is chosen
 ---
 
 ## The lost plants of Átl’ḵa7tsem/Howe Sound
@@ -22,13 +21,13 @@ project on iNaturalist.
 :::
 
 ::: {.mxcw-lost-text data-gallery="confirmed" hidden="hidden"}
-These native species were reported for the region in the past, and have been seen again since 2000. They represent the enduring core of its native flora—though being found again is no promise of security, and some plants are known to occur in only one or two places.
+These native species were documented in the region historically and have been observed again since 2000. Together, they form the enduring core of its native flora. Yet their continued presence does not guarantee their security: some remain known from just one or two locations.
 
 <span class="mxcw-callout">Select a plant from the gallery</span> to read its curatorial notes, then explore its distribution on the [Atlas](#pane:Status), or add curatorial notes in [Living Data](#pane:Curation).
 :::
 
 ::: {.mxcw-lost-text data-gallery="new" hidden="hidden"}
-These native species were first reported for the Átl’ḵa7tsem/Howe Sound Biosphere Region since 2000. Some were surely here all along, overlooked by earlier botanists or confused with their relatives; others may be new arrivals or newly recognized taxonomically.
+These native species were first documented in the Átl’ḵa7tsem/Howe Sound Biosphere Region in 2000 or later. Some were likely present all along, overlooked by earlier botanists or mistaken for closely related species. Others may be more recent arrivals or species only recently recognized as distinct.
 
 <span class="mxcw-callout">Select a plant from the gallery</span> to read its curatorial notes, then explore its distribution on the [Atlas](#pane:Status), or add curatorial notes in [Living Data](#pane:Curation).
 :::
@@ -37,4 +36,18 @@ These native species were first reported for the Átl’ḵa7tsem/Howe Sound Bio
 Not every plant reported for the region is an accepted part of its flora. Some plants have been excluded for various reasons: on review, most proved to be garden escapes or domesticated plants that persist without establishing, some to have been planted, and a few to have been misreported.
 
 <span class="mxcw-callout">Select a plant from the gallery</span> to read curatorial notes.
+:::
+
+::: {.mxcw-lost-text data-gallery="underReview" hidden="hidden"}
+These taxa are under review, and are not yet on the checklist. Plants are evaluated and prioritized for review based on the weight of evidence.
+
+<span class="mxcw-callout">Select a plant from the gallery</span> to read curatorial notes.
+:::
+
+::: {.mxcw-lost-review}
+`<p class="mxcw-lost-review-title">Not every report is certain</p>`{=html}
+
+Some species reports may depend on misidentified or misplaced records. Many have been `<button type="button" class="mxcw-lost-goto" data-gallery="excluded">excluded</button>`{=html}, and others are still `<button type="button" class="mxcw-lost-goto" data-gallery="underReview">under review</button>`{=html}.
+
+`<a class="mxcw-lost-review-cta" href="#pane:Curation">Please help us review the data!</a>`{=html}
 :::

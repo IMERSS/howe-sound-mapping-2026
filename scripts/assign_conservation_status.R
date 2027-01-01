@@ -24,6 +24,7 @@ source("scripts/project.R")
 #                        or is "unknown" if that gives none
 # A species of which the table ranks only subspecies or varieties has the status and origin which they all share, any whose
 # rank is unknown (SU) left out. Where they differ its provincial status is given as "ranked by subspecies", and its origin is its checklist's.
+# A plant which the table has by another name, or no longer ranks, is found by scripts/bc_cdc_names.csv.
 # A taxon the table doesn't rank keeps any provincial or national status its checklist gives it, in the columns
 # provincial_conservation_status and national_conservation_status, or as project$conservation names them. conservation_source says which was used. Run after
 # scripts/prepare_summary_final.R, whose output it extends in place; the output is copied into the site by R/build.R.
@@ -81,13 +82,22 @@ summary <- read_summary() %>%
 # checklist_status - so that it may run before or after that step
 taxa <- summary %>% filter(inSummary %in% c(1, "1") |
                              if_any(any_of("checklist_status"), ~ coalesce(as.character(.x), "") != ""))
-of_bc <- match_bc(ranks, taxa$scientificName, taxa$id, taxa$variety, taxa$subspecies)
+# A plant which the table has by another name is matched by that, given in scripts/bc_cdc_names.csv, whether the checklist has it by
+# its accepted name or not
+accepted <- if ("acceptedName" %in% names(taxa)) ifelse(clean(taxa$acceptedName) == "", taxa$scientificName, taxa$acceptedName) else taxa$scientificName
+bc_names <- timedFread("scripts/bc_cdc_names.csv", colClasses = "character")
+other <- bc_names[match(accepted, bc_names$name), ]
+# One of several names is a complex, of which the table ranks the species
+bc_species <- lapply(str_split(clean(other$bcName), "; ?"), function (each) if (length(each) > 1) match(name_key(each), ranks$key) else integer())
+one_name <- clean(other$bcName) != "" & lengths(bc_species) == 0
+of_bc <- match_bc(ranks, ifelse(one_name, other$bcName, taxa$scientificName), taxa$id, taxa$variety, taxa$subspecies, accepted)
 # A taxon in question whose origin and status turn on the answer keeps those of its checklist - see scripts/taxon_questions.csv
 questions <- timedFread("scripts/taxon_questions.csv")
 held <- taxa$scientificName %in% questions$name[questions$held == "name, origin and status"]
 of_bc$row[held] <- NA
 matched <- of_bc$row
 infrataxa <- bc_of_infrataxa(ranks, taxa$scientificName, matched)
+infrataxa[lengths(bc_species) > 0] <- bc_species[lengths(bc_species) > 0]
 infrataxa[held] <- list(integer())
 # The status of each taxon in one column of the table, or that which the infrataxa of a species share
 status_in <- function (column) {
@@ -141,6 +151,11 @@ ranked <- ranked %>%
   left_join(taxa %>% select(id, scientificName), by = "id") %>%
   left_join(checklist, by = "scientificName") %>%
   mutate(across(c(provincial_status, bc_list, national_status, sara_status), clean),
+         # "unlisted" is no rank. The rank of a plant which the table doesn't have is the same in every project, as scripts/bc_cdc_names.csv gives it
+         listProvincial = ifelse(clean(listProvincial) == "unlisted", "", listProvincial),
+         shared = clean(other$provincialStatus),
+         provincial_status = ifelse(shared != "", shared, provincial_status),
+         conservation_source = ifelse(shared != "", "BC CDC, by scripts/bc_cdc_names.csv", conservation_source),
          fromList = provincial_status == "" & national_status == "" & conservation_source == "" & (coalesce(listProvincial, "") != "" | coalesce(listNational, "") != ""),
          provincial_status = ifelse(fromList, coalesce(listProvincial, ""), provincial_status),
          national_status = ifelse(fromList, coalesce(listNational, ""), national_status),
@@ -170,3 +185,16 @@ out <- summary %>%
          provincial_concern = concern_of(bc_list, national_status, sara_status, provincial_status))
 
 write_summary(out)
+
+# The origin of each record, establishmentMeans, is that of its taxon, in the terms of Darwin Core - one reintroduced is so whatever its taxon's. One
+# of a taxon without an origin here, e.g. one off the checklist, keeps its source's
+of_origin <- c(native = "native", exotic = "introduced", unknown = "uncertain")
+for (file in Filter(file.exists, c(project$obsFile, file.path("tabular_data", config$labels)))) {
+  records <- timedReadText(file, trim_ws = FALSE)
+  was <- if ("establishmentMeans" %in% names(records)) recode(records$establishmentMeans, unknown = "uncertain", exotic = "introduced") else rep("", nrow(records))
+  records$establishmentMeans <- ifelse(was == "nativeReintroduced", was, coalesce(unname(of_origin[out$introduction_status[match(records$iNaturalistTaxonId, out$id)]]), was))
+  timedWrite(records, file)
+}
+
+# The list for the reviewers' Google Sheet, brought up to date with the summary
+if (!is.null(config$penultimateList)) source("scripts/write_penultimate_list.R")

@@ -526,48 +526,53 @@ bioreportr.solowMapLayer.bindHover = function (that, map) {
 
 bioreportr.summaryTaxaRows = rows => rows.filter(row => row.inSummary);
 
-/** Filter of taxa by their range of extirpation probability **/
+/** Filter of taxa by their extirpation probability **/
 
 fluid.registerNamespace("bioreportr.epFilter");
 
+// The ranges of probability to choose from, each from its `min` up to the next, with the colour of its middle in the map's
+// legend. The colours are written out since the filter is drawn before the map's own scripts are sure to have loaded
+bioreportr.epFilter.ranges = [[0, "#422b74"], [0.25, "#2d728d"], [0.5, "#2dad7e"], [0.75, "#abd941"]].map(([min, colour]) =>
+    ({key: String(min), min, max: min + 0.25, colour, label: `${min}\u2013${min + 0.25}`}));
+
 /**
- * Filter taxa to those whose extirpation probability lies within a range.
+ * Filter taxa to those whose extirpation probability lies in one of the ranges chosen.
  * @param {TaxonRow[]} rows - The taxa
- * @param {Object} state - The range, with members `min` and `max` between 0 and 1
+ * @param {Object<String, Boolean>} state - The keys of the ranges chosen - if none is, every taxon survives
  * @return {TaxonRow[]} The taxa surviving the filter
  */
 bioreportr.epFilter.doFilter = function (rows, state) {
-    return state.min <= 0 && state.max >= 1 ? rows : rows.filter(row => +row.solow_EP >= state.min && +row.solow_EP <= state.max);
+    const chosen = bioreportr.epFilter.ranges.filter(range => state[range.key]);
+    return chosen.length === 0 ? rows : rows.filter(row => hortis.isValue(row.solow_EP) && row.solow_EP !== "" &&
+        chosen.some(({min, max}) => +row.solow_EP >= min && (+row.solow_EP < max || max === 1)));
 };
 
 /**
- * Respond to the movement of one of the filter's sliders, whose positions are percentages. The slider being moved
- * pushes the other along rather than crossing it.
- * @param {Event} event - The input event
- * @param {bioreportr.epFilter} that - The filter
+ * Render the ranges as the choices of the other filters are, each with its colour in the map's legend.
+ * @param {Object<String, Boolean>} state - The keys of the ranges chosen
+ * @return {String} The markup of the choices
  */
-bioreportr.epFilter.input = function (event, that) {
-    const value = +event.target.value / 100;
-    const isMin = event.target.classList.contains("mxcw-ep-min");
-    const {min, max} = that.filterState;
-    if (isMin) {
-        that.filterState = {min: value, max: Math.max(max, value)};
-    } else {
-        that.filterState = {min: Math.min(min, value), max: value};
+bioreportr.epFilter.rowsMarkup = state => bioreportr.epFilter.ranges.map(({key, colour, label}) => `<div class="imerss-filter-row">
+        <input type="checkbox" data-value="${key}" aria-label="Extirpation probability ${label}"${state[key] ? " checked" : ""}/>
+        <span class="mxcw-ep-swatch" style="background: ${colour}"></span>
+        <div class="imerss-row-label">${label}</div>
+    </div>`).join("");
+
+bioreportr.epFilter.click = function (event, that) {
+    const key = event.target.closest("input[data-value]")?.dataset.value;
+    if (key) {
+        const state = {...that.filterState, [key]: !that.filterState[key]};
+        that.filterState = Object.fromEntries(Object.entries(state).filter(([, on]) => on));
     }
 };
 
 bioreportr.epFilter.summarise = function (state) {
-    const active = state.min > 0 || state.max < 1;
-    return {count: active ? 1 : 0, title: active ? `EP between ${state.min.toFixed(2)} and ${state.max.toFixed(2)}` : ""};
-};
-
-bioreportr.epFilter.display = function (state) {
-    return {min: Math.round(state.min * 100), max: Math.round(state.max * 100), minText: state.min.toFixed(2), maxText: state.max.toFixed(2)};
+    const chosen = bioreportr.epFilter.ranges.filter(range => state[range.key]);
+    return {count: chosen.length, title: chosen.length ? `EP: ${chosen.map(range => range.label).join(", ")}` : ""};
 };
 
 bioreportr.epFilter.reset = function (that) {
-    that.filterState = {min: 0, max: 1};
+    that.filterState = {};
 };
 
 // The layer of the story's map showing the populations of the taxon chosen for the extirpation risk analysis, with a

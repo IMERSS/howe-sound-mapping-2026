@@ -10,8 +10,6 @@
 <fluid-import src="../../bioreportr/sfc/bioreportr-storyPageProtectedAreas.vue"></fluid-import>
 <!-- The Regional Diversity pane, whose biogeoclimatic units are listed as chips - see content/story/Vascular_BEC.Rmd -->
 <fluid-import src="howe-becPane.vue"></fluid-import>
-<!-- The iNaturalist panels of the Top Contributions pane -->
-<script src="%@imerss/inat-components/dist/standalone.min.js" fluid-client data-fl-scope="global"></script>
 <script>
 "use strict";
 
@@ -23,28 +21,23 @@
 var howe = fluid.registerNamespace("howe");
 fluid.registerNamespace("howe.story");
 
-// The proportion of the maximum count shown by each cell of the map's grid is scaled by a Weibull distribution, so
-// that the few cells with very many observations do not wash out the rest - as the Saanich Peninsula's story scales it
-howe.story.weibullCount = (x, maxCount) => maxCount < 200 ? x : 1 - Math.exp(-Math.pow(x / 0.012, 0.5));
-
-howe.story.inverseWeibullCount = (x, maxCount) => maxCount < 200 ? x : 0.012 * Math.pow(-Math.log(1 - x), 1 / 0.5);
-
 // Whether the map follows the filtered records - on every pane but History, whose map is fixed on the centre of the grid
 // of all its records, set in scripts/Historical_analysis_mapbox.R, so that it holds still as the years advance
 howe.story.followRecords = activePaneKey => activePaneKey !== "History";
 
 // The predicates of the query description language by which a record is a sighting of its plant - all but the species
-// list of the 2020 UNESCO nomination of the biosphere region, entered as pseudo-records all dated 2020-07-01 at one
-// place. They remain among the records shown, but are not sightings: they count neither towards extirpation
+// list of the 2020 UNESCO nomination of the biosphere region, whose entries have neither date nor position. They remain among the records shown, but are not sightings: they count neither towards extirpation
 // probability nor towards the history of a plant's records - as scripts/prepare_ultimate_list.R leaves them out
 // of the EP of the summary
-howe.story.sightingPredicates = [{not: {field: "datasetName", op: "contains", value: "UNESCO Nomination"}}];
+howe.story.sightingPredicates = [{not: {field: "datasetName", op: "contains", value: "Howe Sound Biosphere Region nomination"}}];
 
 fluid.def("howe.story", {
     $layers: ["bioreportr.storyPage", "bioreportr.storyData", "bioreportr.atlasPanel", "bioreportr.storyPageTraces", "bioreportr.storyPageLostPlants",
         "bioreportr.storyPageProtectedAreas"],
     // The 2020 UNESCO nomination's species list is not a sighting - see howe.story.sightingPredicates
     sightingPredicates: howe.story.sightingPredicates,
+    // The name by which the checklist has a record's taxon, kept for the R scripts - see scripts/prepare_obs.R
+    darwinCoreTerms: {taxonName: ""},
     // The species of the Community Science pane, which open on the atlas, are those of the place and taxon of its panels
     // - see paneOverrides below
     inatSpeciesQuery: {place_id: 121270, taxon_id: 211194},
@@ -52,26 +45,6 @@ fluid.def("howe.story", {
     // scripts/prepare_curation_history.R - see the curation section of scripts/project.R
     curationHistorySources: [
         {field: "notes", source: "Andrew Simon", label: "Compiler's notes", cite: "Simon"}
-    ],
-    gridResolution: 1000,
-    // The regions which may filter the records - a category of protected area is matched through rows of the region
-    // index giving each area the label of its category, see GroupField in scripts/intersectShapes.R
-    regionFilterFieldNames: ["BEC", "ProtectedArea", "KBA"],
-    solowParams: {
-        baselineYear: 1897,
-        analysisYear: 2024
-    },
-    taxonColumns: [
-        {key: "scientificName", label: "Taxon name"},
-        {key: "solow_EP", label: "EP"},
-        {key: "infrataxon_status", label: "Infrataxon Status"},
-        {key: "introduction_status", label: "Introduction"},
-        {key: "provenance_status", label: "Has Voucher"},
-        {key: "provincial_concern", label: "Conservation Status"},
-        {key: "commonName", label: "Common Name"},
-        {key: "reportingStatus", label: "Reporting status"},
-        {key: "id", label: "ID"},
-        {key: "iNaturalistTaxonName", label: "Link name"}
     ],
     // The Download list panel names the story's whole area so, and its files so - see bioreportr-list.vue
     list: {
@@ -83,7 +56,9 @@ fluid.def("howe.story", {
     },
     paneOverrides: {
         Traces: {
-            visibleMap: true
+            visibleMap: true,
+            // The timeline plays over dimmed satellite imagery - every other pane shares one pale base map
+            satellite: true
         },
         Solow: {
             layers: ["reknitr.solowPaneHandler"]
@@ -99,24 +74,23 @@ fluid.def("howe.story", {
                     str: "howesound"
                 },
                 features: [{ // recentObservations
-                    desc: "This page lists the most recent observations of vascular plants made in the the \xc1tl\u2019\u1e35a7tsem/Howe Sound Biosphere Region. Click on any of them to go to the iNaturalist site for more information."
+                    desc: "Recent vascular plant observations in the \xc1tl\u2019\u1e35a7tsem/Howe Sound Biosphere Region"
                 }, { // commonTaxa
-                    desc: "This page lists the most commonly reported species in \xc1tl\u2019\u1e35a7tsem/Howe Sound. You can use the dropdown at the top right to filter the results to a particular year."
+                    desc: "Most commonly reported vascular plants in the \xc1tl\u2019\u1e35a7tsem/Howe Sound Biosphere Region"
                 }, { // favourites
-                    desc: "Any time iNaturalist users encounter an observation they like, they can choose to \"favourite\" it. This page lists the most favourited vascular plants observations made in the the \xc1tl\u2019\u1e35a7tsem/Howe Sound Biosphere Region."
+                    desc: "Most favourited vascular plant observations in the \xc1tl\u2019\u1e35a7tsem/Howe Sound Biosphere Region"
+                }, { // stats
+                    desc: "Statistics of vascular plant observations in the \xc1tl\u2019\u1e35a7tsem/Howe Sound Biosphere Region"
                 }]
             }]
         },
         History: {
-            maxObsCountOverride: 5273,
+            maxObsCountOverride: 5248,
             sliders: [{widgetId: "speciesPlot", animate: true, delay: 1000}]
         }
     },
     map: {
         $component: {
-            $layers: ["hortis.libreMap.withTiles", "hortis.libreMap.esriTiles"],
-            countTransform: "howe.story.weibullCount",
-            inverseCountTransform: "howe.story.inverseWeibullCount",
             // The History pane's map stays on its own view while its slider plays, rather than following each year's records
             zoomToObsBounds: "$compute:howe.story.followRecords({storyPage}.activePaneKey)"
         }

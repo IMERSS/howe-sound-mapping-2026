@@ -60,21 +60,21 @@ bioreportr.statusFilter.click = function (event, that) {
                     <input type="checkbox" class="checklist-check" data-status="confirmed" checked="@{checked.confirmed}"/>
                     <span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span>
                 </span></div>
-                <div class="imerss-row-label">confirmed</div>
+                <div class="imerss-row-label">Confirmed</div>
             </div>
             <div class="imerss-filter-row">
                 <div class="imerss-row-checkbox"><span class="pretty p-icon">
                     <input type="checkbox" class="checklist-check" data-status="unconfirmed" checked="@{checked.unconfirmed}"/>
                     <span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span>
                 </span></div>
-                <div class="imerss-row-label">historical</div>
+                <div class="imerss-row-label">Historical</div>
             </div>
             <div class="imerss-filter-row">
                 <div class="imerss-row-checkbox"><span class="pretty p-icon">
                     <input type="checkbox" class="checklist-check" data-status="new" checked="@{checked.new}"/>
                     <span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span>
                 </span></div>
-                <div class="imerss-row-label">new</div>
+                <div class="imerss-row-label">New</div>
             </div>
         </div>
     </div>

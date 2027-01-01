@@ -18,7 +18,7 @@
 //                 that of the extirpation risk pane's filter of the same record too, so that the two are one in the URL,
 //                 a value chosen in either being chosen in both
 //   paneValues  - optionally, the values to which it is fixed on a pane, by the pane's key, e.g. {Protected: ["native"]}
-//                 for a pane which assesses only the native flora - shown as chosen and not to be changed there
+//                 for a pane which assesses only the native flora - applied there, and not shown
 // No value chosen leaves the records unfiltered. A taxon kept off the checklist is filtered by its attributes as any
 // other - see bioreportr.checklistStatusFilter
 fluid.def("bioreportr.taxonAttributeFilter", {
@@ -30,16 +30,17 @@ fluid.def("bioreportr.taxonAttributeFilter", {
     filterState: {},
     // Shown and applied on the panes the story's paneFilters names for it - see bioreportr.storyPage.filterShown
     isActive: "$compute:bioreportr.storyPage.filterShown({storyPage}.paneFilters, {self}.filterName, {storyPage}.activePaneKey, {storyPage}.activePane.visibleFilters)",
-    // The values to which the pane shown fixes the filter, if any
+    // The values to which the pane shown fixes the filter, if any, when there is nothing in it to choose
     fixed: "$compute:bioreportr.taxonAttributeFilter.fixed({self}.record, {storyPage}.activePaneKey)",
+    isShown: "$compute:bioreportr.taxonAttributeFilter.isShown({self}.isActive, {self}.fixed)",
     chosen: "$compute:bioreportr.taxonAttributeFilter.chosen({self}.filterState, {self}.fixed)",
     idsByValue: "$compute:bioreportr.taxonAttributeFilter.idsByValue({vizLoader}.taxa.rowById, {self}.record)",
     predicates: "$compute:bioreportr.taxonAttributeFilter.predicates({self}.chosen, {self}.idsByValue)",
-    filterSummary: "$compute:bioreportr.taxonAttributeFilter.summarise({self}.chosen, {self}.record)",
+    filterSummary: "$compute:bioreportr.taxonAttributeFilter.summarise({self}.chosen, {self}.record, {self}.fixed)",
     rows: {
         $component: {
             $layers: "hortis.verbatimSlot",
-            markup: "$compute:bioreportr.taxonAttributeFilter.rowsMarkup({taxonAttributeFilter}.record, {taxonAttributeFilter}.chosen, {taxonAttributeFilter}.fixed)"
+            markup: "$compute:bioreportr.taxonAttributeFilter.rowsMarkup({taxonAttributeFilter}.record, {taxonAttributeFilter}.chosen)"
         }
     },
     toggle: "$method:bioreportr.taxonAttributeFilter.toggle({self}, {0}:value)",
@@ -51,6 +52,8 @@ fluid.registerNamespace("bioreportr.taxonAttributeFilter");
 bioreportr.taxonAttributeFilter.urlKey = record => record.urlKey || record.fieldName;
 
 bioreportr.taxonAttributeFilter.fixed = (record, activePaneKey) => record.paneValues?.[activePaneKey] || null;
+
+bioreportr.taxonAttributeFilter.isShown = (isActive, fixed) => isActive && !fixed;
 
 /**
  * The values chosen - those to which the pane fixes the filter, if it does, or else those chosen in it.
@@ -92,33 +95,30 @@ bioreportr.taxonAttributeFilter.idsByValue = function (rowById, record) {
 bioreportr.taxonAttributeFilter.predicates = (chosen, idsByValue) => chosen.length ?
     [{field: "iNaturalistTaxonId", op: "in", value: chosen.flatMap(value => idsByValue.get(value) || [])}] : [];
 
-bioreportr.taxonAttributeFilter.summarise = (chosen, record) => chosen.length ?
+bioreportr.taxonAttributeFilter.summarise = (chosen, record, fixed) => chosen.length && !fixed ?
     `${record.filterName}: ${chosen.map(value => record.fieldLabels?.[record.fieldValues.indexOf(value)] || value).join(", ")}` : "";
 
 /**
- * Render the filter's rows, one checkbox for each of its values - disabled where the pane fixes them.
+ * Render the filter's rows, one checkbox for each of its values.
  * @param {Object} record - The filter's record
  * @param {String[]} chosen - The values chosen
- * @param {String[]|null} fixed - The values to which the pane fixes the filter
  * @return {String} The markup of the rows
  */
-bioreportr.taxonAttributeFilter.rowsMarkup = function (record, chosen, fixed) {
+bioreportr.taxonAttributeFilter.rowsMarkup = function (record, chosen) {
     const encode = hortis.dataTable.encode;
     return record.fieldValues.map((value, i) => `<div class="imerss-filter-row">
         <div class="imerss-row-checkbox"><span class="pretty p-icon">
-            <input type="checkbox" class="checklist-check" data-value="${encode(value)}"${chosen.includes(value) ? " checked" : ""}${fixed ? " disabled" : ""}/>
+            <input type="checkbox" class="checklist-check" data-value="${encode(value)}"${chosen.includes(value) ? " checked" : ""}/>
             <span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span>
         </span></div>
         <div class="imerss-row-label">${encode(record.fieldLabels?.[i] || value)}</div>
-    </div>`).join("") + (fixed ? "<div class=\"imerss-filter-row mxcw-filter-fixed\">Fixed for this pane</div>" : "");
+    </div>`).join("");
 };
 
 bioreportr.taxonAttributeFilter.toggle = function (that, value) {
-    if (!that.fixed) {
-        const state = {...(that.filterState || {})};
-        state[value] = !state[value];
-        that.filterState = Object.fromEntries(Object.entries(state).filter(([, on]) => on));
-    }
+    const state = {...(that.filterState || {})};
+    state[value] = !state[value];
+    that.filterState = Object.fromEntries(Object.entries(state).filter(([, on]) => on));
 };
 
 bioreportr.taxonAttributeFilter.reset = function (that) {
@@ -134,17 +134,8 @@ bioreportr.taxonAttributeFilter.click = function (event, that) {
 </script>
 
 <template>
-    <div class="imerss-taxon-attribute-filter imerss-filter" @class="fl-hidden:!@{isActive}" @onclick="bioreportr.taxonAttributeFilter.click({0}, {self})">
+    <div class="imerss-taxon-attribute-filter imerss-filter" @class="fl-hidden:!@{isShown}" @onclick="bioreportr.taxonAttributeFilter.click({0}, {self})">
         <div class="imerss-filter-title">@{filterName}:</div>
         <div class="imerss-filter-body imerss-region-filter-rows" @id="rows"></div>
     </div>
 </template>
-
-<style>
-/* A filter which the pane shown fixes, e.g. Introduction on the Protected Areas pane, which assesses the native flora */
-.imerss-taxon-attribute-filter .mxcw-filter-fixed {
-    font-size: var(--story-small);
-    font-style: italic;
-    opacity: 0.75;
-}
-</style>

@@ -339,31 +339,6 @@
     display: none;
 }
 
-/* The filter of the extirpation risk analysis's taxa by their range of extirpation probability */
-.mxcw-ep-range {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 170px;
-}
-
-.mxcw-ep-range label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--story-data);
-}
-
-.mxcw-ep-range label span {
-    width: 2em;
-}
-
-.mxcw-ep-range input {
-    flex: 1;
-    min-width: 0;
-    accent-color: #4b778f;
-}
-
 /* ── Story page panes: type, spacing and layout shared by every bioReportR site's story page, gathered from the projects' own sheets ── */
 
 .mxcw-records-filter-label,
@@ -464,6 +439,3 @@
     white-space: nowrap;
 }
 
-.mxcw-ep-range output {
-    font-variant-numeric: tabular-nums;
-}

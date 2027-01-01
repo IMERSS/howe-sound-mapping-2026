@@ -16,6 +16,8 @@
 <fluid-import src="bioreportr-solowTaxonInfo.vue"></fluid-import>
 <fluid-import src="bioreportr-solowTaxa.vue"></fluid-import>
 <fluid-import src="bioreportr-curationPane.vue"></fluid-import>
+<!-- The iNaturalist panels of the Community Science pane -->
+<script src="%@imerss/inat-components/dist/standalone.min.js" fluid-client data-fl-scope="global"></script>
 <script src="%papaparse/papaparse.min.js" data-fl-scope="global"></script>
 <script src="%pako/dist/pako_inflate.min.js" data-fl-scope="global"></script>
 <script src="%imerss-bioinfo/src/client/js/i6/vizPackage.js"></script>
@@ -27,7 +29,7 @@
 <script src="%imerss-bioinfo/src/client/js/i6/hashManager.js"></script>
 <script src="../js/story.js"></script>
 <script src="../js/solow.js"></script>
-<style src="https://cdn.materialdesignicons.com/2.0.46/css/materialdesignicons.min.css"></style>
+<style src="https://cdn.jsdelivr.net/npm/@mdi/font@2.0.46/css/materialdesignicons.min.css"></style>
 <style src="%imerss-bioinfo/src/client/css/imerss-core.css"></style>
 <style src="%imerss-bioinfo/src/client/css/imerss-i6.css"></style>
 <script>
@@ -91,8 +93,10 @@ fluid.def("bioreportr.storyPage", {
     // The region selected on the map or its legend, held in the URL - undefined if none is selected
     selectedRegion: "{hashManager}.hash.region",
     selectRegion: "$method:bioreportr.storyPage.selectRegion({self}, {0}:region)",
-    // The columns of the region indirection table whose regions may be selected on the map
-    regionFilterFieldNames: [],
+    // The columns of the region indirection table whose regions may be selected on the map, to filter the records - a category
+    // of protected area, or all the KBAs, is matched through rows of that table giving each area or KBA the label of its
+    // group, see GroupField in scripts/intersectShapes.R
+    regionFilterFieldNames: ["BEC", "ProtectedArea", "KBA"],
     regionFilter: {
         $component: {
             $layers: "hortis.obsFilter",
@@ -215,14 +219,39 @@ fluid.def("bioreportr.storyPage", {
             label: ""
         }
     },
-    // The columns of the tables of records, as for hortis.dataTable - by default, one for each field of a record
-    recordColumns: [],
+    // The columns of the tables of records, as for hortis.dataTable, ordered to bring forward what helps in finding the plant
+    // again and in assessing the record - the rest of each record's fields are in the download of the records. Each is the
+    // Darwin Core term for it, as in every project's records, and is shown if the project's records have it
+    recordColumns: [
+        {key: "eventDate", label: "Date", formatter: "bioreportr.formatDate"},
+        {key: "scientificName", label: "Taxon"},
+        // Where to look: the place named, its position and how far from it the plant may be, and the elevation
+        {key: "locality", label: "Locality"},
+        {key: "decimalLatitude", label: "Latitude"},
+        {key: "decimalLongitude", label: "Longitude"},
+        {key: "coordinateUncertaintyInMeters", label: "Uncertainty (m)"},
+        {key: "verbatimElevation", label: "Elevation"},
+        // Who found it, and the evidence for it - a specimen, an observation or a list - by which it may be checked
+        {key: "recordedBy", label: "Recorder"},
+        {key: "basisOfRecord", label: "Record type"},
+        {key: "datasetName", label: "Source"},
+        {key: "institutionCode", label: "Institution"},
+        {key: "catalogNumber", label: "Catalogue no."},
+        // Whether it was planted or escaped, by which a find may be weighed
+        {key: "establishmentMeans", label: "Establishment"},
+        {key: "degreeOfEstablishment", label: "Cultivated"},
+        {key: "occurrenceID", label: "Occurrence ID"}
+    ],
+    // The Darwin Core terms under which a download of records gives the fields which the data holds under other names, since
+    // imerss-bioinfo and the R scripts read them by those - or "" for a field of use to a project's scripts alone
+    darwinCoreTerms: {iNaturalistTaxonId: "taxonID"},
+    heldRecordColumns: "$compute:bioreportr.storyPage.heldColumns({self}.recordColumns, {self}.pkg)",
     obsTable: {
         $component: {
             $layers: "hortis.dataTable",
             // The rows are read from the data package only as they are shown
             rows: "$compute:hortis.selectionRowSource({vizLoader}.pkg, {vizLoader}.finalFilteredObs)",
-            columns: "{storyPage}.recordColumns",
+            columns: "{storyPage}.heldRecordColumns",
             // Clicking a record shows its marker alone on the map - see hortis.libreMap.recordSelector
             rowSelectable: true,
             selectedRow: "{storyPage}.map.recordSelector.selectedRow",
@@ -263,17 +292,39 @@ fluid.def("bioreportr.storyPage", {
     // Handles a click within a pane's section or data pane, e.g. on markup supplied in paneMarkup or sectionInserts
     paneClick: "$method:fluid.identity({0}:event)",
     // The extirpation risk analysis, shown by a pane whose settings have visibleSolow - see solow.js
-    solowParams: {
-        baselineYear: 1859,
-        analysisYear: 2025
-    },
-    // The columns of the analysis's table of taxa, as for hortis.dataTable
-    taxonColumns: [],
+    // It always runs over the period of the records - see bioreportr.recordFilters
+    solowParams: "$compute:bioreportr.storyPage.solowParams({self}.recordPeriod)",
+    // The columns of the analysis's table of taxa, as for hortis.dataTable - what a searcher needs to choose a plant to look
+    // for: what it is, its extirpation probability, whether it has been seen recently, and how many of its records there are and
+    // can't be mapped. Its rank, introduction status and evidence are chosen by the filters instead. The probability, the
+    // point of the pane, follows the name, so that it is seen in the narrow column without scrolling; the common name,
+    // which the plant's panel gives too, comes last
+    taxonColumns: [
+        {key: "scientificName", label: "Taxon name"},
+        {key: "solow_EP", label: "EP"},
+        {key: "reportingStatus", label: "Status", formatter: "bioreportr.atlas.formatStatus"},
+        {key: "n_obs", label: "Records"},
+        {key: "n_unmapped", label: "Unmapped", formatter: "bioreportr.formatUnmapped"},
+        {key: "commonName", label: "Common name"}
+    ],
+    // The taxa of the summary with their counts of records with and without coordinates
+    summaryTaxa: "$compute:bioreportr.summaryTaxaRows({self}.taxa.allRows)",
+    annotatedTaxa: "$compute:bioreportr.annotateGeoref({self}.summaryTaxa, {self}.pkg)",
+    // The pane opens on whichever species is at the top of its list, with the map fitted to its records
+    solowShown: "$compute:bioreportr.storyPage.isActive({self}.activePaneKey, Solow)",
+    selectTopSpecies: "$effect:bioreportr.storyPage.selectTopSpecies({self}, {self}.solowShown, {self}.loaded, {self}.solowTaxa.taxaTable.displayRows)",
+    // true once it has been opened on its top species - see bioreportr.storyPage.selectTopSpecies
+    topSpeciesSelected: {$transient: false},
     solowTaxa: {
         $component: {
             $layers: "bioreportr.solowTaxa",
             filterRecords: "{storyPage}.taxaFilterRecords",
-            columns: "{storyPage}.taxonColumns"
+            columns: "{storyPage}.taxonColumns",
+            taxaFilters: {
+                $component: {
+                    allInput: "$compute:bioreportr.solowTaxa.input({storyPage}.annotatedTaxa, {storyPage}.taxaFilterRecords)"
+                }
+            }
         }
     },
     solowRadius: {
@@ -321,7 +372,7 @@ fluid.def("bioreportr.storyPage", {
         $component: {
             $layers: "hortis.dataTable",
             rows: "{storyPage}.solowTaxonObs",
-            columns: "$compute:bioreportr.withoutColumn({storyPage}.recordColumns, taxon_name)",
+            columns: "$compute:bioreportr.withoutColumn({storyPage}.heldRecordColumns, scientificName)",
             sortable: true,
             sortColumn: "eventDate",
             sortDirection: -1,
@@ -332,7 +383,7 @@ fluid.def("bioreportr.storyPage", {
     },
     solowRecordsCollapsed: true,
     toggleSolowRecords: "$method:bioreportr.storyPage.toggle({self}, solowRecordsCollapsed)",
-    downloadSolowRecords: "$method:bioreportr.storyPage.downloadTaxonObs({self}.solowTaxa.selectedTaxon, {self}.solowTaxonObs, {self}.regionIndirectionRows)",
+    downloadSolowRecords: "$method:bioreportr.storyPage.downloadTaxonObs({self}.solowTaxa.selectedTaxon, {self}.solowTaxonObs, {self}.regionIndirectionRows, {self}.darwinCoreTerms)",
     solowClusters: "$compute:bioreportr.solow.clusters({self}.solowEPObs, {self}.solowRadius.radius, {self}.solowParams)",
     solowMapLayer: {
         $component: {
@@ -398,7 +449,7 @@ fluid.def("bioreportr.storyPage", {
         }
     },
     toggleFilters: "$method:bioreportr.storyPage.toggleFilters({self})",
-    downloadObs: "$method:bioreportr.storyPage.downloadObs({self}.pkg, {self}.finalFilteredObs, {self}.regionIndirectionRows)",
+    downloadObs: "$method:bioreportr.storyPage.downloadObs({self}.pkg, {self}.finalFilteredObs, {self}.regionIndirectionRows, {self}.darwinCoreTerms)",
     recordsExpanded: "$compute:hortis.negate({self}.recordsCollapsed)",
     solowRecordsExpanded: "$compute:hortis.negate({self}.solowRecordsCollapsed)",
     solowRecordsSpecies: "$compute:bioreportr.storyPage.taxonLabel({self}.solowTaxa.selectedTaxon)"

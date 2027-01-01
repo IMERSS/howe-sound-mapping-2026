@@ -13,7 +13,7 @@ fluid.def("bioreportr.storyData", {
     taxaFile: "../local/data/tabular/AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-prepared-taxa.csv",
     curationHistoryFile: "../local/data/tabular/AHSBR_Tracheophyta_curation-history_2026-11-15.csv",
     curationNotesFile: null,
-    recordAnnotationsFile: null,
+    recordAnnotationsFile: "../local/data/tabular/AHSBR_Tracheophyta_record-annotations_2026-06-16.csv",
     excludedTaxaFile: "../local/data/tabular/AHSBR_Tracheophyta_excluded-taxa_2026-11-15.csv",
     rediscoveredFile: null
 });

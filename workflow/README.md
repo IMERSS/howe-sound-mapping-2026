@@ -1,9 +1,12 @@
 # The records of the region's vascular plants
 
 This folder takes the records of the vascular plants of the Átl'ḵa7tsem/Howe Sound Biosphere Region from their sources to one catalogue.
-It is laid out as Galiano's is. The website does not read it yet.
+It is laid out as the general framework is in every project.
 
-Run it all with `Rscript run_workflow.R`, or from one step on with that step's number, e.g. `Rscript run_workflow.R 2`.
+The website takes its records, and which taxa are on its checklist, excluded or under review, from here. After a run, prepare the site's data again
+and build the site with `Rscript scripts/update_records.R no-fetch`, from the project's root, which runs the steps listed in `update` in `../scripts/project.R`.
+
+Run it all with `Rscript workflow/run_workflow.R` from the project's root, or from one step on with that step's number, e.g. `Rscript workflow/run_workflow.R 2`.
 
 | Folder | What it holds |
 |---|---|
@@ -14,12 +17,12 @@ Run it all with `Rscript run_workflow.R`, or from one step on with that step's n
 | `summaries` | the summary of the taxa |
 | `synthesized` | the catalogue, and the records which are not of a taxon on the summary |
 | `working_list` | every name reported, with the decision on it and the evidence for it |
-| `scripts` | the steps |
+| `scripts` | the steps which are this project's own: those reading its sources, and the one pooling its keys. The others are in `../scripts`, shared between the projects |
 
 ## Duplicates
 
 A record which several sources have is counted once. It is eliminated as redundant from the sources which repeat it, and stays in the catalogue
-from the one which holds it. This is done for all sources together in one place, `scripts/deduplicate_records.R`, before their Darwin Core files
+from the one which holds it. This is done for all sources together in one place, `../scripts/deduplicate_records.R`, shared between the projects, before their Darwin Core files
 are written. No source's own script leaves out a repeat.
 
 - `keys/source_precedence.csv` says which source or dataset keeps a record that several have, the lowest rank first, and how its records are matched.
@@ -32,7 +35,14 @@ are written. No source's own script leaves out a repeat.
 
 The rules, in order, are a decision, the record's ID, the herbarium's number, and, only for datasets which republish herbaria, the number with its date or
 collector, and the gathering. Lists and surveys count in their own right. A record kept without a date, collector or place takes that of its repeat, and says so in
-`occurrenceRemarks`. A decision on a record which is later eliminated follows it to the one kept. `scripts/test_deduplicate_records.R` checks the rules on made-up cases.
+`occurrenceRemarks`. A decision on a record which is later eliminated follows it to the one kept.
+
+## Bringing the records up to date
+
+`Rscript scripts/update_records.R`, run from the project's root, does it all: it fetches the records into `big_data/`, which is not checked in, runs this workflow, prepares and builds
+the site, and ends with a report of what there is to look at. The steps which prepare the site are listed, in order, in `update` in `../scripts/project.R`. The workflow takes the latest download there, and sorts every record fetched into those already represented, those identified anew since, which are updated, and those which are new,
+by the rules of `../notes/curatorial-rules.md`, 22 to 26. `records/digitized/fetched_records_sorted.csv` counts them, and `records/digitized/identification_changes.csv`
+lists each identification which changed. Names never decided on go under review.
 
 ## Review
 
@@ -41,10 +51,28 @@ collector, and the gathering. Lists and surveys count in their own right. A reco
 is still `to_review`, those with most need first. Both are written afresh on each run, in the columns which Galiano's and the Saanich Peninsula's
 have, and by the curatorial rules common to the three, in `../notes/curatorial-rules.md`.
 
-- To accept a name under review, reject it, or take one off the checklist, add a row to `keys/checklist_decisions.csv`.
+- To settle a name in question, fill in its row in the review list - see below.
+- To accept, reject or take off the checklist a name which is not in that list, add a row to `keys/checklist_decisions.csv`.
 - To give it to another name, add it to `keys/vascular_plant_taxon_key_2024.csv`.
 - To keep a plant which E-Flora BC lists as not established in the province, give the reviewers' reason in the column `Kept.On.Checklist` of
   `keys/BC_non_established_plants.csv`.
+
+## The review list
+
+`keys/Howe_Sound_Tracheophyta_review_list.xlsx` has one row for each name in question, in the format of Emma Menchions' review worksheet, with what is
+in question in `critical_comments` and those of most evidence first. Its second sheet says how to fill it in. It works in Excel or, once
+uploaded, in Google Sheets.
+
+1. Reviewers fill in the yellow columns, and set `review_status` to `complete`, or to `in progress` for a name still to be thought about.
+2. Save it over `keys/Howe_Sound_Tracheophyta_review_list.xlsx`. From Google Sheets, first download it with *File > Download > Microsoft Excel*.
+3. Run `Rscript workflow/run_workflow.R 3`, or `2` if a name was given to another, so that its records follow. It collects the answers in `keys/review_sheet_answered.csv`, follows them, and writes the list afresh. If any row is not
+   valid, it stops and names each such row, and keeps nothing until they are put right.
+
+The list and the answers are not in this repository, which is public: what is made from them has the reviewers' decisions, without their
+initials or comments. Keep a copy of both, since without the answers the next run would lose the decisions they hold.
+
+An answer is revisited by changing its row, which stays in the list below those still open. **Download the sheet from Google before each run,
+and upload the new list after it**: a list written afresh does not reach the copy on Google by itself.
 
 ## Decisions on the sources
 
@@ -63,3 +91,9 @@ have, and by the curatorial rules common to the three, in `../notes/curatorial-r
 A record whose position is to be found by a curator has the `georeferenceVerificationStatus` "requires georeference", and a curatorial note in `georeferenceRemarks`
 saying why. All are listed in `keys/georeferences_to_review.csv`. To place one, add a row to `keys/record_decisions.csv` with its `recordID` and name, the action
 `move`, and as `newValue` its position as `latitude, longitude`. On the next run it is mapped, marked as verified, and leaves the list.
+
+## The penultimate working list
+
+`../scripts/write_penultimate_list.R`, shared between the projects, writes `working_list/Howe_Sound_Tracheophyta_penultimate_list.csv`: every taxon on the
+checklist, excluded or under review, in the columns of the reviewers' Google Sheets, with its name, records, origin and conservation status as they
+now are. It is for bringing such a sheet up to date by hand, and is written whenever the site's summary is prepared. It is not in this repository.

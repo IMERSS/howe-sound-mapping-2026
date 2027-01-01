@@ -214,8 +214,7 @@ bioreportr.checklistStatusFilter.click = function (event, that) {
 </script>
 
 <template>
-    <div class="imerss-checklist-status-filter" @class="fl-hidden:!@{hasSetAside}" @onclick="bioreportr.checklistStatusFilter.click({0}, {self})"
-        title="Taxa kept off the checklist by its curators may be shown too, with their records">
+    <div class="imerss-checklist-status-filter" @class="fl-hidden:!@{hasSetAside}" @onclick="bioreportr.checklistStatusFilter.click({0}, {self})">
         <div class="imerss-filter-title">@{filterName}:</div>
         <div class="imerss-filter-body imerss-region-filter-rows">
             <div class="imerss-filter-row">
@@ -223,21 +222,21 @@ bioreportr.checklistStatusFilter.click = function (event, that) {
                     <input type="checkbox" class="checklist-check" data-status="listed" checked="@{checked.listed}"/>
                     <span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span>
                 </span></div>
-                <div class="imerss-row-label">on the checklist</div>
+                <div class="imerss-row-label">On the checklist</div>
             </div>
             <div class="imerss-filter-row">
                 <div class="imerss-row-checkbox"><span class="pretty p-icon">
                     <input type="checkbox" class="checklist-check" data-status="excluded" checked="@{checked.excluded}"/>
                     <span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span>
                 </span></div>
-                <div class="imerss-row-label">excluded</div>
+                <div class="imerss-row-label">Excluded</div>
             </div>
             <div class="imerss-filter-row">
                 <div class="imerss-row-checkbox"><span class="pretty p-icon">
                     <input type="checkbox" class="checklist-check" data-status="underReview" checked="@{checked.underReview}"/>
                     <span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span>
                 </span></div>
-                <div class="imerss-row-label">under review</div>
+                <div class="imerss-row-label">Under review</div>
             </div>
         </div>
     </div>

@@ -1,6 +1,3 @@
-<script src="../vendor/plotly-2.1.1.js" fluid-client data-fl-scope="global"></script>
-<script src="../vendor/htmlwidgets.js" fluid-client data-fl-scope="global"></script>
-<script src="../vendor/htmlwidgets-plotly.js" fluid-client data-fl-scope="global"></script>
 <script src="%imerss-bioinfo/src/client/js/i6/imerss-core.js"></script>
 <script src="../js/story.js"></script>
 <script>
@@ -26,9 +23,11 @@ fluid.def("bioreportr.storyPane", {
             sectionLayers: "$compute:bioreportr.storyPane.sectionLayers({storyPane}.pane)"
         }
     },
+    // The libraries which draw the pane's widgets, loaded once a pane which has some is first shown
+    widgetLibraries: "$compute:bioreportr.loadWidgetLibraries({self}.section.view.renderedContainer, {self}.active)",
     widgets: {
         $bindable: {
-            bind: "bioreportr.storyPane.renderWidgets({self}.section.view.renderedContainer, {global}.HTMLWidgets)",
+            bind: "bioreportr.storyPane.renderWidgets({self}.section.view.renderedContainer, {self}.widgetLibraries.HTMLWidgets)",
             onceOnly: true
         }
     }

@@ -20,9 +20,23 @@ library(plotly)
 
 source("scripts/mapbox_map_common.R")
 
-cumulative.history <- read.csv("tabular_data/history_1897-2024_cumulative.csv")
+# The sightings of the checklist's plants - neither those of cultivated plants nor the entries of a species list, which have no date,
+# nor the records naming only a species of which the checklist has infrataxa
 
-year <- cumulative.history$year
+source("scripts/project.R")
+
+records <- timedFread(file.path("tabular_data", config$labels))
+listed <- timedFread(file.path("tabular_data", config$summary)) %>% dplyr::filter(inSummary == 1)
+sightings <- records %>%
+  dplyr::mutate(year = suppressWarnings(as.integer(substr(eventDate, 1, 4)))) %>%
+  dplyr::filter(!is.na(year), !(degreeOfEstablishment %in% "cultivated"), iNaturalistTaxonId %in% listed$id)
+
+# The plants recorded up to the end of each decade, and to the last year of records
+
+first.year <- min(sightings$year)
+last.year <- max(sightings$year)
+year <- c(seq(1900, last.year, by = 10), last.year) %>% unique()
+cumulative.history <- data.frame(year = year, cum.spp = sapply(year, function (y) n_distinct(sightings$iNaturalistTaxonId[sightings$year <= y])))
 
 # Plot analysis of historical collection activities
 
@@ -31,11 +45,11 @@ speciesPlot <- plot_ly(height = 230)
 speciesPlot <- speciesPlot %>%
       layout(
         title = list(
-          text = "Vascular plant species recorded in Átl'ḵa7tsem/Howe Sound 1890-2024",
+          text = paste0("Vascular plant species recorded in Átl'ḵa7tsem/Howe Sound ", first.year, "-", last.year),
           font = list(size = 14)
         ),
         showlegend = FALSE,
-        xaxis = list(title="Year", range = c(1900, 2024)),
+        xaxis = list(title="Year", range = c(1900, last.year)),
         yaxis = list(title='Reported Species', range=c(0, max(cumulative.history$cum.spp)))
       )
 
@@ -87,7 +101,7 @@ allSources <- merge_lists(hillshade.source, coastline.source, watershed.source)
 
 # The map stays fixed on the centre of the grid of all the records, the fullest it reaches as the slider plays, rather
 # than following the records of each year - see howe.story.followRecords
-history.records <- timedFread("static/local/data/tabular/AHSBR_Tracheophyta_ultimate-catalogue_2026-06-16-selected-labels.csv") %>%
+history.records <- records %>%
   dplyr::filter(!is.na(decimalLatitude), !is.na(decimalLongitude), decimalLatitude != 0, decimalLongitude != 0)
 view.feature <- list(type = "view", lon = mean(range(history.records$decimalLongitude)),
                      lat = mean(range(history.records$decimalLatitude)), zoom = 8.5)

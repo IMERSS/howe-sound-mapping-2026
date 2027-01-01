@@ -287,7 +287,7 @@ bioreportr.list.columnDefs = {
         label: "Taxon",
         markup: row => `<button type="button" class="mxcw-list-taxon" data-list-action="taxon" data-taxon="${row.taxon.id}">` +
             `${bioreportr.list.nameMarkup(row.taxon)}</button>${row.taxon.commonName ? ` <span class="mxcw-list-common">${bioreportr.list.html(row.taxon.commonName)}</span>` : ""}` +
-            (row.listed ? "" : " <span class=\"mxcw-list-unlisted\" title=\"Recorded here, but not on the checklist\">not on checklist</span>"),
+            (row.listed ? "" : " <span class=\"mxcw-list-unlisted\">not on checklist</span>"),
         text: row => hortis.rowToScientific(row.taxon)
     },
     common: {label: "Common name", markup: row => bioreportr.list.html(row.taxon.commonName), text: row => row.taxon.commonName || ""},
@@ -359,8 +359,11 @@ bioreportr.list.place = function (region, polygons, areaName) {
 
 /** Downloading, printing and sharing **/
 
-// Every column of a download, in its order
-bioreportr.list.downloadColumns = ["name", "common", "introduction", "conservation"];
+// The columns of a download, in its order, each with its field there - the term of Darwin Core for it, where there is one
+bioreportr.list.downloadColumns = {scientificName: "name", vernacularName: "common", establishmentMeans: "introduction", conservationStatus: "conservation"};
+
+// The origins of a download, in the vocabulary of Darwin Core's establishmentMeans
+bioreportr.list.establishmentMeans = {exotic: "introduced", unknown: "uncertain"};
 
 /**
  * Download the list as CSV, every column of it, with its group and the taxon's id.
@@ -372,9 +375,11 @@ bioreportr.list.download = function (that, storyPage) {
         bioreportr.list.notify(that, "The selection is still loading - try again in a moment");
         return;
     }
-    const columns = bioreportr.list.downloadColumns.map(name => bioreportr.list.columnDefs[name]);
-    const headers = ["Family", ...columns.map(column => column.label), "Taxon id"];
-    const data = rows.map(row => [row.group, ...columns.map(column => column.text(row)), row.taxon.id]);
+    const fields = Object.keys(bioreportr.list.downloadColumns);
+    const textOf = (row, field) => bioreportr.list.columnDefs[bioreportr.list.downloadColumns[field]].text(row);
+    const headers = ["taxonID", "family", ...fields];
+    const data = rows.map(row => [row.taxon.id, row.group, ...fields.map(field =>
+        field === "establishmentMeans" ? bioreportr.list.establishmentMeans[textOf(row, field)] || textOf(row, field) : textOf(row, field))]);
     hortis.downloadCSV(headers, data, bioreportr.list.fileName(that, window, bioreportr.list.area(storyPage)) + ".csv");
 };
 

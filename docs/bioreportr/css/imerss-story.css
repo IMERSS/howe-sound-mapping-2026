@@ -406,23 +406,6 @@ h2 {
     padding: 2px 6px;
 }
 
-.mxcw-taxa-filters-holder .imerss-filter-body {
-    flex-direction: column;
-}
-
-.mxcw-taxa-filters-holder .imerss-filters {
-    display: flex;
-    padding-top: 6px;
-    overflow-x: scroll;
-}
-
-.mxcw-taxa-filters-holder .imerss-filter {
-    display: flex;
-    border-right: 1px #ddd solid;
-    border-bottom: none;
-    padding: 0 8px;
-}
-
 /* On the light panel, as the checklists of the other panes are */
 .mxcw-solow-taxa {
     height: 100%;
@@ -734,6 +717,8 @@ h2 {
     overflow: hidden;
     z-index: 5;
     color: black;
+    /* As pale as the base maps, so that the grid's translucent colours can be told apart before they have loaded */
+    background-color: #e4e8e9;
 
     /** Somehow this works when hiding but not when showing */
     /*
@@ -1322,25 +1307,23 @@ body {
 .mxcw-checklist-holder.fl-hidden {
     display: none;
 }
-/* Opened, the filters take the whole of the filter panel in place of the checklist, which returns once they are closed,
-   scrolling within it if they need more - the count of records keeping its line beneath them, so that each choice is
-   seen to take effect. Nothing of the panel runs beyond its foot, over the Download list bar beneath it, however many
-   filters a story has */
+/* Opened, the filters take the height they need, scrolling if the filter panel has less, with the count of records on its
+   line beneath them, so that each choice is seen to take effect, and the checklist in what is left. Nothing of the panel
+   runs beyond its foot, over the Download list bar beneath it, however many filters a story has */
 .imerss-container .imerss-filter-panel {
     overflow: hidden;
 }
 .imerss-container .imerss-filter-panel > #imerss-main-filters {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
+    height: auto;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
-.imerss-container .imerss-filter-panel:not(.imerss-filters-collapsed) .imerss-checklist-holder {
-    display: none;
-}
 .imerss-container .imerss-filter-panel .imerss-checklist-holder {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-height: 0;
+    overflow-y: hidden;
 }
 .imerss-filter-panel {
     padding: 2px 6px;
@@ -1358,34 +1341,32 @@ body {
 :is(.mxcw-content, .mxcw-dataPane, main) a, :is(.mxcw-content, .mxcw-dataPane, main) :is(strong, b) a {
     font-weight: 400;
 }
-/* Atlas filters: each a row of label and control on one grid, the controls shaped as the plant search beneath them,
-   and the status choices as chips edged in the colours of the status tiles */
-#imerss-main-filters {
-    padding: 2px 8px 6px 0;
+/* The filters of every pane - those of the records, and those of the extirpation risk pane's table of taxa - share one look:
+   each is a line of the panel, its label in a narrow column and its choices or control beside it, so that they take
+   little height. A choice is a chip, filled once chosen, whose checkbox covers it unseen, so that the whole chip is pressed */
+:is(#imerss-main-filters, .imerss-taxa-filters) {
+    padding: 0 8px 4px 0;
+    overflow-x: hidden;
 }
-#imerss-main-filters > .imerss-filter:empty {
-    display: none;
-}
-#imerss-main-filters > .imerss-filter,
-#imerss-main-filters > .imerss-taxon-attribute-filters > .imerss-filter {
-
-/* Each filter row runs the full width of the panel, and an autocomplete fills what its label leaves */
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter {
     display: grid;
-    grid-template-columns: 6.5em minmax(0, 1fr);
+    grid-template-columns: 7.2em minmax(0, 1fr);
     align-items: center;
-    column-gap: 10px;
-    margin: 0;
-    padding: 6px 0;
-    border-top: 1px solid #e5e7eb;
+    column-gap: 8px;
     box-sizing: border-box;
     width: 100%;
+    margin: 0;
+    padding: 2px 0;
+    border: 0;
 }
-#imerss-main-filters > .imerss-status-filter {
-    border-top: 0;
+:is(#imerss-main-filters, .imerss-taxa-filters) > .imerss-filter:empty {
+    display: none;
 }
-/* The filters of the records by attributes of their taxa are held together, but each is a row of the panel as any other
-   - see bioreportr-taxonAttributeFilter.vue */
-#imerss-main-filters > .imerss-taxon-attribute-filters {
+/* The elements holding several filters, or a filter's own title and control, take no part in the layout */
+#imerss-main-filters > .imerss-taxon-attribute-filters,
+.imerss-taxa-filters > div:not(.imerss-filter),
+#imerss-main-filters > .imerss-time-filter > .imerss-time-filter,
+#imerss-main-filters > .imerss-filter > .imerss-collector-filter {
     display: contents;
 }
 /* A filter not shown on the pane shown, as the story's paneFilters says - see bioreportr.storyPage.hiddenFilterClasses */
@@ -1396,63 +1377,98 @@ body {
 #imerss-main-filters.mxcw-hide-time-period > .imerss-time-filter {
     display: none;
 }
-/* Every filter of checkboxes - the status, checklist and attribute filters - sets its values as chips running across
-   its row and wrapping, as the status filter's, rather than one beneath another, so that the panel takes little height */
-#imerss-main-filters .imerss-filter-body.imerss-region-filter-rows {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 4px;
-}
-#imerss-main-filters :is(.imerss-checklist-status-filter, .imerss-taxon-attribute-filter) .imerss-filter-row {
-    flex: 0 0 auto;
-    width: auto;
-    align-items: center;
-    margin: 0;
-    padding: 2px 10px 2px 6px;
-    font-size: var(--story-data);
-    border: 1px solid #e5e7eb;
-    border-radius: 100px;
-}
-#imerss-main-filters .imerss-taxon-attribute-filter .imerss-filter-row.mxcw-filter-fixed {
-    padding: 2px 0;
-    border: 0;
-}
-/* In the narrow panel a filter of checkboxes sets its label above its chips, which then have the panel's whole width to
-   run across in a single line, rather than wrapping beside a column of labels - as does a story's slider of years, e.g.
-   the Saanich story's time period, whose track then has that width - the filters searched by name, e.g. the
-   recorder, keep their label beside their box, which needs no more than a line */
-#imerss-main-filters > :is(.imerss-status-filter, .imerss-checklist-status-filter, .imerss-time-filter),
-#imerss-main-filters > .imerss-taxon-attribute-filters > .imerss-taxon-attribute-filter {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 3px;
-    padding: 5px 0;
-}
-#imerss-main-filters :is(.imerss-status-filter, .imerss-checklist-status-filter, .imerss-taxon-attribute-filter) .imerss-filter-row {
-    padding: 1px 8px 1px 4px;
-}
-#imerss-main-filters .imerss-filter-title {
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-title {
     width: auto;
     margin: 0;
     color: #4b778f;
     font-size: var(--story-data);
     font-weight: 700;
+    line-height: 1.3;
 }
-#imerss-main-filters .imerss-filter-body {
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-body {
     position: relative;
+    box-sizing: border-box;
     min-width: 0;
     width: 100%;
+    padding: 0;
 }
-#imerss-main-filters .autocomplete__wrapper,
-#imerss-main-filters .autocomplete__input {
+:is(#imerss-main-filters, .imerss-taxa-filters) :is(.imerss-region-filter-rows, .imerss-value-filter-rows) {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 3px 4px;
+    overflow: visible;
+}
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-row {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    width: auto;
+    margin: 0;
+    padding: 0 9px;
+    color: #2b4a5a;
+    font-size: var(--story-data);
+    line-height: 1.5;
+    white-space: nowrap;
+    background: #ffffff;
+    border: 1px solid #c5d3da;
+    border-radius: 100px;
+}
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-row:hover {
+    border-color: #4b778f;
+}
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-row:has(input:checked) {
+    color: #ffffff;
+    background: #4b778f;
+    border-color: #4b778f;
+}
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-row:has(input:focus-visible) {
+    outline: 2px solid #4b778f;
+    outline-offset: 1px;
+}
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-row :is(.imerss-row-checkbox, .pretty) {
+    display: contents;
+}
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-row .state {
+    display: none;
+}
+:is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-row input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+/* Each status bears the colour of its tile and of the map's legend */
+#imerss-main-filters .imerss-status-filter .imerss-filter-row::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    margin-right: 5px;
+    background: var(--mxcw-status-chip);
+    border-radius: 50%;
+}
+#imerss-main-filters .imerss-filter-row:has([data-status="confirmed"]) {
+    --mxcw-status-chip: #5a96d2;
+}
+#imerss-main-filters .imerss-filter-row:has([data-status="unconfirmed"]) {
+    --mxcw-status-chip: #decb90;
+}
+#imerss-main-filters .imerss-filter-row:has([data-status="new"]) {
+    --mxcw-status-chip: #7562b4;
+}
+#imerss-main-filters :is(.autocomplete__wrapper, .autocomplete__input) {
     width: 100%;
 }
 #imerss-main-filters .autocomplete__input {
-    height: 28px;
-    padding: 0 30px 0 12px;
+    height: 24px;
+    padding: 0 30px 0 10px;
     font-size: var(--story-data);
-    background: #f3f4f6;
-    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    border: 1px solid #c5d3da;
     border-radius: 100px;
 }
 #imerss-main-filters .autocomplete__input:focus {
@@ -1461,30 +1477,92 @@ body {
 }
 #imerss-main-filters .imerss-filter-clear {
     position: absolute;
-    top: 2px;
+    top: 0;
     right: 4px;
     z-index: 1;
+    width: 24px;
+    height: 24px;
 }
-#imerss-main-filters .imerss-status-filter .imerss-filter-row {
+/* A filter by a range - the period of the records, or extirpation probability: the least, a single track holding both
+   handles with the span between them highlighted, and the greatest, on one line */
+.imerss-filter .mxcw-range {
+    display: grid;
+    grid-template-columns: 2.6em minmax(0, 1fr) 2.6em;
     align-items: center;
-    margin: 0;
-    padding: 2px 10px 2px 6px;
+    gap: 8px;
     font-size: var(--story-data);
-    border: 1px solid #e5e7eb;
-    border-left: 4px solid var(--mxcw-status-chip, #a8c8d0);
-    border-radius: 100px;
 }
-#imerss-main-filters .imerss-status-filter .imerss-row-label {
-    text-transform: capitalize;
+.mxcw-range output {
+    color: #4b778f;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
 }
-#imerss-main-filters .imerss-filter-row:has([data-row-id="confirmed"]) {
-    --mxcw-status-chip: #5a96d2;
+.mxcw-range-track {
+    position: relative;
+    height: 22px;
 }
-#imerss-main-filters .imerss-filter-row:has([data-row-id="unconfirmed"]) {
-    --mxcw-status-chip: #decb90;
+/* The track itself, beneath the handles, and the span chosen upon it */
+.mxcw-range-track::before,
+.mxcw-range-fill {
+    position: absolute;
+    top: 50%;
+    height: 4px;
+    border-radius: 2px;
+    transform: translateY(-50%);
 }
-#imerss-main-filters .imerss-filter-row:has([data-row-id="new"]) {
-    --mxcw-status-chip: #7562b4;
+.mxcw-range-track::before {
+    content: "";
+    left: 0;
+    right: 0;
+    background: #d4dde2;
+}
+.mxcw-range-fill {
+    left: 0;
+    right: 0;
+    background: #4b778f;
+}
+/* The two inputs lie over each other across the whole track, transparent but for their handles, which alone take the
+   pointer, so that either may be dragged wherever it stands */
+.mxcw-range-track input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.mxcw-range-track input[type="range"]::-webkit-slider-runnable-track {
+    background: none;
+}
+.mxcw-range-track input[type="range"]::-moz-range-track {
+    background: none;
+}
+.mxcw-range-track input[type="range"]::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    border: 2px solid #4b778f;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.mxcw-range-track input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border: 2px solid #4b778f;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+}
+.mxcw-range-track input[type="range"]:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid #4b778f;
+    outline-offset: 2px;
 }
 /* The headers of the panels of records and species - Filters and Plants - are set as the labels of the filters
    within them, so that the panels read as one scale with the reading text rather than shouting over it */
@@ -1516,11 +1594,6 @@ body {
     font-weight: 400;
     letter-spacing: normal;
     text-transform: none;
-}
-/* The time, recorder and locality filters' own elements hold their titles and controls, so each takes the label and control grid of the other filters */
-#imerss-main-filters > .imerss-time-filter > .imerss-time-filter,
-#imerss-main-filters > .imerss-filter > .imerss-collector-filter {
-    display: contents;
 }
 #imerss-main-filters .imerss-filter-autocomplete > div {
     flex: 1 1 auto;

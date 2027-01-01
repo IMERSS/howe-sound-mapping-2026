@@ -15,7 +15,12 @@ data:
   viz: AHSBR_Tracheophyta_2026-06-16.viz
   # The history of the curatorial notes on each taxon, prepared by scripts/prepare_curation_history.R - published
   curationHistory: AHSBR_Tracheophyta_curation-history_2026-11-15.csv
+  # The records of cultivated plants, which count neither towards a taxon's reporting status nor its extirpation probability,
+  # written by scripts/prepare_obs.R - published
+  recordAnnotations: AHSBR_Tracheophyta_record-annotations_2026-06-16.csv
   # The taxa set aside from the checklist, prepared by scripts/prepare_excluded_taxa.R - published
   excludedTaxa: AHSBR_Tracheophyta_excluded-taxa_2026-11-15.csv
   # The index of the shapes the records are intersected with by scripts/intersectShapes.R - see spatial_data/vectors
   shapeIndex: "Howe Shapefile Index.csv"
+  # The study area's boundary as KML, linked from the Atlas pane, written by scripts/write_study_area_kml.R
+  studyArea: Howe-Sound_study-area.kml

@@ -78,6 +78,16 @@ write_csv_correctly <- function (x, towrite) {
   data.table::fwrite(x, towrite, quote = "auto", qmethod = "double", eol = "\r\n")
 }
 
+# Read every column of a CSV file as text, its blanks as "", by readr, which undoes the doubling of the quotes within a field, so
+# that its rows may be written back just as they were - data.table's fread, and so timedFread, keeps the doubled quotes, which each
+# pass through timedWrite would double again. Any further arguments are passed to readr::read_csv, e.g. trim_ws = FALSE
+timedReadText <- function (toread, ...) {
+  start <- Sys.time()
+  frame <- as.data.frame(readr::read_csv(toread, col_types = readr::cols(.default = "c"), na = character(), progress = FALSE, ...))
+  message("Read ", nrow(frame), " rows from ", toread, " in ", round(Sys.time() - start, digits = 3), "s")
+  frame
+}
+
 timedWrite <- function (x, towrite) {
   start <- Sys.time()
   write_csv_correctly(x, towrite)
@@ -232,8 +242,7 @@ common_working_list <- function () {
   if (is.null(config$commonWorkingList)) {
     return(NULL)
   }
-  as.data.frame(readr::read_csv(config$commonWorkingList, col_types = readr::cols(.default = readr::col_character()), na = character(),
-                                progress = FALSE))
+  timedReadText(config$commonWorkingList)
 }
 
 # The rows of the ultimate list which the common working list sends to the checklist, leaving out any taxon whose decision has
@@ -244,11 +253,11 @@ checklist_rows <- function (rows) {
     return(rows)
   }
   names <- rows[[project$curation$nameColumn]]
-  unknown <- setdiff(names, common$Taxon)
+  unknown <- setdiff(names, common$scientificName)
   if (length(unknown)) {
     stop("Taxa of the ultimate list are not in ", config$commonWorkingList, " - run workflow/run_workflow.R: ", paste(unknown, collapse = ", "))
   }
-  rows[names %in% common$Taxon[common$goes_to == "checklist"], ]
+  rows[names %in% common$scientificName[common$goes_to == "checklist"], ]
 }
 
 # The names of the taxa which belong on the checklist but which the ultimate list lacks, having been built from an earlier
@@ -265,7 +274,7 @@ working_list_restored <- function () {
   listed <- timedFread(file.path("tabular_data", config$list))
   common <- common_working_list()
   if (!is.null(common)) {
-    return(setdiff(common$Taxon[common$goes_to == "checklist"], listed[[name]]))
+    return(setdiff(common$scientificName[common$goes_to == "checklist"], listed[[name]]))
   }
   working <- timedFread(file.path("tabular_data", config$workingList))
   blank_or_no <- function (flag) is.na(flag) | trimws(flag) %in% c("", "no")
@@ -292,7 +301,52 @@ read_summary <- function (file = project$summaryFile, ...) {
   summary
 }
 
+# ── Common names ────────────────────────────────────────────
+# The words of common names which keep a capital, being named after a person, a people or a place. All others are in lower case
+proper_words <- str_split_1(str_squish("
+  Aaron's Alaska Alaskan Aleutian Algerian Alison Allegheny American Amur Anderson's Arctic Armenian Asian Asiatic Atlantic Atlas Aucher Austrian
+  Balkan Baltic Barclay's Berchtold's Bering Bermuda Bethlehem Bicknell's Bieberstein's Bigelow's Bohemian Boissier's Bolander's Brandegee's
+  Braun's Brazilian Brewer's Broussa Brussels Bukhara Burkwood Buxbaum's Calder's California Callery Canada Canadian Canterbury Carolina Cascade
+  Caucasian Chamisso's Chilean Chinese Christmas Chusan Collins' Cologne Columbia Columbian Conte's Cooley's Coville's Cretan Cusick's Dabeoc's
+  Dalmatian Darwin's Daurian David's Davidson's Deptford Dewey's Diego Diels' Dixon's Douglas Douglas' Douglas's Druce's Drummond's Dudley's Dutch
+  Eaton's Eau Elmer's Engelmann Engelmann's England English Eschscholtz's Eurasian European Forbes' Formosan Fowler's Franchet's Francisco French Fries'
+  Gairdner's Garry German Geyer's Gmelin's Gray's Greek Greene's Hall's Harford's Hasse's Heldreich's Heller's Henderson's Hidcote Himalayan Hind's
+  Hitchcock's Hjelmqvist's Hooker's Hornemann's Howell's Hupeh Iceland Idaho India Indian Irish Italian Ithuriel's Jacob's Japanese Jenny Jersey Jerusalem
+  Joe John's Johnny Juba's Kellogg's Kentucky Kincaid's Klamath Korean Kotschy's Labrador Lamarck's Lapland Lemmon's Lenten Lewis Lewis' Leyland Liddon's
+  Lindley's Lizzie Lobb's London Londonprides Lucie Luzon Lyall's Lyngbye's Mackenzie Macloskie's Macoun's Macrae's Madonna Maire's Maltese Mary Maximilian Mediterranean
+  Meghalaya Menzies' Mexican Modoc Montpellier Moroccan Morrow's Muehlenberg's Naples Nelson's Nevada Nootka Norway Norwegian Nuttall's Oregon Oriental
+  Ozette Pacific Paris Parnassus Parry's Patterson's Pennsylvania Pennsylvanian Persian Peru Peruvian Philadelphia Piper's Porsild's Portuguese Powell's
+  Presl's Puget Purpus' Pursh's Pye Pyrenean Queensland Reeve's Reyes Richardson's Robbins' Robert Roberts Roemer's Ross's Russian San Sandberg's
+  Scandinavian Scotch Scots Scouler's Scribner's Serbian Sharon Shasta Shuswap Siberian Siebold's Sierra Siskiyou Sitka Small's Smith's Solomon's Spanish St
+  St. Stebbins' Stern's Suksdorf's Susan Susans Swedish Tahoe Taiwan Tatarian Texas Thunberg's Tiling's Tolmie's Torrey's Tracy's Turczaninow's Turkey
+  Turkish Tyrol Utah Valais Vancouver Vasey's Veitch's Venus Venus' Venus's Victoria's Virginia Wahlenberg's Wales Wallace's Washington Waterer's Welsh Wheeler's
+  William Wolf's Woods' Yellowstone York Yorkshire Zealand Éloy"), " ")
+# Those which do so only beside another
+proper_phrases <- c("Canary Islands", "Cape myrtle", "eupolypods I", "eupolypods II", "Great Basin", "Great Britain", "Lake Tahoe", "Le Conte's", "New England", "New World", "New York",
+                    "New Zealand", "North America", "North American", "Northwest Territory", "Old World", "Pacific Northwest", "Point Reyes", "Puget Sound", "Rocky Mountain", "Rocky Mountains", "South African", "South American", "Vancouver Island")
+
+# A common name in lower case, but for its proper names. That of a section or other part of a genus is left, since it is a scientific one
+common_name_case <- function (name) {
+  name <- str_squish(str_replace_all(name, "’", "'"))
+  scientific <- str_detect(name, "(?i)\\b(sub)?(sect|gen|genus|section|series|clade)\\b|(?i)\\bsubg\\b")
+  cased <- str_replace_all(name, "[^\\s;,()/–-]+", function (words) {
+    at <- match(str_to_lower(words), str_to_lower(proper_words))
+    ifelse(is.na(at), str_to_lower(words), proper_words[at])
+  })
+  for (phrase in proper_phrases) cased <- str_replace_all(cased, regex(paste0("\\b", phrase, "\\b"), ignore_case = TRUE), phrase)
+  ifelse(scientific %in% TRUE, name, cased)
+}
+
+# The common name by which every project shows a taxon, by its id, from scripts/common_names.csv, or, for one not there, the name
+# given, in the same case
+shown_common_name <- function (id, name) {
+  names <- readr::read_csv("scripts/common_names.csv", col_types = readr::cols(.default = "c"), progress = FALSE)
+  shown <- names$commonName[match(as.character(id), names$id)]
+  as.character(ifelse(is.na(shown), common_name_case(name), shown))
+}
+
 write_summary <- function (summary, file = project$summaryFile) {
+  summary$commonName <- shown_common_name(summary$id, summary$commonName)
   if ("acceptedName" %in% names(summary)) {
     own <- summary$scientificName
     given <- !is.na(summary$acceptedName) & summary$acceptedName != ""
@@ -303,18 +357,75 @@ write_summary <- function (summary, file = project$summaryFile) {
   timedWrite(summary, file)
 }
 
-# Replace the value of one field of each line of a CSV file as written, any quoted field before it being taken whole. The value
-# replaced is itself unquoted
+# Replace the value of one field of each line of a CSV file as written, any quoted field being taken whole
 set_field <- function (line, column, value) {
   pattern <- paste0("^((?:\"(?:[^\"]|\"\")*\"|[^,]*),){", column - 1, "}")
   prefix <- str_extract(line, pattern)
   rest <- substr(line, nchar(prefix) + 1, nchar(line))
-  paste0(prefix, str_replace(rest, "^[^,]*", value))
+  value <- ifelse(is.na(value), "", as.character(value))
+  value <- ifelse(str_detect(value, "[\",]"), paste0("\"", str_replace_all(value, "\"", "\"\""), "\""), value)
+  paste0(prefix, value, str_remove(rest, "^(?:\"(?:[^\"]|\"\")*\"|[^,]*)"))
 }
 
-# The species of a name - its first two words, or three for a hybrid written "Genus × epithet"
+# ── The memory of names ─────────────────────────────────────
+# By the rules of notes/curatorial-rules.md no name is changed without the one before it being kept. A record has, in the fields of Darwin Core:
+#   scientificName            the name now applied to it
+#   previousIdentifications   every name applied to it before, the latest last, separated by " | "
+#   verbatimIdentification    the name by which its source has it, never changed
+name_separator <- " | "
+
+# A list of names with another added, unless it is there already
+add_name <- function (list, name) {
+  list <- ifelse(is.na(list), "", list)
+  there <- as.logical(mapply(function (all, one) one %in% all, str_split(list, fixed(name_separator)), name))
+  as.character(ifelse(there | is.na(name) | name == "", list, ifelse(list == "", name, paste0(list, name_separator, name))))
+}
+
+# Whether each record goes by a name, or did before it was changed
+identified_as <- function (records, name) {
+  before <- if ("previousIdentifications" %in% names(records)) str_split(ifelse(is.na(records$previousIdentifications), "", records$previousIdentifications), fixed(name_separator)) else list()
+  records$scientificName %in% name | vapply(before[seq_len(nrow(records))], function (all) any(all %in% name), logical(1))
+}
+
+# Change the name of the records of a file for that of `applied`, by the id of their taxon, keeping the name before it. Only the fields
+# concerned are changed, so that the rest of each line is left as it was. `sources` is a function giving the name by which the source
+# has each record, for a file without them
+rename_records <- function (file, applied, sources = NULL) {
+  records <- timedFread(file, colClasses = "character")
+  lines <- readLines(file, encoding = "UTF-8")
+  stopifnot("The records have fields of more than one line" = length(lines) == nrow(records) + 1)
+  for (column in setdiff(c("verbatimIdentification", "previousIdentifications"), names(records))) {
+    lines <- paste0(lines, ",", c(column, rep("", nrow(records))))
+    records[[column]] <- ""
+  }
+  write_field <- function (column, at, value) if (length(at)) lines[at + 1] <<- set_field(lines[at + 1], which(names(records) == column), value)
+  verbatim <- ifelse(is.na(records$verbatimIdentification), "", records$verbatimIdentification)
+  if (any(verbatim == "") && !is.null(sources)) {
+    found <- sources(records)
+    at <- which(verbatim == "" & !is.na(found) & found != "")
+    write_field("verbatimIdentification", at, found[at])
+    verbatim[at] <- found[at]
+  }
+  now <- unname(applied[records$iNaturalistTaxonId])
+  at <- which(!is.na(now) & now != records$scientificName)
+  write_field("previousIdentifications", at, add_name(records$previousIdentifications[at], records$scientificName[at]))
+  write_field("scientificName", at, now[at])
+  con <- file(file, "wb")
+  writeLines(lines, con, sep = "\r\n", useBytes = TRUE)
+  close(con)
+  # Read back, to be sure that nothing was lost
+  after <- timedFread(file, colClasses = "character")
+  stopifnot("A record was lost, or its fields moved" = nrow(after) == nrow(records) && identical(after$occurrenceID, records$occurrenceID) &&
+              identical(after$iNaturalistTaxonId, records$iNaturalistTaxonId),
+            "The name by which a source has a record was changed" = all(ifelse(is.na(after$verbatimIdentification), "", after$verbatimIdentification) == verbatim),
+            "A record was renamed without its name before being kept" = all(identified_as(after[at, ], records$scientificName[at])))
+  message("Renamed ", length(at), " records of ", file, ", each keeping its name before in previousIdentifications; ", sum(verbatim == ""),
+          " have no name of their source")
+}
+
+# The species of a name - its first two words, or three for a hybrid written "Genus × epithet", or the whole formula of one between two species
 species_of <- function (name) {
-  stringr::str_extract(name, "^\\S+ (× )?\\S+")
+  stringr::str_extract(name, "^\\S+ (× )?\\S+( × .+)?")
 }
 
 # Every name under which a list knows its taxa - its verbatim names hold the synonyms under which the same plant is
@@ -322,6 +433,31 @@ species_of <- function (name) {
 names_of <- function (rows) {
   names <- unique(trimws(unlist(strsplit(as.character(c(rows[[project$curation$nameColumn]], rows$link_name, rows$verbatim_taxon_name)), ";"))))
   names[!is.na(names) & names != ""]
+}
+
+# The records fetched since the project's catalogues were made, new or identified anew, which workflow/scripts/sort_fetched_records.R writes to the
+# file named as fetchedRecords in bioreportr-prep.yaml, or NULL in a project without one
+fetched_records <- function () {
+  if (is.null(config$fetchedRecords) || !file.exists(config$fetchedRecords)) NULL else
+    timedReadText(config$fetchedRecords, trim_ws = FALSE)
+}
+
+# Whether each record is one of others - by its number on GBIF, or its occurrenceID
+among_records <- function (records, others) {
+  id <- function (x) ifelse(is.na(x) | x == "", NA, as.character(x))
+  (id(records$gbifID) %in% setdiff(id(others$gbifID), NA)) | (id(records$occurrenceID) %in% setdiff(id(others$occurrenceID), NA))
+}
+
+# The penultimate catalogue with those records, all as text, each in place of the catalogue's own copy of it
+with_fetched_records <- function (catalogue) {
+  fetched <- fetched_records()
+  if (is.null(fetched)) {
+    return(catalogue)
+  }
+  fetched[] <- lapply(fetched, function (value) ifelse(value == "", NA, value))
+  kept <- catalogue[!among_records(catalogue, fetched), ]
+  kept[] <- lapply(kept, as.character)
+  dplyr::bind_rows(kept, fetched)
 }
 
 # The names of the penultimate catalogue which never reached the working list, each described by its records. The names of
@@ -343,7 +479,7 @@ unlisted_names <- function (catalogue, workingList, rawList, known_ids) {
       family = first(na.omit(family[family != ""])),
       n_records = n(),
       n_research_grade = sum(quality_grade == "research", na.rm = TRUE),
-      n_specimens = sum(basisOfRecord == "PreservedSpecimen", na.rm = TRUE),
+      n_specimens = sum(basisOfRecord %in% c("PreservedSpecimen", "PRESERVED_SPECIMEN")),
       n_need_id = sum(quality_grade %in% c("needs_id", "casual")),
       first_record_date = suppressWarnings(min(date, na.rm = TRUE)),
       last_record_date = suppressWarnings(max(date, na.rm = TRUE)),

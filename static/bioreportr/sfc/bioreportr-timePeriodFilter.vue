@@ -56,7 +56,7 @@ bioreportr.timePeriodFilter.display = function (bounds, state, dragging) {
 
 bioreportr.timePeriodFilter.placeHandles = function (display, dokkument) {
     const min = dokkument.querySelector(".mxcw-time-min"), max = dokkument.querySelector(".mxcw-time-max");
-    const fill = dokkument.querySelector(".mxcw-time-fill");
+    const fill = min?.parentElement.querySelector(".mxcw-range-fill");
     if (min && max) {
         min.value = display.minPosition;
         max.value = display.maxPosition;
@@ -128,110 +128,14 @@ bioreportr.timePeriodFilter.reset = function (that) {
         <div class="imerss-filter-title">@{filterName}:</div>
         <!-- One track with two handles - two range inputs laid over each other, each letting only its handle be dragged -
              the earliest year shown at its left and the latest at its right -->
-        <div class="imerss-filter-body mxcw-time-range">
-            <output class="mxcw-time-year">@{display.min}</output>
-            <div class="mxcw-time-track">
-                <div class="mxcw-time-fill"></div>
+        <div class="imerss-filter-body mxcw-range">
+            <output>@{display.min}</output>
+            <div class="mxcw-range-track">
+                <div class="mxcw-range-fill"></div>
                 <input type="range" class="mxcw-time-min" min="0" max="1000" step="1" value="0" aria-label="Earliest year"/>
                 <input type="range" class="mxcw-time-max" min="0" max="1000" step="1" value="1000" aria-label="Latest year"/>
             </div>
-            <output class="mxcw-time-year">@{display.max}</output>
+            <output>@{display.max}</output>
         </div>
     </div>
 </template>
-
-<style>
-/* The time period filter's slider: the earliest year, a single track holding both handles with the span between them
-   highlighted, and the latest year, on one line */
-#imerss-main-filters .mxcw-time-range {
-    display: grid;
-    grid-template-columns: 2.8em minmax(0, 1fr) 2.8em;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    font-size: var(--story-data);
-}
-
-#imerss-main-filters .mxcw-time-year {
-    color: #4b778f;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-}
-
-.mxcw-time-track {
-    position: relative;
-    height: 22px;
-}
-
-/* The track itself, beneath the handles, and the span chosen upon it */
-.mxcw-time-track::before,
-.mxcw-time-fill {
-    position: absolute;
-    top: 50%;
-    height: 4px;
-    border-radius: 2px;
-    transform: translateY(-50%);
-}
-
-.mxcw-time-track::before {
-    content: "";
-    left: 0;
-    right: 0;
-    background: #d4dde2;
-}
-
-.mxcw-time-fill {
-    left: 0;
-    right: 0;
-    background: #4b778f;
-}
-
-/* The two inputs lie over each other across the whole track, transparent but for their handles, which alone take the
-   pointer, so that either may be dragged wherever it stands */
-.mxcw-time-track input[type="range"] {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    background: none;
-    pointer-events: none;
-    -webkit-appearance: none;
-    appearance: none;
-}
-
-.mxcw-time-track input[type="range"]::-webkit-slider-runnable-track {
-    background: none;
-}
-
-.mxcw-time-track input[type="range"]::-moz-range-track {
-    background: none;
-}
-
-.mxcw-time-track input[type="range"]::-webkit-slider-thumb {
-    width: 16px;
-    height: 16px;
-    background: #ffffff;
-    border: 2px solid #4b778f;
-    border-radius: 50%;
-    cursor: pointer;
-    pointer-events: auto;
-    -webkit-appearance: none;
-    appearance: none;
-}
-
-.mxcw-time-track input[type="range"]::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
-    background: #ffffff;
-    border: 2px solid #4b778f;
-    border-radius: 50%;
-    cursor: pointer;
-    pointer-events: auto;
-}
-
-.mxcw-time-track input[type="range"]:focus-visible::-webkit-slider-thumb {
-    outline: 2px solid #4b778f;
-    outline-offset: 2px;
-}
-</style>

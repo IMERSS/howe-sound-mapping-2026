@@ -89,6 +89,18 @@ has_notes <- function (history) {
 
 # The list's taxa which are still on the checklist - see checklist_rows in scripts/utils.R
 rawList <- checklist_rows(timedFread(list_file))
+# With the notes on them of the curators reviewing outside the workflow, which scripts/apply_curatorial_notes.R adds to the working list alone
+if (!is.null(config$workingList) && !is.null(settings$splitField)) {
+  curated <- timedFread(file.path("tabular_data", config$workingList))
+  column <- settings$history[[settings$splitField]]
+  for (notes_file in config$curatorialNotes) {
+    given <- timedFread(file.path("tabular_data", notes_file))
+    at <- match(given[[name_column]][!given$comment %in% c(NA, "")], rawList[[name_column]])
+    at <- at[!is.na(at)]
+    rawList[[column]][at] <- curated[[column]][match(rawList[[name_column]][at], curated[[name_column]])]
+    rawList[[settings$history[[settings$reviewedBy]]]][at] <- curated[[settings$history[[settings$reviewedBy]]]][match(rawList[[name_column]][at], curated[[name_column]])]
+  }
+}
 taxa <- read_summary() %>%
   filter(!is.na(scientificName) & scientificName != "") %>%
   select(id, scientificName) %>%
@@ -131,8 +143,7 @@ if (!is.null(notes_file) && !is.null(split_field)) {
   cells <- cells %>% filter(text != "", id %in% history$id) %>% distinct(id, .keep_all = TRUE)
   # The notes of the curators reviewing outside the workflow, named as curatorialNotes in bioreportr-prep.yaml
   external <- bind_rows(lapply(config$curatorialNotes, function (external_file)
-    readr::read_csv(file.path("tabular_data", external_file), col_types = readr::cols(.default = "c"), na = character(),
-                    progress = FALSE))) %>%
+    timedReadText(file.path("tabular_data", external_file)))) %>%
     mutate(comment = str_trim(comment)) %>%
     # A verdict without a comment adds no note
     filter(comment != "")

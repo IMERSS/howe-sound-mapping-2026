@@ -46,13 +46,13 @@ read_bc_ranks <- function (file) {
 
 # The row of the table for each taxon, in passes, each taking only a single, unambiguous match among the taxa still unmatched:
 #   1. by its scientific name, before its id, since the ids were assigned to the table by its names, and some of them wrongly -
-#      e.g. Festuca rubra ssp. vallicola has that of its species
+#      e.g. Festuca rubra ssp. vallicola has that of its species - then by the accepted name, if the project gives it apart
 #   2. by its iNaturalist id
 #   3. by a synonym which the table gives
 #   4. by its variety, then its subspecies, where the project has them apart from the name
 # A species of which the table ranks only subspecies or varieties has no row of its own, and is left to bc_of_infrataxa. An infrataxon
 # which the table doesn't have is never given the status of its species
-match_bc <- function (ranks, name, id, variety = "", subspecies = "") {
+match_bc <- function (ranks, name, id, variety = "", subspecies = "", accepted = "") {
   matched <- rep(NA_integer_, length(name))
   pass <- rep("", length(name))
   take <- function (label, values, keys, rows = seq_along(keys), eligible = TRUE) {
@@ -65,6 +65,7 @@ match_bc <- function (ranks, name, id, variety = "", subspecies = "") {
   }
   message("Matched to the BC CDC's rankings")
   take("scientific name", name_key(name), ranks$key)
+  take("accepted name", name_key(rep_len(accepted, length(name))), ranks$key)
   # The id of a species may have been given to one of the infrataxa ranked in its place, whose status is not always the species'
   row_species <- species_key(ranks$scientificName)[match(rule_text(id), ranks$id)]
   take("iNaturalist id", rule_text(id), ranks$id, eligible = is.na(row_species) | row_species != name_key(name))
@@ -146,11 +147,11 @@ review_priority <- function (open, score, not_established) {
 # need an identification - for iNaturalist's, all but those of research grade. A name which is no taxon of its own is not scored
 weigh_evidence <- function (working, ranks, n_need_id, held = character()) {
   scored <- working$goes_to != "records only"
-  matched <- match_bc(ranks, working$Taxon, working$ID)$row
-  origin <- bc_origin(ranks, matched, bc_of_infrataxa(ranks, working$Taxon, matched))
-  confirmed <- regionally_confirmed(ranks, working$Taxon, working$ID)
+  matched <- match_bc(ranks, working$scientificName, working$taxonID)$row
+  origin <- bc_origin(ranks, matched, bc_of_infrataxa(ranks, working$scientificName, matched))
+  confirmed <- regionally_confirmed(ranks, working$scientificName, working$taxonID)
   unset <- function (column) if (column %in% names(working)) rule_text(working[[column]]) == "" else rep(TRUE, nrow(working))
-  working$introduction_status <- ifelse(origin != "" & !working$Taxon %in% held, origin, rule_text(working$introduction_status))
+  working$introduction_status <- ifelse(origin != "" & !working$scientificName %in% held, origin, rule_text(working$introduction_status))
   working$regionally_confirmed <- ifelse(!scored, "", ifelse(unset("regionally_confirmed"), confirmed, working$regionally_confirmed))
   score <- evidence_score(working$n_total, working$n_specimens, n_need_id, working$regionally_confirmed, new = working$goes_to != "checklist")
   working$confidence <- ifelse(!scored, "", ifelse(unset("confidence"), score, working$confidence))
@@ -180,4 +181,22 @@ not_established_in_bc <- function (file, names) {
     as <- if (key %in% own[at]) "" else paste0(", as ", paste(listed$Taxon[at], collapse = " and "), ",")
     paste0("E-Flora BC lists it", as, " as not established in BC")
   }, "", USE.NAMES = FALSE)
+}
+
+# The decisions on names which every project follows - those of scripts/taxon_names.csv and scripts/taxon_id_corrections.csv which name who decided
+# them - as rows of a project's review key, for the taxa of its checklist, by the names and ids it has them under. They are notes, since the checklist
+# keeps its own name for each taxon, beside which the site shows the name decided. The correction of an id alone isn't a decision, so names nobody
+decided_names <- function (names, ids, folder = "scripts") {
+  read <- function (file) as.data.frame(readr::read_csv(file.path(folder, file), col_types = readr::cols(.default = "c"), na = character(), progress = FALSE))
+  settled <- read("taxon_names.csv")
+  corrections <- read("taxon_id_corrections.csv")
+  ids <- as.character(ids)
+  corrected <- match(paste(names, ids), paste(corrections$name, corrections$id))
+  at <- match(ifelse(is.na(corrected), ids, corrections$correctId[corrected]), settled$id)
+  # A name settled comes before the correction of its id
+  either <- function (name, correction) dplyr::coalesce(settled[[name]][at], corrections[[correction]][corrected], "")
+  rows <- data.frame(name = names, taxonID = ids, action = "note", topic = "name", goesTo = "taxon key", reason = either("basis", "reason"),
+                     decidedBy = either("decidedBy", "decidedBy"), date = either("date", "date"), step = "consolidation",
+                     keptIn = ifelse(is.na(at), "taxon_id_corrections.csv", "taxon_names.csv"))
+  rows[rows$decidedBy != "", ]
 }

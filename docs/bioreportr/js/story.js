@@ -88,6 +88,7 @@ bioreportr.unbind = function (binding) {
  * @property {String[]} layers - The names of the pane handler layers its front matter names, e.g. "reknitr.obsMapPaneHandler"
  * @property {Boolean} [visibleMap] - Whether the map is shown
  * @property {Boolean} [visibleGrid] - Whether the map's grid of observations is shown
+ * @property {Boolean} [satellite] - Whether the map is shown over satellite imagery in place of the pale base map
  * @property {Boolean} [visibleFilters] - Whether the filters of observations are applied and shown
  * @property {Boolean} [visibleObsFilters] - Whether the panel of filters is shown
  * @property {Boolean} [visibleObsTable] - Whether the table of observations is shown
@@ -121,6 +122,8 @@ bioreportr.paneLayerDefaults = {
 bioreportr.paneBaseSettings = {
     visibleMap: false,
     visibleGrid: false,
+    // Whether the map is shown over satellite imagery, whose tiles are heavier, in place of the pale base map
+    satellite: false,
     visibleFilters: false,
     visibleObsFilters: false,
     visibleObsTable: false,
@@ -347,22 +350,60 @@ bioreportr.fetchText = function (url) {
 };
 
 /**
+ * Load the libraries which draw R's HTML widgets - plotly, by far the largest script of the page, and htmlwidgets - only
+ * once a pane which has widgets is first shown.
+ * @param {Element} container - The pane's rendered container
+ * @param {Boolean} active - Whether the pane is shown
+ * @return {Object|Promise<Object>|Unavailable} The libraries, as `HTMLWidgets` and `Plotly`, or a promise for them, or an
+ *     unavailable value until the pane is first shown. Both are null for a pane without widgets
+ */
+bioreportr.loadWidgetLibraries = function (container, active) {
+    let togo = bioreportr.loadWidgetLibraries.none;
+    if (container.querySelector?.(".html-widget")) {
+        if (active) {
+            bioreportr.loadWidgetLibraries.loading ||= bioreportr.loadWidgetLibraries.urls.reduce((loaded, url) =>
+                loaded.then(() => bioreportr.loadScript(url)), Promise.resolve()).then(() => {
+                bioreportr.loadWidgetLibraries.loaded = {HTMLWidgets: window.HTMLWidgets, Plotly: window.Plotly};
+                return bioreportr.loadWidgetLibraries.loaded;
+            });
+        }
+        togo = bioreportr.loadWidgetLibraries.loaded || bioreportr.loadWidgetLibraries.loading ||
+            fluid.unavailable({message: "The pane has not been shown", variety: "I/O"});
+    }
+    return togo;
+};
+
+bioreportr.loadWidgetLibraries.none = {HTMLWidgets: null, Plotly: null};
+
+// In the order in which they are loaded, relative to the story page, served at /story/
+bioreportr.loadWidgetLibraries.urls = ["plotly-2.1.1.js", "htmlwidgets.js", "htmlwidgets-plotly.js"].map(file => "../bioreportr/vendor/" + file);
+
+/**
+ * Load a script into the page.
+ * @param {String} url - The URL of the script
+ * @return {Promise} A promise resolved once it has run
+ */
+bioreportr.loadScript = function (url) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = url;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("Failed to load " + url));
+        document.head.appendChild(script);
+    });
+};
+
+/**
  * Render any HTML widgets, e.g. plotly charts, within a pane which has been rendered, using the htmlwidgets library
  * which R's knitted output relies on. Each widget is rendered once - rendering every widget of the document, which
  * htmlwidgets does, skips those already rendered.
  * @param {Element} container - The pane's rendered container
- * @param {Object} [HTMLWidgets] - The htmlwidgets library
- * @return {Element[]|Unavailable} The widgets rendered, or an unavailable value if the library is not loaded
+ * @param {Object|null} HTMLWidgets - The htmlwidgets library, or null if the pane has no widgets
+ * @return {Element[]} The widgets rendered
  */
 bioreportr.storyPane.renderWidgets = function (container, HTMLWidgets) {
-    let togo;
-    if (HTMLWidgets) {
-        HTMLWidgets.staticRender();
-        togo = [...container.querySelectorAll(".html-widget")];
-    } else {
-        togo = fluid.unavailable({message: "The htmlwidgets library is not loaded", variety: "config"});
-    }
-    return togo;
+    HTMLWidgets?.staticRender();
+    return [...container.querySelectorAll(".html-widget")];
 };
 
 /**
@@ -372,14 +413,22 @@ bioreportr.storyPane.renderWidgets = function (container, HTMLWidgets) {
  * @param {maplibregl.Map} map - The map, once its style has applied
  * @param {Object} mapData - The story's map data, as written by storyBuild.js
  * @param {String} activePaneKey - The key of the active pane
+ * @param {Boolean} satellite - Whether the active pane is shown over satellite imagery, in place of the pale base map
  */
-bioreportr.storyMap.showPane = function (that, map, mapData, activePaneKey) {
+bioreportr.storyMap.showPane = function (that, map, mapData, activePaneKey, satellite) {
     const paneMap = mapData.panes[activePaneKey];
     const visible = paneMap?.layers || {};
     mapData.style.layers.forEach(layer => {
         const opacityProp = bioreportr.storyMap.opacityProperty(layer);
         if (opacityProp && map.getLayer(layer.id)) {
-            map.setPaintProperty(layer.id, opacityProp, visible[layer.id] ? layer.paint?.[opacityProp] ?? 1 : 0);
+            // The pale base map lies beneath every pane but those shown over satellite imagery
+            const isBase = layer.type === "raster" && mapData.style.sources[layer.source].type === "raster";
+            const shown = isBase ? !satellite : visible[layer.id];
+            // A raster layer fetches its images even while transparent, unless it is hidden
+            if (layer.type === "raster") {
+                map.setLayoutProperty(layer.id, "visibility", shown ? "visible" : "none");
+            }
+            map.setPaintProperty(layer.id, opacityProp, shown ? layer.paint?.[opacityProp] ?? 1 : 0);
         }
     });
     // The map whose camera has been placed flies, rather than jumps, to each pane
@@ -399,6 +448,21 @@ bioreportr.storyMap.showPane = function (that, map, mapData, activePaneKey) {
             map.jumpTo({center: camera.center, zoom: camera.zoom});
             that.placedMap = map;
         }
+    }
+};
+
+/**
+ * Show the satellite tiles for a pane which asks for them, and otherwise hide them, so that they are not fetched.
+ * @param {maplibregl.Map} map - The map, once its style has applied
+ * @param {Boolean} satellite - Whether the active pane is shown over satellite imagery
+ */
+bioreportr.storyMap.showSatellite = function (map, satellite) {
+    const apply = () => map.getLayer("baseMap") && map.setLayoutProperty("baseMap", "visibility", satellite ? "visible" : "none");
+    if (map.getLayer("baseMap")) {
+        apply();
+    } else {
+        // The tiles are added by an effect of their own, which may yet be to run
+        setTimeout(apply, 0);
     }
 };
 
@@ -434,13 +498,26 @@ bioreportr.storyPage.withRegionNames = function (rows, indirectionRows) {
 };
 
 /**
+ * Prepare records for a download - their regions by name, and their fields under Darwin Core terms.
+ * @param {Object[]} rows - The records
+ * @param {Object[]} indirectionRows - The rows of the region indirection table
+ * @param {Object<String, String>} terms - The story's darwinCoreTerms
+ * @return {Object[]} The records to be downloaded
+ */
+bioreportr.storyPage.exportRows = (rows, indirectionRows, terms) => bioreportr.storyPage.withRegionNames(rows, indirectionRows)
+    .map(row => Object.fromEntries(Object.entries(row)
+        .map(([field, value]) => [terms[field] ?? field, value])
+        .filter(([field]) => field)));
+
+/**
  * Download the observations shown, as CSV.
  * @param {VizPackage} pkg - The data package
  * @param {Selection} selection - The observations shown
  * @param {Object[]} indirectionRows - The rows of the region indirection table
+ * @param {Object<String, String>} terms - The story's darwinCoreTerms
  */
-bioreportr.storyPage.downloadObs = function (pkg, selection, indirectionRows) {
-    const rows = bioreportr.storyPage.withRegionNames(hortis.selectionRows(pkg, selection), indirectionRows);
+bioreportr.storyPage.downloadObs = function (pkg, selection, indirectionRows, terms) {
+    const rows = bioreportr.storyPage.exportRows(hortis.selectionRows(pkg, selection), indirectionRows, terms);
     hortis.triggerDownload(Papa.unparse(rows), "text/csv;charset=utf-8;", "observations.csv");
 };
 
@@ -662,6 +739,24 @@ bioreportr.storyMap.styleWithCartoKeys = function (style, cartoKeys, location) {
     return {...style, sources};
 };
 
+/**
+ * The style first given to the map, whose layers are transparent until bioreportr.storyMap.showPane shows those of the
+ * active pane - otherwise the layers of every pane would be drawn over the grid while the map loads.
+ * @param {Object} style - The style of the story's map data
+ * @param {Object<String, String>} cartoKeys - The Carto API keys
+ * @param {Location} [location] - The page's location
+ * @return {Object} The style
+ */
+bioreportr.storyMap.initialStyle = function (style, cartoKeys, location) {
+    const togo = bioreportr.storyMap.styleWithCartoKeys(style, cartoKeys, location);
+    const layers = togo.layers.map(layer => {
+        const opacityProp = bioreportr.storyMap.opacityProperty(layer);
+        const layout = layer.type === "raster" ? {layout: {...layer.layout, visibility: "none"}} : {};
+        return opacityProp ? {...layer, ...layout, paint: {...layer.paint, [opacityProp]: 0}} : layer;
+    });
+    return {...togo, layers};
+};
+
 /** Data panes and their widgets **/
 
 fluid.registerNamespace("bioreportr.dataPane");
@@ -683,7 +778,7 @@ bioreportr.dataPane.fetch = function (storyBase, dataFile) {
  * @param {Element[]} widgets - The rendered widgets
  * @param {Boolean} active - Whether the pane is shown
  * @param {Boolean} resizeHeight - Whether the widgets are also resized to the height of the data area
- * @param {Object} [Plotly] - The plotly library
+ * @param {Object|null} Plotly - The plotly library, or null if the pane has no widgets
  */
 bioreportr.dataPane.resize = function (widgets, active, resizeHeight, Plotly) {
     if (active && Plotly) {
@@ -984,10 +1079,11 @@ bioreportr.storyPage.recordsLabel = function (rowById, search, status, region, r
  * @param {TaxonRow|null} taxon - The taxon, or null if none is chosen
  * @param {Object[]} rows - Its records
  * @param {Object[]} indirectionRows - The rows of the region indirection table
+ * @param {Object<String, String>} terms - The story's darwinCoreTerms
  */
-bioreportr.storyPage.downloadTaxonObs = function (taxon, rows, indirectionRows) {
+bioreportr.storyPage.downloadTaxonObs = function (taxon, rows, indirectionRows, terms) {
     if (taxon) {
-        hortis.triggerDownload(Papa.unparse(bioreportr.storyPage.withRegionNames(rows, indirectionRows)), "text/csv;charset=utf-8;", "records-" + taxon.scientificName.replace(/\W+/g, "-") + ".csv");
+        hortis.triggerDownload(Papa.unparse(bioreportr.storyPage.exportRows(rows, indirectionRows, terms)), "text/csv;charset=utf-8;", "records-" + taxon.scientificName.replace(/\W+/g, "-") + ".csv");
     }
 };
 
@@ -1216,4 +1312,81 @@ bioreportr.storyPage.hiddenFilterClasses = function (paneFilters, activePaneKey)
     const names = fluid.unwrapProxy(paneFilters)?.[activePaneKey];
     return Object.entries(bioreportr.storyPage.filterHidingClasses)
         .filter(([name]) => names && !names.includes(name)).map(([, hiding]) => hiding).join(" ");
+};
+
+/** The tables of taxa and records **/
+
+/**
+ * The columns of a table of records for which the project's records have a field, e.g. not degreeOfEstablishment, which
+ * those of a project without cultivated plants lack.
+ * @param {Object[]} columns - The columns, as for hortis.dataTable
+ * @param {VizPackage} pkg - The data package
+ * @return {Object[]} Those columns whose fields the records have
+ */
+bioreportr.storyPage.heldColumns = (columns, pkg) => columns.filter(column => pkg.tables.obs.fields.includes(column.key));
+
+/**
+ * Render the date of a record - iNaturalist's records carry a full timestamp, of which only the date is shown.
+ * @param {String} value - The record's eventDate
+ * @return {String} The markup of the cell
+ */
+bioreportr.formatDate = function (value) {
+    return hortis.dataTable.encode(bioreportr.eventDay(value));
+};
+
+/**
+ * Flag a taxon of which some records lack coordinates, and so cannot be mapped.
+ * @param {Number} value - The number of the taxon's records without coordinates
+ * @param {Object} row - The taxon's row, with `n_obs` its number of records
+ * @return {String} The markup of the cell, empty if every record is georeferenced
+ */
+bioreportr.formatUnmapped = function (value, row) {
+    return value > 0 ? `<span class="mxcw-georef-flag" title="${value} of ${row.n_obs} records have no coordinates">⚠ ${value}</span>` : "";
+};
+
+/**
+ * Annotate each taxon with its number of records, and of those which can't be mapped.
+ * @param {Object[]} taxaRows - The taxa
+ * @param {VizPackage} pkg - The data package
+ * @return {Object[]} The taxa, each copied with members `n_obs` and `n_unmapped`
+ */
+bioreportr.annotateGeoref = function (taxaRows, pkg) {
+    const result = hortis.query(pkg, {from: "obs", groupBy: ["iNaturalistTaxonId"],
+        measures: {total: {count: true}, unmapped: {count: true, filter: [{not: {all: bioreportr.coordinatePredicates}}]}}});
+    const counts = new Map();
+    for (let g = 0; g < result.groups; ++g) {
+        counts.set(String(result.keys.iNaturalistTaxonId[g]), {total: result.measures.total[g], unmapped: result.measures.unmapped[g]});
+    }
+    return taxaRows.map(taxon => {
+        const entry = counts.get(taxon.id) || {total: 0, unmapped: 0};
+        return {...taxon, n_obs: entry.total, n_unmapped: entry.unmapped};
+    });
+};
+
+/**
+ * The period of the extirpation risk analysis, which always runs over the period of the records.
+ * @param {Object} period - The period of the records, as returned by `bioreportr.storyPage.recordPeriod`
+ * @return {Object} The analysis's `baselineYear` and `analysisYear`, as for `bioreportr.solowBayesFactor`
+ */
+bioreportr.storyPage.solowParams = period => ({baselineYear: period.first, analysisYear: period.last});
+
+/**
+ * The first time the extirpation risk pane is shown with real data, select the species at the top of its list unless
+ * one has already been chosen - the map is then fitted to its records, see bioreportr.atlas.fitToTaxon.
+ * @param {bioreportr.storyPage} storyPage - The story page
+ * @param {Boolean} isShown - Whether the pane is showing
+ * @param {Boolean} loaded - `true` once the page's data is real rather than placeholders
+ * @param {Object[]} displayRows - The rows of the species list, in their displayed order
+ */
+bioreportr.storyPage.selectTopSpecies = function (storyPage, isShown, loaded, displayRows) {
+    if (isShown && loaded && !storyPage.topSpeciesSelected && displayRows.length > 0) {
+        storyPage.topSpeciesSelected = true;
+        // Deferred since an effect may not write signals
+        fluid.invokeLater(() => {
+            const table = storyPage.solowTaxa.taxaTable;
+            if (!table.selectedRow) {
+                table.selectedRow = displayRows[0];
+            }
+        });
+    }
 };

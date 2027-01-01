@@ -1,25 +1,29 @@
 ---
 title: Finding the lost plants
 shortTitle: Find the Plants
-weight: 8
+weight: 7
 knit: (function(input, ...) { source(here::here("R/knit_render.R"), local = TRUE)$value(input, ...) })
 ---
 
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+source("scripts/record_period.R")
+period <- recordPeriod()
+```
+
 ## Finding the lost plants
 
-Every plant in this list is a search waiting to happen. This tool suggests where to begin from the pattern of past
-sightings alone, applying one component of our
+This tool suggests which plants to look for, and where, from the pattern of past sightings alone, applying one component of our
 [protocol for detecting local extinction](https://imerss.github.io/detecting-local-extinction/docs/assessing_extirpation_risk/)
 ([Simon et al., 2025](https://nph.onlinelibrary.wiley.com/doi/full/10.1002/ppp3.70130)).
 
 :::: {.mxcw-howto}
 **Extirpation probability (EP)** runs from 0 (likely still present) to 1 (likely lost locally). Using
 [Solow's (1993)](https://esajournals.onlinelibrary.wiley.com/doi/10.2307/1940821) method, it compares when a species was
-sighted with the whole period of record, from the region's first collections in 1897 to 2024. EP is highest for
+sighted with the whole period of record, from the earliest collection in our data (`r period$first`) to `r period$last`. EP is highest for
 plants that were recorded repeatedly and then stopped being seen. Plants recorded only once or twice tend to score
 nearer the middle, since so few records say little either way.
 
-**Five steps to a target species:**
+**To look for a plant:**
 
 1. **Choose a plant.** The table lists the highest EP first. Tick a species, and use *Filters* to narrow the list, for
    example to native species.
@@ -31,8 +35,8 @@ nearer the middle, since so few records say little either way.
 4. **Go looking.** Search the places and habitats where it was last recorded, at the season it was last seen.
 5. **Share what you find.** Post your photos to iNaturalist through the
    [Átl’ḵa7tsem/Howe Sound Biosphere Region](https://www.inaturalist.org/projects/atl-ka7tsem-howe-sound-biosphere-region)
-   project. Whatever you find, the search itself adds to what we know.
+   project.
 
-**A high EP is a reason to go looking, not proof of loss.** It does not account for where or how hard people have
+**A high EP does not prove that a plant is lost.** It does not account for where or how hard people have
 searched, or for suitable habitat, which the full protocol goes on to weigh.
 ::::

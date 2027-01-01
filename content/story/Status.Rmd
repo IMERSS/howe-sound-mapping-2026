@@ -17,8 +17,9 @@ statusColors:
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
 options(error = rlang::entrace, rlang_backtrace_on_error = "full")
 library(tidyverse)
-plants <- read.csv("tabular_data/AHSBR_Tracheophyta_ultimate-catalogue_2026-06-16-selected-labels.csv")
-plant.summary <- read.csv("tabular_data/AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-prepared-taxa.csv", fileEncoding = "UTF-8") %>%
+data <- yaml::read_yaml("bioreportr.yaml")$data
+plants <- read.csv(file.path("tabular_data", data$labels)) %>% filter(checklist == "listed")
+plant.summary <- read.csv(file.path("tabular_data", data$summary), fileEncoding = "UTF-8") %>%
   filter(inSummary == 1)
 ```
 
@@ -36,6 +37,8 @@ Open *Filters* to narrow records by recorder, pick a plant from the list to see 
 tool at the top left of the map to draw an area, double-clicking to finish. Open *Records* below the map for the
 details behind each selection.
 ::::
+
+[Download the study area (KML)](../local/data/tabular/`r data$studyArea`){.mxcw-study-area}
 
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
 source("scripts/Community_science_contributions_mapbox.R")

@@ -14,7 +14,8 @@ source("scripts/project.R")
 #                 scripts/prepare_curation_history.R
 #   unlisted    - the names of the penultimate catalogue, the workflow's last stage before its list is reviewed, which never
 #              reached the working list - mostly those scoring low confidence, e.g. from a single unvouchered record.
-#              The catalogue holds records alone, so these are described by their records, and not by any reasons
+#              They are described by their records, and by the evidence for them as the common working list scores it, and
+#              not by any reasons
 # Each taxon is given the id by which the site knows it - see set_aside_id in scripts/utils.R. The working list and the
 # penultimate catalogue, a file of big_data (not checked in), are named in bioreportr-prep.yaml, each optional: a project
 # without a working list has only unlisted taxa, and one without the catalogue none. The flags by which curators exclude
@@ -31,11 +32,15 @@ excluded_file <- file.path("tabular_data", config$excludedTaxa)
 
 yes <- function (flag) !is.na(flag) & str_trim(flag) == "yes"
 
-blank_na <- function (text) ifelse(is.na(text) | text == "" | text == "NA", NA, text)
+# Of the type of the text given, even if there is none
+blank_na <- function (text) replace(text, text %in% c("", "NA"), NA)
 
 rawList <- checklist_rows(timedFread(list_file))
 common <- common_working_list()
 workingList <- if (is.null(config$workingList)) rawList[0, ] else timedFread(file.path("tabular_data", config$workingList))
+# A project may choose which of the names set aside its gallery shows, e.g. leaving out those whose taxon the checklist has under another name:
+# they are then those of its workingList
+if (isTRUE(settings$choosesSetAside)) common <- common %>% filter(scientificName %in% workingList[[settings$nameColumn]])
 
 # The flags each row raises, by the label of each - e.g. "doubtful; planted"
 flag_labels <- function (rows) {
@@ -58,7 +63,7 @@ setAsideRows <- if (is.null(common)) {
 } else {
   common %>%
     filter(goes_to %in% c("excluded", "under review"), review_status != "never reviewed") %>%
-    rename(all_of(setNames(c("Taxon", "ID"), c(settings$nameColumn, settings$idColumn)))) %>%
+    rename(all_of(setNames(c("scientificName", "taxonID", "vernacularName"), c(settings$nameColumn, settings$idColumn, "common_name")))) %>%
     mutate(flags = flag_labels(.), group = ifelse(goes_to == "excluded", "excluded", "underReview"))
 }
 setAside <- setAsideRows %>%
@@ -86,8 +91,8 @@ setAside <- setAsideRows %>%
 unlisted <- if (!is.null(common)) {
   common %>%
     filter(goes_to == "under review", review_status == "never reviewed") %>%
-    transmute(id = ID, scientificName = Taxon, commonName = blank_na(common_name), family = blank_na(family),
-              n_records = as.integer(n_total), n_research_grade = as.integer(n_research_grade),
+    transmute(id = taxonID, scientificName, commonName = blank_na(vernacularName), family = blank_na(family),
+              confidence = blank_na(confidence), n_records = as.integer(n_total), n_research_grade = as.integer(n_research_grade),
               first_record_date = blank_na(first_record_date), last_record_date = blank_na(last_record_date))
 } else if (!is.null(config$penultimateCatalogue)) {
   # The taxa the site already knows by id, including the parents of the list's infrataxa - the summary's own, not those which
@@ -106,6 +111,7 @@ if (!is.null(unlisted)) {
 excluded <- bind_rows(setAside, unlisted) %>%
   distinct(id, .keep_all = TRUE) %>%
   arrange(group, desc(n_records), scientificName) %>%
+  mutate(commonName = shown_common_name(id, commonName)) %>%
   select(group, id, scientificName, commonName, family, introduction_status, reason, confidence, n_records,
          n_research_grade, first_record_date, last_record_date)
 

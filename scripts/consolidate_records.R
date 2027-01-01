@@ -1,13 +1,15 @@
-# Script to consolidate records of the vascular plants of the Átl'ḵa7tsem/Howe Sound Biosphere Region
+# Consolidate the records of a region's vascular plants, in a project whose workflow pools them from many sources. Its settings are in
+# project$consolidation of scripts/project.R, and its files in workflow/, as named here from workflow/scripts. Run by workflow/run_workflow.R
+# from the project's root. This script is shared between the projects by copyFrameworkOut.sh
 #
 # Input:  ../records/digitized/DarwinCore/<source>_DwC.csv   one file for each source, with names already resolved by the
 #                                                               taxon key: see write_one_DwC_file_per_source.R
-#         the curated summary
+#         the curated summary - see project_taxa in scripts/review_key.R
 #         ../keys/record_decisions.csv                             the curators' decisions on single records, with those which the
 #                                                               reviewers make in ../keys/review_sheet_answered.csv
-# Output: ../synthesized/Howe_Sound_vascular_plant_records_consolidated.csv   the records of taxa on the summary, and those
+# Output: ../synthesized/<name>_vascular_plant_records_consolidated.csv   the records of taxa on the summary, and those
 #                                                               identified to a species of which it has only infrataxa
-#         ../synthesized/Howe_Sound_vascular_plant_records_not_on_summary.csv every other record, so that none is lost
+#         ../synthesized/<name>_vascular_plant_records_not_on_summary.csv every other record, so that none is lost
 #         ../keys/review_key.csv                                   the taxon key, and the names it and the summary do not have
 #         ../keys/record_decisions_applied.csv                     what each decision on a record changed, or why it was not applied
 #
@@ -35,14 +37,16 @@
 #
 # A record which its source has as cultivated, as iNaturalist does a captive observation, says so in degreeOfEstablishment. It needs no
 # decision, and is treated as one from a planting is, unless it is decided here that it is not planted.
-#
-# Set relative paths (https://stackoverflow.com/questions/13672720/r-command-for-setting-working-directory-to-source-file-location-in-rstudio)
-# With Rscript, run from this script's directory
-
-if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
 library(dplyr)
 library(stringr)
+
+source("scripts/project.R")
+source("scripts/utils.R")
+source("scripts/review_list.R")
+settings <- project$consolidation
+taxa <- project_taxa()
+setwd("workflow/scripts")
 
 read_text <- function(file) {
   x <- read.csv(file, colClasses = "character", na.strings = character(), check.names = FALSE, encoding = "UTF-8")
@@ -55,29 +59,46 @@ read_text <- function(file) {
 # summary, and associatedReferences, in the files of the sources, repeats bibliographicCitation
 fields <- c('scientificName','scientificNameAuthorship','taxonID','kingdom','phylum','class','order','family','genus','specificEpithet','infraspecificEpithet','taxonRank','institutionCode',
             'catalogNumber','datasetName','occurrenceID','recordedBy','recordNumber','fieldNumber','eventDate',
-            'year','month','day','basisOfRecord','locality','locationRemarks','stateProvince','country','countryCode',
+            'year','month','day','basisOfRecord','locality','locationRemarks','island','stateProvince','country','countryCode',
             'verbatimLatitude','verbatimLongitude','decimalLatitude','decimalLongitude','geodeticDatum','coordinateUncertaintyInMeters','georeferencedBy',
             'georeferencedDate','georeferenceVerificationStatus','georeferenceProtocol','georeferenceSources','georeferenceRemarks','habitat','verbatimElevation','occurrenceStatus',
             'samplingProtocol','occurrenceRemarks','individualCount','establishmentMeans','degreeOfEstablishment',
             'identifiedBy','identificationQualifier','identificationRemarks','informationWithheld','previousIdentifications','bibliographicCitation','verbatimIdentification')
+# A project may keep more of what its sources have
+fields <- c(fields, settings$alsoKept)
 
 # Pool the sources
 
-summary <- read_text("../summaries/Tracheophyta_summary.csv")
-sources <- read_text("../records/digitized/DarwinCore_sources.csv")
+summary <- taxa[taxa$Listed, ]
+# Those of a source which is a list rather than sightings, in a project which keeps it apart, are not pooled
+sources <- read_text("../records/digitized/DarwinCore_sources.csv") %>% filter(!source %in% config$sourceLists)
 
 records <- bind_rows(lapply(seq_len(nrow(sources)), function(i)
   read_text(file.path("../records/digitized/DarwinCore", sources$file[i])) %>% mutate(source = sources$source[i]))) %>%
   filter(phylum == "Tracheophyta")
 for (field in fields) records[[field]] <- if (field %in% names(records)) coalesce(records[[field]], "") else ""
-taxon.key <- bind_rows(read_text("../keys/taxon_key_additions_2026-12-28.csv") %>% select(-basis) %>% mutate(Critical.Note = ""), read_text("../keys/vascular_plant_taxon_key_2024.csv")) %>%
-  distinct(Taxon, .keep_all = TRUE)
+# Those which not every project has
+fields <- setdiff(fields, Filter(function(field) all(records[[field]] == ""), c("island", "informationWithheld")))
+# The taxon key, of the files which the project names, in order, the first to have a name deciding it - of which the reviewers' answers in the
+# review list, if it names them, have each name which they have given to another
+taxon.key <- bind_rows(data.frame(Taxon = character(), Matched.Taxon = character(), Critical.Note = character()), lapply(settings$taxonKeys, function(file) {
+  if (file == "review_sheet_answered.csv") {
+    return(read_review_decisions("../keys/review_sheet_answered.csv") %>% filter(answer == "rename") %>% transmute(Taxon = name, Matched.Taxon = answerNewName, Critical.Note = answerReason))
+  }
+  key <- read_text(file.path("../keys", file))
+  if (is.null(key$Critical.Note)) key$Critical.Note <- ""
+  key[c("Taxon", "Matched.Taxon", "Critical.Note")]
+})) %>% distinct(Taxon, .keep_all = TRUE)
 
 # Read the decisions on records. They are made in this file alone, apart from the review of the names
 
 # An iNaturalist observation, whose occurrenceID is its address, is named in the decisions by its number
 records$recordID <- with(records, case_when(occurrenceID != "" ~ str_remove(occurrenceID, "^https?://www\\.inaturalist\\.org/observations/"), catalogNumber != "" ~ catalogNumber, TRUE ~ recordNumber))
-stopifnot(records$recordID != "", !duplicated(records$recordID))
+# Records to which a source gave one number between them, e.g. that of a page of a book, or none, are told apart by their name and date
+shared <- records$recordID == "" | records$recordID %in% records$recordID[duplicated(records$recordID)]
+records$recordID[shared] <- with(records[shared, ], str_squish(paste(recordID, scientificName, eventDate)))
+if (any(shared)) message(sum(shared), " records share a number, so are told apart by their name and date: ", paste(records$recordID[shared], collapse = "; "))
+stopifnot(!duplicated(records$recordID))
 
 decisions <- read_text("../keys/record_decisions.csv")
 kinds <- c(rename = "name", reject = "name", planted = "planting", `not planted` = "planting", move = "place", redate = "date", questionable = "doubt", note = "note")
@@ -85,7 +106,7 @@ decisions <- decisions %>% mutate(across(everything(), str_squish), kind = unnam
                                   recordID = str_remove(recordID, "^https?://www\\.inaturalist\\.org/observations/"))
 invalid <- decisions %>% filter(is.na(kind) | recordID == "" | name == "" | reason == "" | decidedBy == "" | !str_detect(date, "^\\d{4}-\\d{2}-\\d{2}$") |
   (action == "rename" & newValue == "") | (action == "redate" & !str_detect(newValue, "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$")) |
-  (action == "move" & !str_detect(newValue, "^(49|50)(\\.\\d+)?, ?-12[23](\\.\\d+)?$")))
+  (action == "move" & !str_detect(newValue, settings$position)))
 if (nrow(invalid) > 0) stop("decisions on records which are incomplete or not valid: ", paste(invalid$recordID, invalid$action, collapse = "; "))
 repeated <- decisions %>% filter(kind != "note") %>% count(recordID, kind) %>% filter(n > 1)
 if (nrow(repeated) > 0) stop("more than one decision on the ", paste(repeated$kind, "of", repeated$recordID, collapse = "; "))
@@ -166,6 +187,10 @@ for (i in which(decisions$applied == "yes")[order(decisions$kind[decisions$appli
 
 plain <- str_squish(str_remove(summary$Taxon, " sp\\.$| cf\\.?(?= )"))
 row <- match(records$scientificName, summary$Taxon)
+# So are those of a project whose records go by the name accepted for each taxon
+known.as <- match(records$scientificName, ifelse(taxa$Accepted == "", NA, taxa$Accepted))
+records$scientificName <- ifelse(is.na(known.as) | !is.na(row), records$scientificName, taxa$Taxon[known.as])
+row <- coalesce(row, match(records$scientificName, summary$Taxon))
 row <- coalesce(row, ifelse(records$taxonID == summary$ID[match(records$scientificName, plain)], match(records$scientificName, plain), NA))
 
 # A record identified to a species of which the summary has only infrataxa is kept at the species, rather than given one
@@ -205,7 +230,14 @@ records$occurrenceID <- ifelse(records$occurrenceID == "", records$recordID, rec
 # The records whose position is to be found by a curator
 to.place <- records %>% filter(georeferenceVerificationStatus == "requires georeference", !set.aside) %>%
   select(recordID, source, institutionCode, catalogNumber, scientificName, recordedBy, recordNumber, eventDate, locality, verbatimElevation, georeferenceRemarks) %>% arrange(locality, recordID)
-write.csv(to.place, "../keys/georeferences_to_review.csv", row.names = FALSE)
+if (nrow(to.place) > 0 || file.exists("../keys/georeferences_to_review.csv")) write.csv(to.place, "../keys/georeferences_to_review.csv", row.names = FALSE)
+
+# What the curators may wish to look at again: another record of a gathering which they rejected
+matching <- new.env()
+sys.source("../../scripts/deduplicate_records.R", matching)
+beside <- matching$of_rejected_gathering(records, rejected = set.aside, kept = known & !set.aside)
+for (i in seq_len(nrow(beside))) cat("To note:", records$source[beside$row[i]], records$catalogNumber[beside$row[i]], paste0("*", records$scientificName[beside$row[i]], "*"),
+  "is still shown, though of the same gathering as", records$recordID[beside$of[i]], "which was rejected:", decisions$reason[match(beside$of[i], ifelse(decisions$action == "reject", of, NA))], "\n")
 
 records <- records[, fields]
 
@@ -215,19 +247,21 @@ catalogue <- records[known, ]
 others <- records[!known, ]
 stopifnot(nrow(catalogue) + nrow(others) == sum(as.numeric(sources$vascularPlants)))
 
-write.csv(catalogue[order(catalogue$scientificName), ], "../synthesized/Howe_Sound_vascular_plant_records_consolidated.csv", row.names = FALSE)
-write.csv(others[order(others$scientificName), ], "../synthesized/Howe_Sound_vascular_plant_records_not_on_summary.csv", row.names = FALSE)
+dir.create("../synthesized", showWarnings = FALSE)
+write.csv(catalogue[order(catalogue$scientificName), ], file.path("../synthesized", paste0(settings$name, "_vascular_plant_records_consolidated.csv")), row.names = FALSE)
+write.csv(others[order(others$scientificName), ], file.path("../synthesized", paste0(settings$name, "_vascular_plant_records_not_on_summary.csv")), row.names = FALSE)
 
-# Write the review key: names already in the key, including those with 'DELETE: <reason>' in Critical.Note, are not offered again
+# Write the review key, in a project which names its records by a taxon key: names already in the key, including those with 'DELETE: <reason>' in Critical.Note, are not offered again
 
 new.names <- setdiff(sort(unique(others$scientificName[!set.aside[!known]])), c(taxon.key$Taxon, str_remove(taxon.key$Taxon, " sp\\.$")))
-write.csv(rbind(taxon.key, data.frame(Taxon = new.names, Matched.Taxon = rep("", length(new.names)), Critical.Note = rep("", length(new.names)))),
+if (length(settings$taxonKeys) > 0) write.csv(rbind(taxon.key, data.frame(Taxon = new.names, Matched.Taxon = rep("", length(new.names)), Critical.Note = rep("", length(new.names)))),
           "../keys/review_key.csv", row.names = FALSE)
 
 # Write what became of each decision on a record
 
 write.csv(decisions %>% select(recordID, source, name, action, newValue, was, reason, decidedBy, date, applied, problem),
           "../keys/record_decisions_applied.csv", row.names = FALSE)
+for (i in which(decisions$applied == "no")) cat("To note: the decision on", decisions$recordID[i], paste0("*", decisions$name[i], "*"), "could not be applied:", decisions$problem[i], "\n")
 if (any(decisions$applied == "no")) warning("decisions on records not applied: ", paste0(decisions$recordID, " (", decisions$problem, ")")[decisions$applied == "no"] %>% paste(collapse = "; "))
 
 message(nrow(decisions), " decisions on records: ", sum(decisions$applied == "yes"), " applied, ", sum(set.aside), " records set aside")

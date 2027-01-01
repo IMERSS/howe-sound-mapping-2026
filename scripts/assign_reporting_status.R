@@ -16,24 +16,36 @@ source("scripts/project.R")
 # bioreportr.traces.buildEvents. A record annotated as excluded from the calculation of extirpation probability, e.g.
 # of a planted population, in the file named as recordAnnotations in bioreportr.yaml, is not counted, as the story page
 # doesn't count it as a sighting. A taxon none of whose records is dated keeps the status it had.
-# A taxon of the checklist without an extirpation probability, solow_EP - one restored to the list from the working list,
-# which the ultimate list, where the EP is computed, lacks, see scripts/prepare_set_aside.R - is given one from the same
-# records, by solow_ep in scripts/utils.R, over the period of every dated record of the catalogue, as the workflow
-# computes it.
+# So is its extirpation probability, solow_EP, from the same records, by solow_ep in scripts/utils.R, over the period of every dated record
+# of the catalogue.
 # Run after scripts/prepare_set_aside.R, which adds the records of the taxa restored to the list, and before
-# scripts/intersectShapes.R. This script is shared between the projects by copyFrameworkOut.sh
+# scripts/intersectShapes.R. scripts/assign_accepted_names.R runs it too, for the taxa it has made one row alone, whose ids it gives as
+# `only_taxa`. This script is shared between the projects by copyFrameworkOut.sh
 
 recent_year <- yaml::read_yaml("bioreportr.yaml")$settings$recentYear %||% 2000
 
+if (!exists("only_taxa")) only_taxa <- NULL
+# A project whose workflow assigns the statuses, from sources without dates too, e.g. Harvey Janszen's checklist of Galiano Island, says so as
+# workflowStatuses in scripts/project.R: from the dated records alone, many a plant he reported would become new
+if (is.null(only_taxa) && isTRUE(project$workflowStatuses)) stop("This project's workflow assigns the reporting statuses: don't run this for all its taxa", call. = FALSE)
+
 summary <- read_summary()
-records <- readr::read_csv(project$obsFile, col_types = readr::cols(.default = readr::col_character()), na = character(),
-                           progress = FALSE)
+# A project may word its statuses in its own way - "reported" for "unconfirmed", and "new 2020", with the year of the first
+# record, for "new". Its wording is kept, and only a status which differs in more than that is changed
+plain_status <- function (status) case_when(startsWith(status, "new") ~ "new", status == "reported" ~ "unconfirmed", TRUE ~ status)
+dated_new <- any(grepl("^new [0-9]{4}$", summary$reportingStatus))
+historical <- if (any(summary$reportingStatus %in% "reported")) "reported" else "unconfirmed"
+records <- timedReadText(project$obsFile)
 # The period of the EP - from the earliest dated record of the catalogue to the latest, those set aside included
 all_years <- suppressWarnings(as.integer(substr(records$eventDate, 1, 4)))
 baseline_year <- min(all_years, na.rm = TRUE)
 analysis_year <- max(all_years, na.rm = TRUE)
 if ("checklist" %in% names(records)) {
   records <- records %>% filter(checklist %in% c("", "listed"))
+}
+# A dataset which is a species list rather than sightings, as project$ultimate names it, tells nothing of when a plant was seen
+if (!is.null(project$ultimate$listOnlyDatasets)) {
+  records <- records %>% filter(!stringr::str_detect(datasetName, project$ultimate$listOnlyDatasets))
 }
 annotations_file <- if (is.null(config$recordAnnotations)) NULL else file.path("tabular_data", config$recordAnnotations)
 if (!is.null(annotations_file) && file.exists(annotations_file)) {
@@ -46,13 +58,20 @@ statuses <- records %>%
   filter(!is.na(year)) %>%
   group_by(id) %>%
   summarise(fresh = case_when(any(year < recent_year) & any(year >= recent_year) ~ "confirmed",
-                              any(year < recent_year) ~ "unconfirmed",
+                              any(year < recent_year) ~ historical,
+                              dated_new ~ paste("new", min(year)),
                               TRUE ~ "new"), .groups = "drop")
+# A species is not new where a subspecies or variety of it was recorded before, though none was by the name of the species alone
+infrataxon <- "^(\\S+ (?:× )?\\S+) (?:ssp|subsp|var|f)\\. .*$"
+earlier <- records$scientificName[grepl(infrataxon, records$scientificName, perl = TRUE) & coalesce(suppressWarnings(as.integer(substr(records$eventDate, 1, 4))), 9999L) < recent_year]
+known <- unique(records$iNaturalistTaxonId[records$scientificName %in% sub(infrataxon, "\\1", earlier, perl = TRUE)])
+statuses <- statuses %>% mutate(fresh = ifelse(id %in% known & plain_status(fresh) == "new", "confirmed", fresh))
 
 out <- summary %>%
   mutate(id = as.character(id)) %>%
   left_join(statuses, by = "id") %>%
-  mutate(listed = !is.na(inSummary) & inSummary == 1,
+  mutate(fresh = ifelse(plain_status(fresh) == plain_status(coalesce(reportingStatus, "")), reportingStatus, fresh),
+         listed = !is.na(inSummary) & inSummary == 1 & (is.null(only_taxa) | id %in% only_taxa),
          changed = listed & !is.na(fresh) & coalesce(reportingStatus, "") != fresh)
 
 changes <- out %>% filter(changed)
@@ -64,19 +83,17 @@ out <- out %>%
   mutate(reportingStatus = ifelse(listed & !is.na(fresh), fresh, reportingStatus)) %>%
   select(-fresh, -changed)
 
-# The EP of each listed taxon which lacks one, from the years of its records
+# The EP of each listed taxon, from the years of its records as they now are
 if ("solow_EP" %in% names(out)) {
   years_of <- records %>%
     transmute(id = iNaturalistTaxonId, year = suppressWarnings(as.integer(substr(eventDate, 1, 4)))) %>%
     filter(!is.na(year))
   years_of <- split(years_of$year, years_of$id)
-  lacking <- which(out$listed & (is.na(out$solow_EP) | trimws(as.character(out$solow_EP)) == "") & out$id %in% names(years_of))
+  dated <- which(out$listed & out$id %in% names(years_of))
+  was <- suppressWarnings(as.numeric(out$solow_EP))
   out$solow_EP <- as.character(out$solow_EP)
-  for (r in lacking) {
-    out$solow_EP[r] <- as.character(round(solow_ep(years_of[[out$id[r]]], baseline_year, analysis_year), 3))
-  }
-  message("EP computed for ", length(lacking), " listed taxa which lacked one",
-          if (length(lacking)) paste0(": ", paste0(out$scientificName[lacking], " (", out$solow_EP[lacking], ")", collapse = ", ")) else "")
+  out$solow_EP[dated] <- vapply(years_of[out$id[dated]], function (years) as.character(round(solow_ep(years, baseline_year, analysis_year), 3)), "")
+  message("EP computed for ", length(dated), " listed taxa, of which ", sum(abs(coalesce(as.numeric(out$solow_EP), 0) - was) > 0.01, na.rm = TRUE), " moved by over 0.01")
 }
 out <- out %>% select(-listed)
 

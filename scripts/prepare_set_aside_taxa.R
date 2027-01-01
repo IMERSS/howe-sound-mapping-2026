@@ -25,10 +25,11 @@ source("scripts/project.R")
 
 excluded <- timedFread(file.path("tabular_data", config$excludedTaxa))
 working <- if (is.null(config$workingList)) NULL else timedFread(file.path("tabular_data", config$workingList))
+if (!is.null(working) && !"link_name" %in% names(working)) working$link_name <- rep("", nrow(working))
 
 clean <- function (x) {
   x <- str_squish(as.character(x))
-  ifelse(is.na(x) | x %in% c("NA", "Na", "N/A", "na"), "", x)
+  replace(x, is.na(x) | x %in% c("NA", "Na", "N/A", "na"), "")
 }
 
 rank_of <- function (name) {
@@ -71,7 +72,8 @@ restored <- if (is.null(working)) working else working %>%
             introduction_status = clean(introduction_status),
             checklist_status = "listed",
             phylum = "Tracheophyta")
-setAside <- bind_rows(setAside, restored) %>% distinct(scientificName, .keep_all = TRUE)
+if (!is.null(restored) && nrow(restored) > 0) setAside <- bind_rows(setAside, restored)
+setAside <- setAside %>% distinct(scientificName, .keep_all = TRUE)
 
 timedWrite(setAside, file.path("tabular_data", config$setAsideOrig))
 

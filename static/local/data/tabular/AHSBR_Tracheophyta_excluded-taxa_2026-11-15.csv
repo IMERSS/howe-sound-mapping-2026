@@ -1,114 +1,724 @@
 group,id,scientificName,commonName,family,introduction_status,reason,confidence,n_records,n_research_grade,first_record_date,last_record_date
-excluded,name:Acer ginnala,Acer ginnala,,,,persisting or waif,,,,,
-excluded,name:Acer palmatum,Acer palmatum,,,,persisting or waif,,,,,
-excluded,name:Alcea rosea,Alcea rosea,,,,planted,,,,,
-excluded,name:Alisma plantago-aquatica,Alisma plantago-aquatica,,,,planted,,,,,
-excluded,name:Anemonoides blanda,Anemonoides blanda,,,,persisting or waif,,,,,
-excluded,name:Antirrhinum majus,Antirrhinum majus,,,,persisting or waif,,,,,
-excluded,name:Arctostaphylos crustacea,Arctostaphylos crustacea,,,,persisting or waif,,,,,
-excluded,name:Arnoseris minima,Arnoseris minima,,,,persisting or waif,,,,,
-excluded,name:Aronia melanocarpa,Aronia melanocarpa,,,,persisting or waif,,,,,
-excluded,name:Berberis darwinii,Berberis darwinii,,,,persisting or waif,,,,,
-excluded,name:Berberis julianae,Berberis julianae,,,,persisting or waif,,,,,
-excluded,name:Borago officinalis,Borago officinalis,,,,planted,,,,,
-excluded,name:Brachyglottis greyi,Brachyglottis greyi,,,,persisting or waif,,,,,
-excluded,name:Brunnera macrophylla,Brunnera macrophylla,,,,persisting or waif,,,,,
-excluded,name:Calamagrostis arenaria,Calamagrostis arenaria,,,,persisting or waif,,,,,
-excluded,name:Cedrus deodara,Cedrus deodara,,,,persisting or waif,,,,,
-excluded,name:Cenchrus alopecuroides,Cenchrus alopecuroides,,,,persisting or waif,,,,,
-excluded,name:Chaenomeles speciosa,Chaenomeles speciosa,,,,persisting or waif,,,,,
-excluded,name:Cortaderia selloana,Cortaderia selloana,,,,persisting or waif,,,,,
-excluded,name:Cosmos bipinnatus,Cosmos bipinnatus,,,,persisting or waif,,,,,
-excluded,name:Cotinus coggygria,Cotinus coggygria,,,,persisting or waif,,,,,
-excluded,name:Cotoneaster × suecicus,Cotoneaster × suecicus,,,,persisting or waif,,,,,
-excluded,name:Crocus neapolitanus,Crocus neapolitanus,,,,persisting or waif,,,,,
-excluded,name:Crocus speciosus,Crocus speciosus,,,,persisting or waif,,,,,
-excluded,name:Crocus tommasinianus,Crocus tommasinianus,,,,persisting or waif,,,,,
-excluded,name:Crocus vernus,Crocus vernus,,,,persisting or waif,,,,,
-excluded,name:Darmera peltata,Darmera peltata,,,,persisting or waif,,,,,
-excluded,name:Erysimum capitatum,Erysimum capitatum,,,,planted,,,,,
-excluded,name:Erysimum × cheiri,Erysimum × cheiri,,,,persisting or waif,,,,,
-excluded,name:Euphorbia characias,Euphorbia characias,,,,persisting or waif,,,,,
-excluded,name:Fargesia murielae,Fargesia murielae,,,,persisting or waif,,,,,
-excluded,name:Forsythia × intermedia,Forsythia × intermedia,,,,persisting or waif,,,,,
-excluded,name:Fragaria × ananassa,Fragaria × ananassa,,,,persisting or waif,,,,,
-excluded,name:Gaillardia pulchella,Gaillardia pulchella,,,,persisting or waif,,,,,
-excluded,name:Gentiana septemfida,Gentiana septemfida,,,,doubtful,,,,,
-excluded,name:Geranium sanguineum,Geranium sanguineum,,,,persisting or waif,,,,,
-excluded,name:Geranium × oxonianum,Geranium × oxonianum,,,,persisting or waif,,,,,
-excluded,name:Gilia capitata,Gilia capitata,,,,planted,,,,,
-excluded,name:Hemerocallis fulva,Hemerocallis fulva,,,,persisting or waif,,,,,
-excluded,name:Hemerocallis fulva kwanso,Hemerocallis fulva kwanso,,,,persisting or waif,,,,,
-excluded,name:Hottonia palustris,Hottonia palustris,,,,persisting or waif,,,,,
-excluded,name:Hyacinthoides × massartiana,Hyacinthoides × massartiana,,,,persisting or waif,,,,,
-excluded,name:Hyacinthus orientalis,Hyacinthus orientalis,,,,persisting or waif,,,,,
-excluded,name:Hypericum grandifolium,Hypericum grandifolium,,,,persisting or waif,,,,,
-excluded,name:Inula helenium,Inula helenium,,,,planted,,,,,
-excluded,name:Iris reticulata,Iris reticulata,,,,persisting or waif,,,,,
-excluded,name:Iris sanguinea,Iris sanguinea,,,,persisting or waif,,,,,
-excluded,name:Iris versicolor,Iris versicolor,,,,persisting or waif,,,,,
-excluded,name:Iris × hybrida,Iris × hybrida,,,,persisting or waif,,,,,
-excluded,name:Jasminum nudiflorum,Jasminum nudiflorum,,,,persisting or waif,,,,,
-excluded,name:Juglans mandshurica,Juglans mandshurica,,,,persisting or waif,,,,,
-excluded,name:Juglans nigra,Juglans nigra,,,,persisting or waif,,,,,
-excluded,name:Juniperus rigida,Juniperus rigida,,,,persisting or waif,,,,,
-excluded,name:Juniperus rigida conferta,Juniperus rigida conferta,,,,persisting or waif,,,,,
-excluded,name:Kniphofia uvaria,Kniphofia uvaria,,,,persisting or waif,,,,,
-excluded,name:Lactuca sativa,Lactuca sativa,,,,persisting or waif,,,,,
-excluded,name:Lamium maculatum,Lamium maculatum,,,,persisting or waif,,,,,
-excluded,name:Lavandula angustifolia,Lavandula angustifolia,,,,persisting or waif,,,,,
-excluded,name:Leucojum aestivum,Leucojum aestivum,,,,persisting or waif,,,,,
-excluded,name:Linaria maroccana,Linaria maroccana,,,,persisting or waif,,,,,
-excluded,name:Linum grandiflorum,Linum grandiflorum,,,,persisting or waif,,,,,
-excluded,name:Lonicera periclymenum,Lonicera periclymenum,,,,planted,,,,,
-excluded,name:Malus baccata,Malus baccata,,,,persisting or waif,,,,,
-excluded,name:Malus domestica,Malus domestica,,,,persisting or waif,,,,,
-excluded,name:Malus x domestica,Malus x domestica,,,,persisting or waif,,,,,
-excluded,name:Malus x_domestica,Malus x_domestica,,,,persisting or waif,,,,,
-excluded,name:Miscanthus sinensis,Miscanthus sinensis,,,,persisting or waif,,,,,
-excluded,name:Nemophila maculata,Nemophila maculata,,,,persisting or waif,,,,,
-excluded,name:Oreopteris quelpartensis,Oreopteris quelpartensis,,,,persisting or waif,,,,,
-excluded,name:Papaver orientale,Papaver orientale,,,,persisting or waif,,,,,
-excluded,name:Parthenocissus inserta,Parthenocissus inserta,,,,persisting or waif,,,,,
-excluded,name:Parthenocissus quinquefolia,Parthenocissus quinquefolia,,,,persisting or waif,,,,,
-excluded,name:Petrosedum orientale,Petrosedum orientale,,,,persisting or waif,,,,,
-excluded,name:Petrosedum rupestre,Petrosedum rupestre,,,,persisting or waif,,,,,
-excluded,name:Phedimus spurius,Phedimus spurius,,,,persisting or waif,,,,,
-excluded,name:Phlox subulata,Phlox subulata,,,,persisting or waif,,,,,
-excluded,name:Pinus mugo,Pinus mugo,,,,persisting or waif,,,,,
-excluded,name:Pinus sylvestris,Pinus sylvestris,,,,persisting or waif,,,,,
-excluded,name:Platanus occidentalis,Platanus occidentalis,,,,persisting or waif,,,,,
-excluded,name:Polygonatum × hybridum,Polygonatum × hybridum,,,,persisting or waif,,,,,
-excluded,name:Polypodium vulgare,Polypodium vulgare,,,,persisting or waif,,,,,
-excluded,name:Pontederia cordata,Pontederia cordata,,,,persisting or waif,,,,,
-excluded,name:Populus alba,Populus alba,,,,persisting or waif,,,,,
-excluded,name:Primula japonica,Primula japonica,,,,persisting or waif,,,,,
-excluded,name:Prunus persica,Prunus persica,,,,persisting or waif,,,,,
-excluded,name:Pteridium pinetorum,Pteridium pinetorum,,,,persisting or waif,,,,,
-excluded,name:Rhododendron ponticum,Rhododendron ponticum,,,,persisting or waif,,,,,
-excluded,name:Rhododendron × hybridum,Rhododendron × hybridum,,,,persisting or waif,,,,,
-excluded,name:Ribes rubrum,Ribes rubrum,,,,planted,,,,,
-excluded,name:Rubus occidentalis,Rubus occidentalis,,,,persisting or waif,,,,,
-excluded,name:Rudbeckia triloba,Rudbeckia triloba,,,,persisting or waif,,,,,
-excluded,name:Salix babylonica,Salix babylonica,,,,persisting or waif,,,,,
-excluded,name:Salix × pendulina tristis,Salix × pendulina tristis,,,,persisting or waif,,,,,
-excluded,name:Salvia rosmarinus,Salvia rosmarinus,,,,persisting or waif,,,,,
-excluded,name:Sambucus canadensis,Sambucus canadensis,,,,doubtful,,,,,
-excluded,name:Scilla forbesii,Scilla forbesii,,,,persisting or waif,,,,,
-excluded,name:Sedum tetractinum,Sedum tetractinum,,,,persisting or waif,,,,,
-excluded,name:Solanum rostratum,Solanum rostratum,,,,planted,,,,,
-excluded,name:Spiraea cantoniensis,Spiraea cantoniensis,,,,persisting or waif,,,,,
-excluded,name:Syringa vulgaris,Syringa vulgaris,,,,planted,,,,,
-excluded,name:Taxus baccata,Taxus baccata,,,,persisting or waif,,,,,
-excluded,name:Tetragonia tetragonoides,Tetragonia tetragonoides,,,,persisting or waif,,,,,
-excluded,name:Teucrium hircanicum,Teucrium hircanicum,,,,persisting or waif,,,,,
-excluded,name:Thymus pulegioides,Thymus pulegioides,,,,planted,,,,,
-excluded,name:Ulmus minor,Ulmus minor,,,,persisting or waif,,,,,
-excluded,name:Vaccinium corymbosum,Vaccinium corymbosum,,,,persisting or waif,,,,,
-excluded,name:Valeriana officinalis,Valeriana officinalis,,,,doubtful,,,,,
-excluded,name:Viburnum davidii,Viburnum davidii,,,,persisting or waif,,,,,
-excluded,name:Viola rotundifolia,Viola rotundifolia,,,,persisting or waif,,,,,
-excluded,name:Viola tricolor,Viola tricolor,,,,persisting or waif,,,,,
-excluded,name:Vitis vinifera,Vitis vinifera,,,,persisting or waif,,,,,
-excluded,name:Wisteria floribunda,Wisteria floribunda,,,,persisting or waif,,,,,
-excluded,name:Wisteria sinensis,Wisteria sinensis,,,,persisting or waif,,,,,
+excluded,181594,Euphorbia characias,Mediterranean spurge,Euphorbiaceae,,persisting or waif,low,42,4,2018-03-12,2026-12-08
+excluded,63512,Acer palmatum,Japanese maple,Sapindaceae,,persisting or waif,low,32,1,2018-05-16,2026-10-31
+excluded,503922,Oreopteris quelpartensis,queen's veil mountain fern,Thelypteridaceae,native,persisting or waif,medium-high,26,26,2017-07-30,2026-08-03
+excluded,734805,Petrosedum rupestre,reflexed stonecrop,Crassulaceae,exotic,persisting or waif,high,23,17,2017-05-26,2025-09-09
+excluded,437555,Berberis julianae,wintergreen barberry,Berberidaceae,,persisting or waif,low,21,0,2020-07-05,2026-10-29
+excluded,469472,Malus domestica,apple,Rosaceae,exotic,persisting or waif,medium-high,21,6,2019-07-10,2026-07-30
+excluded,122034,Hydrangea macrophylla,mophead hydrangea,Hydrangeaceae,,planted,low,20,0,2018-09-10,2026-05-23
+excluded,133395,Lavandula angustifolia,common lavender,Lamiaceae,,persisting or waif,low,16,4,2020-05-07,2026-10-17
+excluded,133366,Cotinus coggygria,smokebush,Anacardiaceae,,persisting or waif,low,15,0,2020-07-05,2026-09-27
+excluded,1371920,Crocus vernus,,Iridaceae,,persisting or waif,medium-low,15,5,2018-03-31,2025-03-24
+excluded,56035,Kniphofia uvaria,red hot poker,Asphodelaceae,,persisting or waif,medium-low,15,5,2021-05-23,2026-08-30
+excluded,60364,Rhododendron ponticum,pontic rhododendron,Ericaceae,,persisting or waif,low,13,0,2021-05-21,2026-07-17
+excluded,126404,Araucaria araucana,monkey-puzzle,Araucariaceae,,planted,low,12,0,2012-03-02,2025-07-20
+excluded,55885,Lonicera periclymenum,common honeysuckle,Caprifoliaceae,exotic,planted,medium-low,12,3,2022-08-08,2026-08-07
+excluded,68562,Cosmos bipinnatus,garden cosmos,Asteraceae,,persisting or waif,low,11,2,2019-10-11,2026-10-17
+excluded,69820,Cedrus deodara,deodar cedar,Pinaceae,,persisting or waif,low,10,0,2019-05-01,2026-08-19
+excluded,55848,Narcissus pseudonarcissus,wild daffodil,Amaryllidaceae,exotic,planted,low,10,0,2022-04-10,2026-05-30
+excluded,125742,Prunus serrulata,Japanese cherry,Rosaceae,,planted,low,10,0,2017-04-21,2026-07-13
+excluded,51737,Solanum lycopersicum,tomato,Solanaceae,exotic,planted,low,10,0,2019-06-14,2026-10-17
+excluded,83072,Syringa vulgaris,common lilac,Oleaceae,exotic,planted,medium-high,10,3,2020-05-02,2026-08-16
+excluded,133356,Cercidiphyllum japonicum,katsura tree,Cercidiphyllaceae,,planted,low,9,0,2018-06-04,2026-07-02
+excluded,126585,Hibiscus syriacus,common hibiscus,Malvaceae,,planted,low,9,0,2018-08-05,2026-08-10
+excluded,69150,Metasequoia glyptostroboides,dawn redwood,Cupressaceae,,planted,low,9,0,2020-05-02,2026-08-15
+excluded,204380,Phedimus spurius,,Crassulaceae,,persisting or waif,low,9,4,2020-07-10,2026-09-22
+excluded,63567,Picea abies,Norway spruce,Pinaceae,,planted,low,9,0,2020-05-03,2023-06-20
+excluded,119092,Picea pungens,blue spruce,Pinaceae,,planted,low,9,0,2021-04-10,2025-10-20
+excluded,47372,Sequoia sempervirens,coast redwood,Cupressaceae,,planted,low,9,0,2019-07-27,2025-05-28
+excluded,128767,Viburnum davidii,david viburnum,Viburnaceae,,persisting or waif,low,9,1,2020-03-09,2026-05-01
+excluded,56617,Ceanothus thyrsiflorus,blueblossom,Rhamnaceae,,planted,low,8,0,2019-06-01,2026-11-08
+excluded,160369,Chaenomeles speciosa,Chinese quince,Rosaceae,,persisting or waif,low,8,3,2021-05-08,2025-04-18
+excluded,58722,Pinus sylvestris,Scots pine,Pinaceae,,persisting or waif,low,8,1,2021-12-02,2026-05-13
+excluded,126882,Aloe vera,aloe vera,Asphodelaceae,,planted,low,7,0,2021-08-24,2026-10-17
+excluded,52287,Borago officinalis,borage,Boraginaceae,exotic,planted,medium-low,7,2,2020-06-27,2026-07-15
+excluded,55875,Crocus tommasinianus,woodland crocus,Iridaceae,,persisting or waif,low,7,0,2022-03-05,2026-02-11
+excluded,161582,Dahlia pinnata,garden dahlia,Asteraceae,,planted,low,7,0,2018-10-09,2026-10-17
+excluded,62205,Alcea rosea,hollyhock,Malvaceae,exotic,planted,low,6,0,2022-07-01,2026-07-21
+excluded,128798,Aronia melanocarpa,black chokeberry,Rosaceae,,persisting or waif,low,6,3,2020-07-27,2026-05-21
+excluded,126515,Dracaena fragrans,cornstalk dracaena,Asparagaceae,,planted,low,6,0,2024-08-16,2026-10-17
+excluded,129853,Geranium sanguineum,bloody crane's-bill,Geraniaceae,,persisting or waif,low,6,6,2020-07-02,2024-07-07
+excluded,126583,Hemerocallis fulva,orange day-lily,Asphodelaceae,,persisting or waif,low,6,1,2017-08-18,2025-08-17
+excluded,164133,Iris sanguinea,Japanese iris,Iridaceae,,persisting or waif,low,6,1,2023-05-25,2026-05-23
+excluded,863670,Polygonatum × hybridum,garden Solomon's-seal,Asparagaceae,,persisting or waif,low,6,5,2021-05-18,2026-06-28
+excluded,941713,Salvia yangii,swanleaf clouding sage,Lamiaceae,,planted,low,6,0,2022-08-26,2026-08-19
+excluded,70045,Acanthus mollis,bear's breeches,Acanthaceae,,planted,low,5,0,2018-07-14,2026-07-15
+excluded,75751,Berberis darwinii,Darwin's barberry,Berberidaceae,,persisting or waif,low,5,0,2007-11-13,2025-07-13
+excluded,287309,Choisya ternata,Mexican orange,Rutaceae,,planted,low,5,0,2020-05-19,2024-05-10
+excluded,162710,Eryngium planum,blue eryngo,Apiaceae,exotic,planted,low,5,0,2023-08-19,2026-08-09
+excluded,50628,Erysimum capitatum,western wallflower,Brassicaceae,native,planted,low,5,1,2021-05-01,2026-05-09
+excluded,162726,Escallonia rubra,redclaws,Escalloniaceae,,planted,low,5,0,2022-07-05,2026-06-25
+excluded,411276,Forsythia × intermedia,border forsythia,Oleaceae,,persisting or waif,low,5,1,2020-04-10,2025-04-06
+excluded,51768,Gaillardia pulchella,firewheel,Asteraceae,,persisting or waif,low,5,3,2024-08-16,2026-02-14
+excluded,54797,Gleditsia triacanthos,honey locust,Fabaceae,,planted,low,5,0,2023-02-20,2025-06-12
+excluded,116753,Helleborus argutifolius,corsican hellebore,Ranunculaceae,,planted,low,5,0,2025-03-29,2026-10-13
+excluded,181927,Parthenocissus inserta,thicket creeper,Vitaceae,exotic,persisting or waif,medium-low,5,2,2019-05-31,2026-09-15
+excluded,47570,Populus alba,white poplar,Salicaceae,,persisting or waif,low,5,4,2023-07-27,2026-07-10
+excluded,793886,Rhododendron × hybridum,garden rhododendron,Ericaceae,,persisting or waif,low,5,0,2022-05-12,2022-06-13
+excluded,168387,Salvia nemorosa,purple wood sage,Lamiaceae,exotic,planted,low,5,0,2020-06-11,2026-07-15
+excluded,51738,Salvia officinalis,garden sage,Lamiaceae,exotic,planted,low,5,0,2020-07-02,2026-10-17
+excluded,636795,Salvia rosmarinus,rosemary,Lamiaceae,,persisting or waif,low,5,1,2020-02-17,2025-04-27
+excluded,53858,Solanum tuberosum,potato,Solanaceae,,planted,low,5,0,2020-05-07,2025-07-01
+excluded,47553,Taxus baccata,common yew,Taxaceae,,persisting or waif,low,5,0,2021-05-20,2025-10-26
+excluded,54037,Thuja occidentalis,northern whitecedar,Cupressaceae,,planted,low,5,0,2019-08-28,2026-08-02
+excluded,64323,Trachycarpus fortunei,Chusan palm,Arecaceae,,planted,low,5,0,2024-02-14,2025-08-23
+excluded,170331,Wisteria floribunda,Japanese wisteria,Fabaceae,,persisting or waif,low,5,0,2023-07-18,2026-05-02
+excluded,950617,Anemonoides blanda,Greek anemone,Ranunculaceae,,persisting or waif,low,4,3,2018-04-09,2024-03-22
+excluded,129105,Asplenium scolopendrium,hart's-tongue fern,Aspleniaceae,,planted,low,4,0,2019-07-26,2026-05-16
+excluded,56206,Aucuba japonica,Japanese aucuba,Garryaceae,,planted,low,4,0,2020-07-05,2026-10-17
+excluded,752465,Bistorta amplexicaulis,red bistort,Polygonaceae,,planted,low,4,0,2026-07-10,2026-10-06
+excluded,291284,Coleus scutellarioides,coleus,Lamiaceae,,planted,low,4,0,2021-08-13,2026-10-17
+excluded,950312,Eriocapitella hupehensis,hubei anemone,Ranunculaceae,,planted,low,4,0,2023-07-28,2026-09-08
+excluded,55366,Fragaria × ananassa,garden strawberry,Rosaceae,,persisting or waif,low,4,1,2020-05-28,2021-07-21
+excluded,64350,Ginkgo biloba,ginkgo,Ginkgoaceae,,planted,low,4,0,2019-08-22,2026-10-25
+excluded,863646,Hyacinthoides × massartiana,hybrid bluebell,Asparagaceae,exotic,persisting or waif,low,4,0,2019-06-16,2021-05-16
+excluded,55828,Lamium maculatum,spotted deadnettle,Lamiaceae,,persisting or waif,low,4,3,2020-02-18,2026-06-14
+excluded,49658,Liquidambar styraciflua,American sweetgum,Altingiaceae,,planted,low,4,0,2020-05-23,2024-09-25
+excluded,77797,Lobelia erinus,garden lobelia,Campanulaceae,,planted,low,4,0,2022-08-24,2026-06-17
+excluded,125761,Magnolia liliiflora,lily magnolia,Magnoliaceae,,planted,low,4,0,2024-08-18,2026-04-05
+excluded,165474,Miscanthus sinensis,Chinese silver grass,Poaceae,,persisting or waif,low,4,0,2019-05-08,2024-10-11
+excluded,52735,Monarda didyma,scarlet beebalm,Lamiaceae,,planted,low,4,0,2020-06-22,2026-07-15
+excluded,127010,Nandina domestica,heavenly bamboo,Berberidaceae,,planted,low,4,0,2025-01-06,2026-07-15
+excluded,327754,Oxalis triangularis,false shamrock,Oxalidaceae,,planted,low,4,0,2019-07-26,2025-10-13
+excluded,119792,Paulownia tomentosa,princess tree,Paulowniaceae,,planted,low,4,0,2023-08-02,2025-11-21
+excluded,135790,Pinus nigra,black pine,Pinaceae,,planted,low,4,0,2024-04-02,2026-07-22
+excluded,142654,Rudbeckia fulgida,orange coneflower,Asteraceae,,planted,low,4,0,2025-07-21,2026-10-12
+excluded,765394,Sambucus nigra,European black elderberry,Viburnaceae,,planted,low,4,0,2022-06-24,2026-06-23
+excluded,49226,Amelanchier arborea,common serviceberry,Rosaceae,,planted,low,3,0,2021-07-03,2025-05-15
+excluded,868721,Berberis × hortensis,hybrid mahonia,Berberidaceae,,planted,low,3,0,2019-12-25,2026-11-19
+excluded,55852,Brunnera macrophylla,Siberian bugloss,Boraginaceae,,persisting or waif,low,3,0,2024-03-24,2026-10-17
+excluded,1030051,Cenchrus alopecuroides,Chinese pennisetum,Poaceae,,persisting or waif,low,3,0,2023-09-15,2024-08-11
+excluded,161415,Cynoglossum amabile,Chinese forget-me-not,Boraginaceae,,planted,low,3,0,2019-11-17,2021-10-10
+excluded,58331,Datura wrightii,sacred datura,Solanaceae,,planted,low,3,0,2019-08-05,2019-09-04
+excluded,126510,Dracaena reflexa,song of India,Asparagaceae,,planted,low,3,0,2020-07-30,2026-10-17
+excluded,48627,Echinacea purpurea,purple coneflower,Asteraceae,,planted,low,3,0,2018-08-26,2026-10-06
+excluded,69223,Epipremnum aureum,golden pothos,Araceae,,planted,low,3,0,2020-08-10,2026-10-17
+excluded,480755,Fargesia murielae,,Poaceae,,persisting or waif,medium-low,3,0,2015-03-27,2015-03-27
+excluded,60218,Ficus carica,common fig,Moraceae,,planted,low,3,0,2023-08-03,2024-05-18
+excluded,450392,Geranium × oxonianum,Druce's crane's-bill,Geraniaceae,,persisting or waif,low,3,3,2020-05-24,2025-06-04
+excluded,57793,Gilia capitata,bluehead gilia,Polemoniaceae,exotic,planted,medium-low,3,2,2023-09-30,2026-06-29
+excluded,425378,Glandora prostrata,creeping gromwell,Boraginaceae,,planted,low,3,0,2023-06-15,2025-07-21
+excluded,122970,Helianthus tuberosus,Jerusalem artichoke,Asteraceae,exotic,planted,low,3,0,2022-03-31,2026-07-10
+excluded,126550,Helleborus orientalis,Lenten-rose,Ranunculaceae,,planted,low,3,0,2021-03-16,2025-07-12
+excluded,126637,Hyacinthus orientalis,hyacinth,Asparagaceae,,persisting or waif,low,3,2,2023-04-15,2024-04-26
+excluded,54504,Juglans nigra,eastern black walnut,Juglandaceae,,persisting or waif,low,3,0,2023-06-21,2025-08-23
+excluded,164326,Kalanchoe blossfeldiana,flaming katy,Crassulaceae,,planted,low,3,0,2020-05-02,2026-10-17
+excluded,52501,Kolkwitzia amabilis,beauty bush,Caprifoliaceae,,planted,low,3,0,2020-05-23,2024-05-24
+excluded,122976,Lactuca sativa,lettuce,Asteraceae,,persisting or waif,low,3,0,2024-06-27,2026-05-13
+excluded,55809,Leucojum aestivum,summer snowflake,Amaryllidaceae,,persisting or waif,low,3,3,2023-05-09,2024-05-01
+excluded,117439,Liatris spicata,dense blazing star,Asteraceae,,planted,low,3,0,2020-10-15,2026-07-15
+excluded,356068,Liquidambar orientalis,Oriental sweetgum,Altingiaceae,,planted,low,3,0,2026-05-23,2026-08-23
+excluded,165681,Nepeta racemosa,eastern cat-mint,Lamiaceae,,planted,low,3,0,2022-06-29,2026-05-15
+excluded,590726,Oenothera lindheimeri,clockweed,Onagraceae,,planted,low,3,0,2020-09-16,2026-10-03
+excluded,154852,Pachira aquatica,provision tree,Malvaceae,,planted,low,3,0,2022-02-28,2026-10-17
+excluded,142928,Pachysandra terminalis,Japanese pachysandra,Buxaceae,,planted,low,3,0,2018-11-30,2026-07-15
+excluded,181543,Pelargonium × hybridum,garden geranium,Geraniaceae,,planted,low,3,0,2021-05-18,2026-08-23
+excluded,135727,Pinus mugo,mountain pine,Pinaceae,,persisting or waif,low,3,0,2021-08-11,2026-05-09
+excluded,49662,Platanus occidentalis,American sycamore,Platanaceae,,persisting or waif,low,3,0,2022-08-26,2026-07-17
+excluded,127079,Polypodium vulgare,,Polypodiaceae,,persisting or waif,medium-low,3,0,1963-07-19,1963-09-19
+excluded,553036,Salix integra,dappled willow,Salicaceae,,planted,low,3,0,2020-05-23,2026-07-17
+excluded,169753,Thymus pulegioides,large thyme,Lamiaceae,exotic,planted,medium-low,3,1,2020-08-14,2026-08-04
+excluded,169883,Tradescantia zebrina,zebra plant,Commelinaceae,,planted,low,3,0,2021-06-11,2026-10-17
+excluded,79480,Vancouveria hexandra,white inside-out flower,Berberidaceae,,planted,low,3,0,2018-05-10,2024-06-29
+excluded,127306,Wisteria sinensis,Chinese wisteria,Fabaceae,,persisting or waif,low,3,1,2018-05-16,2024-05-05
+excluded,170458,Abelia × grandiflora,glossy abelia,Caprifoliaceae,,planted,low,2,0,2022-09-28,2025-09-17
+excluded,170461,Acer × freemanii,freeman's maple,Sapindaceae,,planted,low,2,0,2025-08-21,2026-10-10
+excluded,47443,Albizia julibrissin,Persian silk tree,Fabaceae,,planted,low,2,0,2022-08-13,2026-07-22
+excluded,60253,Alisma plantago-aquatica,European water-plantain,Alismataceae,exotic,planted,low,2,0,2021-06-29,2025-07-19
+excluded,69235,Anthurium andraeanum,painter's-palette,Araceae,,planted,low,2,0,2025-10-10,2026-10-17
+excluded,198888,Aquilegia atrata,dark columbine,Ranunculaceae,,planted,low,2,0,2020-05-22,2026-06-02
+excluded,131623,Astrantia major,great masterwort,Apiaceae,,planted,low,2,0,2020-06-02,2021-07-11
+excluded,75721,Aubrieta deltoidea,purple rock cress,Brassicaceae,exotic,planted,low,2,0,2023-05-26,2024-08-08
+excluded,277657,Berberis bealei,leatherleaf mahonia,Berberidaceae,,planted,low,2,0,2025-03-03,2026-04-30
+excluded,400069,Brachyglottis greyi,,Asteraceae,,persisting or waif,low,2,0,2023-06-19,2026-11-13
+excluded,159658,Callicarpa dichotoma,purple beautyberry,Lamiaceae,,planted,low,2,0,2024-10-13,2024-12-23
+excluded,83056,Camellia japonica,Japanese camellia,Theaceae,,planted,low,2,0,2025-04-18,2026-04-08
+excluded,75995,Campsis radicans,American trumpet vine,Bignoniaceae,,planted,low,2,0,2019-08-01,2022-08-21
+excluded,322492,Chlorophytum comosum,spider plant,Asparagaceae,,planted,low,2,0,2020-07-30,2022-06-21
+excluded,333798,Clematis montana,Himalayan clematis,Ranunculaceae,,planted,low,2,0,2025-04-12,2025-06-03
+excluded,127387,Codiaeum variegatum,variegated croton,Euphorbiaceae,,planted,low,2,0,2026-10-17,2026-10-17
+excluded,54775,Cornus alternifolia,alternate-leaved dogwood,Cornaceae,,planted,low,2,0,2020-05-10,2020-05-23
+excluded,54777,Cornus florida,flowering dogwood,Cornaceae,,planted,low,2,0,2020-05-16,2022-05-15
+excluded,64240,Cortaderia selloana,pampas grass,Poaceae,,persisting or waif,low,2,1,2023-01-09,2026-08-30
+excluded,71147,Cryptomeria japonica,sugi,Cupressaceae,,planted,low,2,0,2023-08-19,2023-09-12
+excluded,76541,Cucurbita pepo,American pumpkin,Cucurbitaceae,,planted,low,2,0,2020-08-23,2024-08-18
+excluded,341141,Cyclamen persicum,Persian cyclamen,Primulaceae,,planted,low,2,0,2026-10-17,2026-10-17
+excluded,133034,Daphne mezereum,mezereon,Thymelaeaceae,exotic,planted,low,2,0,2023-06-30,2024-03-31
+excluded,67696,Darmera peltata,umbrella plant,Saxifragaceae,,persisting or waif,low,2,0,2019-06-04,2024-06-26
+excluded,1111696,Delphinium cultorum,garden delphinium,Ranunculaceae,,planted,low,2,0,2022-07-13,2026-06-28
+excluded,137722,Dryopteris erythrosora,autumn fern,Dryopteridaceae,,planted,low,2,0,2022-03-12,2026-03-08
+excluded,1401476,Eryngium × zabelii,,Apiaceae,,planted,low,2,0,2026-07-15,2026-07-15
+excluded,349786,Euonymus japonicus,Japanese spindle tree,Celastraceae,,planted,low,2,0,2021-04-15,2023-12-17
+excluded,126735,Fatsia japonica,Japanese aralia,Araliaceae,,planted,low,2,0,2023-04-09,2025-08-31
+excluded,125440,Fraxinus excelsior,European ash,Oleaceae,exotic,planted,low,2,0,2024-06-26,2025-05-15
+excluded,411036,Fuchsia × hybrida,hybrid fuchsia,Onagraceae,,planted,low,2,0,2019-07-07,2021-06-23
+excluded,55756,Geranium phaeum,dusky crane's-bill,Geraniaceae,,planted,low,2,0,2020-05-11,2020-05-17
+excluded,410828,Hamamelis mollis,Chinese witch-hazel,Hamamelidaceae,,planted,low,2,0,2026-01-23,2026-01-29
+excluded,55827,Helleborus foetidus,stinking hellebore,Ranunculaceae,exotic,planted,low,2,0,2019-01-07,2020-02-15
+excluded,359318,Hemerocallis fulva kwanso,,Asphodelaceae,,persisting or waif,low,2,2,2021-07-15,2021-07-25
+excluded,163663,Hemerocallis lilioasphodelus,yellow daylily,Asphodelaceae,,planted,low,2,0,2023-05-25,2026-07-27
+excluded,48384,Heuchera sanguinea,coralbells,Saxifragaceae,,planted,low,2,0,2020-05-29,2021-07-09
+excluded,83156,Hydrangea quercifolia,oakleaf hydrangea,Hydrangeaceae,,planted,low,2,0,2021-07-08,2023-08-05
+excluded,1363650,Hylotelephium × mottramianum,autumn joy,Crassulaceae,,planted,low,2,0,2022-08-23,2025-10-09
+excluded,181908,Hypericum grandifolium,large-leaved saint John's wort,Hypericaceae,,persisting or waif,low,2,0,2023-08-02,2025-06-16
+excluded,164028,Iberis sempervirens,perennial candytuft,Brassicaceae,,planted,low,2,0,2024-09-02,2025-04-28
+excluded,857006,Iris × hybrida,hybrid iris,Iridaceae,,persisting or waif,low,2,0,2020-04-30,2024-06-10
+excluded,164232,Jasminum nudiflorum,winter jasmine,Oleaceae,,persisting or waif,low,2,2,2020-12-23,2021-01-19
+excluded,54792,Juglans cinerea,butternut,Juglandaceae,,planted,low,2,0,2021-08-13,2022-10-16
+excluded,366815,Juglans mandshurica,manchurian walnut,Juglandaceae,,persisting or waif,low,2,0,2020-07-10,2026-05-23
+excluded,135885,Juniperus squamata,flaky juniper,Cupressaceae,,planted,low,2,0,2025-07-30,2026-10-24
+excluded,204340,Lamprocapnos spectabilis,Asian bleeding-heart,Papaveraceae,,planted,low,2,0,2025-05-07,2026-05-23
+excluded,127412,Leycesteria formosa,Himalayan honeysuckle,Caprifoliaceae,,planted,low,2,0,2019-08-31,2023-10-05
+excluded,48691,Liatris pycnostachya,prairie blazing star,Asteraceae,,planted,low,2,0,2022-09-19,2023-07-24
+excluded,204586,Magnolia × soulangeana,saucer magnolia,Magnoliaceae,,planted,low,2,0,2020-04-20,2021-04-24
+excluded,165104,Malus baccata,Siberian crabapple,Rosaceae,,persisting or waif,low,2,0,2021-08-24,2025-11-14
+excluded,166114,Papaver orientale,Oriental poppy,Papaveraceae,,persisting or waif,low,2,0,2023-05-26,2025-06-08
+excluded,911385,Petrosedum orientale,,Crassulaceae,exotic,persisting or waif,medium-low,2,1,2015-06-23,2022-06-03
+excluded,51754,Phormium tenax,New Zealand flax,Asphodelaceae,,planted,low,2,0,2020-06-03,2021-10-07
+excluded,117326,Picea glauca,white spruce,Pinaceae,native,planted,low,2,0,2023-12-17,2026-08-16
+excluded,135659,Platycladus orientalis,Chinese arborvitae,Cupressaceae,,planted,low,2,0,2024-06-13,2026-10-17
+excluded,319738,Polystichum setiferum,soft shield fern,Dryopteridaceae,,planted,low,2,0,2020-07-21,2024-06-07
+excluded,52599,Pontederia cordata,pickerelweed,Pontederiaceae,,persisting or waif,low,2,2,2024-07-13,2025-08-13
+excluded,204392,Primula japonica,Japanese primrose,Primulaceae,,persisting or waif,low,2,0,2024-05-09,2026-03-12
+excluded,208830,Rhododendron indicum,southern Indian azalea,Ericaceae,,planted,low,2,0,2024-04-27,2024-08-13
+excluded,410380,Rhododendron simsii,red azalea,Ericaceae,,planted,low,2,0,2020-05-28,2026-05-10
+excluded,54431,Ribes rubrum,red currant,Grossulariaceae,exotic,planted,low,2,0,2023-06-27,2023-07-02
+excluded,54429,Ribes uva-crispa,European gooseberry,Grossulariaceae,,planted,low,2,0,2020-06-20,2020-06-20
+excluded,1045161,Rosa luciae,memorial rose,Rosaceae,,planted,low,2,0,2024-09-10,2025-09-12
+excluded,116735,Rudbeckia laciniata,cutleaf coneflower,Asteraceae,exotic,planted,low,2,0,2023-06-02,2026-07-15
+excluded,58316,Salix babylonica,weeping willow,Salicaceae,,persisting or waif,low,2,0,2026-07-17,2026-07-17
+excluded,1377466,Salix × pendulina tristis,golden weeping willow,Salicaceae,,persisting or waif,low,2,2,2018-09-08,2019-07-25
+excluded,168386,Salvia microphylla,baby sage,Lamiaceae,,planted,low,2,0,2019-06-14,2026-07-17
+excluded,67710,Sansevieria trifasciata,snake plant,Asparagaceae,,planted,low,2,0,2023-08-27,2026-10-17
+excluded,1038928,Selenicereus undatus,night-blooming cereus,Cactaceae,,planted,low,2,0,2019-09-01,2020-07-14
+excluded,125789,Spiraea cantoniensis,Reeve's spirea,Rosaceae,,persisting or waif,low,2,1,2024-05-24,2025-06-07
+excluded,79312,Tagetes erecta,Mexican marigold,Asteraceae,,planted,low,2,0,2019-06-13,2022-09-19
+excluded,169872,Tradescantia pallida,purple heart,Commelinaceae,,planted,low,2,0,2024-07-08,2026-08-02
+excluded,129054,Tulipa gesneriana,garden tulip,Liliaceae,,planted,low,2,0,2020-05-01,2022-04-30
+excluded,128688,Viburnum rhytidophyllum,leatherleaf viburnum,Viburnaceae,,planted,low,2,0,2023-04-13,2025-05-30
+excluded,55739,Viola tricolor,wild pansy,Violaceae,exotic,persisting or waif,low,2,0,2024-08-25,2025-04-25
+excluded,336264,Acanthus spinosus,spiny bear's-breeches,Acanthaceae,,planted,low,1,0,2026-07-27,2026-07-27
+excluded,123638,Acer ginnala,Amur maple,Sapindaceae,,persisting or waif,low,1,1,2023-06-02,2023-06-02
+excluded,63510,Acer japonicum,downy Japanese maple,Sapindaceae,,planted,low,1,0,2021-10-07,2021-10-07
+excluded,52543,Acer saccharum,sugar maple,Sapindaceae,,planted,low,1,0,2019-10-22,2019-10-22
+excluded,833580,Achillea roseoalba,pink rose yarrow,Asteraceae,,planted,low,1,0,2023-12-17,2023-12-17
+excluded,136915,Acrostichum aureum,golden leather fern,Pteridaceae,,planted,low,1,0,2020-06-22,2020-06-22
+excluded,67717,Aeonium arboreum,tree aeonium,Crassulaceae,,planted,low,1,0,2020-12-30,2020-12-30
+excluded,478638,Aesculus × carnea,red horse-chestnut,Sapindaceae,,planted,low,1,0,2024-05-30,2024-05-30
+excluded,204923,Agave vivipara,,Asparagaceae,,planted,low,1,0,2019-07-23,2019-07-23
+excluded,75309,Agropyron cristatum,crested wheatgrass,Poaceae,exotic,planted,low,1,0,2026-07-31,2026-07-31
+excluded,126249,Akebia quinata,five-leaf akebia,Lardizabalaceae,,planted,low,1,0,2024-10-21,2024-10-21
+excluded,575102,Alkekengi officinarum,Japanese-lantern,Solanaceae,,planted,low,1,0,2023-08-27,2023-08-27
+excluded,550792,Allium giganteum,giant allium,Amaryllidaceae,,planted,low,1,0,2026-05-24,2026-05-24
+excluded,320578,Allium moly,yellow onion,Amaryllidaceae,,planted,low,1,0,2022-06-12,2022-06-12
+excluded,871320,Allium stipitatum,,Amaryllidaceae,,planted,low,1,0,2022-06-10,2022-06-10
+excluded,332455,Aloysia citrodora,lemon verbena,Verbenaceae,,planted,low,1,0,2023-09-10,2023-09-10
+excluded,75392,Amaranthus caudatus,love-lies-bleeding,Amaranthaceae,,planted,low,1,0,2026-09-27,2026-09-27
+excluded,75445,Anethum graveolens,dill,Apiaceae,exotic,planted,low,1,0,2023-06-23,2023-06-23
+excluded,48969,Antirrhinum majus,snapdragon,Plantaginaceae,,persisting or waif,low,1,0,2024-07-15,2024-07-15
+excluded,501742,Aquilegia coerulea,blue columbine,Ranunculaceae,,planted,low,1,0,2020-06-07,2020-06-07
+excluded,158549,Aralia elata,Japanese angelica tree,Araliaceae,,planted,low,1,0,2019-07-31,2019-07-31
+excluded,75507,Arctostaphylos crustacea,brittleleaf manzanita,Ericaceae,,persisting or waif,low,1,0,2020-12-04,2020-12-04
+excluded,60476,Armeria maritima,sea thrift,Plumbaginaceae,,planted,low,1,0,2024-07-25,2024-07-25
+excluded,82654,Artemisia arborescens,hedge artemisia,Asteraceae,,planted,low,1,0,2022-10-02,2022-10-02
+excluded,64616,Aurinia saxatilis,gold-dust,Brassicaceae,,planted,low,1,0,2025-05-07,2025-05-07
+excluded,83902,Baptisia australis,tall blue wild indigo,Fabaceae,,planted,low,1,0,2020-07-02,2020-07-02
+excluded,159204,Begonia cucullata,wax begonia,Begoniaceae,,planted,low,1,0,2019-07-18,2019-07-18
+excluded,148131,Berberis verruculosa,warted barberry,Berberidaceae,,planted,low,1,0,2021-12-02,2021-12-02
+excluded,54498,Beta vulgaris,beet,Amaranthaceae,,planted,low,1,0,2019-06-14,2019-06-14
+excluded,126914,Brugmansia arborea,angel's trumpet,Solanaceae,,planted,low,1,0,2020-09-25,2020-09-25
+excluded,508221,Callianthe megapotamica,trailing abutilon,Malvaceae,,planted,low,1,0,2020-07-21,2020-07-21
+excluded,371978,Callicarpa japonica,Japanese beautyberry,Lamiaceae,,planted,low,1,0,2024-10-22,2024-10-22
+excluded,53723,Calocedrus decurrens,California incense-cedar,Cupressaceae,,planted,low,1,0,2026-10-22,2026-10-22
+excluded,1524732,Campsis × tagliabueana,hybrid trumpet vine,Bignoniaceae,,planted,low,1,0,2020-08-29,2020-08-29
+excluded,337804,Carpinus japonica,Japanese hornbeam,Betulaceae,,planted,low,1,0,2023-07-12,2023-07-12
+excluded,76158,Catalpa speciosa,northern catalpa,Bignoniaceae,,planted,low,1,0,2023-07-07,2023-07-07
+excluded,136150,Cedrus libani,lebanon cedar,Pinaceae,,planted,low,1,0,2019-10-11,2019-10-11
+excluded,418734,Ceropegia woodii,rosary vine,Apocynaceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,55733,Chaerophyllum temulum,rough chervil,Apiaceae,,planted,low,1,0,2025-05-23,2025-05-23
+excluded,133369,Chamaecyparis obtusa,hinoki cypress,Cupressaceae,,planted,low,1,0,2026-06-30,2026-06-30
+excluded,123925,Chamaecyparis pisifera,sawara cypress,Cupressaceae,,planted,low,1,0,2026-05-12,2026-05-12
+excluded,283400,Chamaedorea elegans,parlour palm,Arecaceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,361348,Chasmanthe aethiopica,cobra lily,Iridaceae,,planted,low,1,0,2022-07-15,2022-07-15
+excluded,49080,Chimonanthus praecox,wintersweet,Calycanthaceae,,planted,low,1,0,2024-11-28,2024-11-28
+excluded,563978,Clematis patens,,Ranunculaceae,,planted,low,1,0,2026-06-05,2026-06-05
+excluded,62776,Clematis terniflora,autumn clematis,Ranunculaceae,,planted,low,1,0,2019-09-26,2019-09-26
+excluded,160698,Clematis viticella,Italian clematis,Ranunculaceae,,planted,low,1,0,2025-08-13,2025-08-13
+excluded,210194,Clivia miniata,natal lily,Amaryllidaceae,,planted,low,1,0,2024-08-16,2024-08-16
+excluded,64342,Coffea arabica,coffee,Rubiaceae,,planted,low,1,0,2021-09-10,2021-09-10
+excluded,513871,Colchicum speciosum,giant meadow saffron,Colchicaceae,,planted,low,1,0,2023-09-15,2023-09-15
+excluded,963468,Coleus amboinicus,Indian borage,Lamiaceae,,planted,low,1,0,2025-08-17,2025-08-17
+excluded,47325,Collinsia heterophylla,purple Chinese houses,Plantaginaceae,,planted,low,1,0,2021-04-21,2021-04-21
+excluded,128825,Coreopsis grandiflora,large-flowered tickseed,Asteraceae,,planted,low,1,0,2025-06-05,2025-06-05
+excluded,67759,Coriandrum sativum,coriander,Apiaceae,,planted,low,1,0,2023-07-08,2023-07-08
+excluded,337814,Cornus capitata,strawberry dogwood,Cornaceae,,planted,low,1,0,2024-05-16,2024-05-16
+excluded,143781,Cotinus obovatus,American smoketree,Anacardiaceae,,planted,low,1,0,2026-07-23,2026-07-23
+excluded,790747,Cotoneaster × suecicus,Swedish cotoneaster,Rosaceae,,persisting or waif,low,1,1,2023-05-30,2023-05-30
+excluded,700995,Cranfillia fluviatilis,kiwakiwa,Blechnaceae,,planted,low,1,0,2020-11-20,2020-11-20
+excluded,76465,Crassula ovata,jade plant,Crassulaceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,977901,Crocosmia masoniorum × paniculata,giant zigzag montbretia,Iridaceae,,planted,low,1,0,2021-07-19,2021-07-19
+excluded,243783,Crocosmia paniculata,zigzag montbretia,Iridaceae,,planted,low,1,0,2026-08-03,2026-08-03
+excluded,929050,Crocus neapolitanus,spring crocus,Iridaceae,,persisting or waif,low,1,0,2023-05-25,2023-05-25
+excluded,55938,Crocus speciosus,Bieberstein's crocus,Iridaceae,,persisting or waif,low,1,1,2023-10-11,2023-10-11
+excluded,122869,Cucurbita moschata,squash,Cucurbitaceae,,planted,low,1,0,2023-09-22,2023-09-22
+excluded,127861,Cunninghamia lanceolata,china-fir,Cupressaceae,,planted,low,1,0,2022-09-08,2022-09-08
+excluded,943005,Curio rowleyanus,string-of-beads,Asteraceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,82853,Cydonia oblonga,quince,Rosaceae,,planted,low,1,0,2025-07-12,2025-07-12
+excluded,161469,Cyperus papyrus,papyrus sedge,Cyperaceae,,planted,low,1,0,2025-10-11,2025-10-11
+excluded,146597,Dahlia coccinea,red dahlia,Asteraceae,,planted,low,1,0,2020-10-15,2020-10-15
+excluded,126930,Daphne odora,winter daphne,Thymelaeaceae,,planted,low,1,0,2020-07-02,2020-07-02
+excluded,161761,Deutzia scabra,deutzia,Hydrangeaceae,,planted,low,1,0,2025-09-23,2025-09-23
+excluded,84960,Dianthus carthusianorum,carthusian pink,Caryophyllaceae,,planted,low,1,0,2019-06-14,2019-06-14
+excluded,126509,Dracaena reflexa var. angustifolia,madagascar dragon-tree,Asparagaceae,,planted,low,1,0,2022-05-05,2022-05-05
+excluded,1320366,Echeveria gibbiflora × potosina,echeveria 'perle von nurnberg',Crassulaceae,,planted,low,1,0,2021-09-13,2021-09-13
+excluded,336266,Echinops bannaticus,blue globe-thistle,Asteraceae,,planted,low,1,0,2022-07-21,2022-07-21
+excluded,76762,Echinops sphaerocephalus,glandular globe-thistle,Asteraceae,exotic,planted,low,1,0,2021-09-18,2021-09-18
+excluded,76764,Echium plantagineum,purple viper's-bugloss,Boraginaceae,,planted,low,1,0,2021-10-10,2021-10-10
+excluded,133126,Edgeworthia chrysantha,Oriental paperbush,Thymelaeaceae,,planted,low,1,0,2024-10-24,2024-10-24
+excluded,162214,Elaeagnus pungens,thorny olive,Elaeagnaceae,,planted,low,1,0,2021-09-12,2021-09-12
+excluded,162697,Eryngium amethystinum,Italian eryngo,Apiaceae,,planted,low,1,0,2024-06-26,2024-06-26
+excluded,359455,Eryngium giganteum,miss willmott's ghost,Apiaceae,,planted,low,1,0,2024-07-07,2024-07-07
+excluded,191919,Eryngium variifolium,Moroccan eryngo,Apiaceae,,planted,low,1,0,2024-07-06,2024-07-06
+excluded,55892,Erysimum × cheiri,wallflower,Brassicaceae,exotic,persisting or waif,low,1,0,2024-05-31,2024-05-31
+excluded,323288,Eucalyptus gunnii,cider gum,Myrtaceae,,planted,low,1,0,2026-08-16,2026-08-16
+excluded,77114,Euphorbia lathyris,caper spurge,Euphorbiaceae,exotic,planted,low,1,0,2026-10-17,2026-10-17
+excluded,162855,Euphorbia tirucalli,fire stick,Euphorbiaceae,,planted,low,1,0,2025-08-28,2025-08-28
+excluded,504607,Euphorbia umbellata,,Euphorbiaceae,,planted,low,1,0,2026-06-15,2026-06-15
+excluded,880921,Eustoma russellianum,showy prairie gentian,Gentianaceae,,planted,low,1,0,2021-06-03,2021-06-03
+excluded,126507,Ficus elastica,rubber plant,Moraceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,201458,Ficus lyrata,fiddle-leaf fig,Moraceae,,planted,low,1,0,2019-07-01,2019-07-01
+excluded,431045,Fuchsia regia,,Onagraceae,,planted,low,1,0,2025-11-03,2025-11-03
+excluded,77183,Gaillardia aristata,great blanketflower,Asteraceae,native,planted,low,1,0,2026-07-15,2026-07-15
+excluded,153938,Gentiana septemfida,,Gentianaceae,,doubtful,low,1,0,2016-08-25,2016-08-25
+excluded,602541,Geranium wallichianum,purple-vein geranium,Geraniaceae,,planted,low,1,0,2025-08-01,2025-08-01
+excluded,464936,Geum coccineum,scarlet avens,Rosaceae,,planted,low,1,0,2025-06-02,2025-06-02
+excluded,57460,Geum triflorum,prairie smoke,Rosaceae,native,planted,low,1,0,2023-05-13,2023-05-13
+excluded,1154562,Goeppertia roseopicta,,Marantaceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,438961,Gymnocalycium mihanovichii,moon cactus,Cactaceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,51970,Hamamelis virginiana,American witch-hazel,Hamamelidaceae,,planted,low,1,0,2020-06-12,2020-06-12
+excluded,52495,Hedychium gardnerianum,kahili ginger,Zingiberaceae,,planted,low,1,0,2025-08-13,2025-08-13
+excluded,186498,Heptacodium miconioides,seven sons tree,Caprifoliaceae,,planted,low,1,0,2026-09-13,2026-09-13
+excluded,1239449,Heptapleurum arboricola,miniature umbrella tree,Araliaceae,,planted,low,1,0,2021-06-04,2021-06-04
+excluded,1628098,Hibiscus × rosa-sinensis,tricolor hibiscus,Malvaceae,,planted,low,1,0,2025-08-04,2025-08-04
+excluded,181603,Hoheria populnea,north island lacebark,Malvaceae,,planted,low,1,0,2024-11-20,2024-11-20
+excluded,411038,Hosta sieboldiana,Siebold's plantain lily,Asparagaceae,,planted,low,1,0,2026-10-13,2026-10-13
+excluded,320809,Hottonia palustris,water violet,Primulaceae,,persisting or waif,low,1,1,2023-08-27,2023-08-27
+excluded,452292,Hydrangea involucrata,,Hydrangeaceae,,planted,low,1,0,2026-04-20,2026-04-20
+excluded,410578,Hydrangea petiolaris,climbing hydrangea,Hydrangeaceae,,planted,low,1,0,2026-06-28,2026-06-28
+excluded,884816,Hydrangea serrata,mountain hydrangea,Hydrangeaceae,,planted,low,1,0,2025-07-26,2025-07-26
+excluded,739931,Hylotelephium cauticola,cliff stonecrop,Crassulaceae,,planted,low,1,0,2024-06-16,2024-06-16
+excluded,84031,Hylotelephium telephium,orpine,Crassulaceae,,planted,low,1,0,2025-10-08,2025-10-08
+excluded,133951,Inula helenium,elecampane,Asteraceae,exotic,planted,low,1,1,2024-06-16,2024-06-16
+excluded,62941,Ipomoea batatas,sweet potato,Convolvulaceae,,planted,low,1,0,2025-10-11,2025-10-11
+excluded,128728,Iris reticulata,netted iris,Iridaceae,,persisting or waif,low,1,1,2022-02-21,2022-02-21
+excluded,48726,Iris versicolor,northern blue flag,Iridaceae,,persisting or waif,low,1,0,2024-06-17,2024-06-17
+excluded,244525,Iris × hollandica,Dutch iris,Iridaceae,,planted,low,1,0,2026-05-10,2026-05-10
+excluded,164229,Jasminum mesnyi,primrose jasmine,Oleaceae,,planted,low,1,0,2020-05-28,2020-05-28
+excluded,54502,Juglans hindsii,northern California black walnut,Juglandaceae,,planted,low,1,0,2021-03-10,2021-03-10
+excluded,47573,Juniperus horizontalis,creeping juniper,Cupressaceae,native,planted,low,1,0,2024-06-13,2024-06-13
+excluded,135879,Juniperus rigida,temple juniper,Cupressaceae,,persisting or waif,low,1,0,2024-06-02,2024-06-02
+excluded,411366,Juniperus rigida conferta,shore juniper,Cupressaceae,,persisting or waif,low,1,1,2022-09-03,2022-09-03
+excluded,559775,Kirengeshoma palmata,yellow waxbells,Hydrangeaceae,,planted,low,1,0,2020-07-21,2020-07-21
+excluded,348832,Lamium orvala,balm-leaved archangel,Lamiaceae,,planted,low,1,0,2018-06-03,2018-06-03
+excluded,50333,Lantana camara,common lantana,Verbenaceae,,planted,low,1,0,2023-12-17,2023-12-17
+excluded,69849,Larix occidentalis,western larch,Pinaceae,native,planted,low,1,0,2026-04-25,2026-04-25
+excluded,141634,Leonotis nepetifolia,lion's ear,Lamiaceae,,planted,low,1,0,2023-11-18,2023-11-18
+excluded,56171,Leonurus cardiaca,common motherwort,Lamiaceae,exotic,planted,low,1,0,2024-06-27,2024-06-27
+excluded,336362,Leptinella squalida,leptinella,Asteraceae,,planted,low,1,0,2020-07-21,2020-07-21
+excluded,164664,Leucothoe fontanesiana,mountain doghobble,Ericaceae,,planted,low,1,0,2020-07-21,2020-07-21
+excluded,49524,Lilium lancifolium,tiger lily,Liliaceae,,planted,low,1,0,2025-08-04,2025-08-04
+excluded,63364,Limonium californicum,western marsh rosemary,Plumbaginaceae,,planted,low,1,0,2022-07-29,2022-07-29
+excluded,77781,Linum grandiflorum,scarlet flax,Linaceae,,persisting or waif,low,1,1,2023-09-14,2023-09-14
+excluded,245731,Lobelia pedunculata,matted pratia,Campanulaceae,,planted,low,1,0,2026-05-13,2026-05-13
+excluded,119809,Lonicera sempervirens,coral honeysuckle,Caprifoliaceae,,planted,low,1,0,2020-05-23,2020-05-23
+excluded,1186388,Lupinus × regalis,russell lupine,Fabaceae,,planted,low,1,0,2019-06-09,2019-06-09
+excluded,143787,Magnolia kobus,kobus magnolia,Magnoliaceae,,planted,low,1,0,2025-07-12,2025-07-12
+excluded,133352,Malus hupehensis,Hupeh crabapple,Rosaceae,exotic,planted,low,1,0,2024-08-27,2024-08-27
+excluded,133353,Malus toringo,toringo crabapple,Rosaceae,,planted,low,1,0,2025-05-13,2025-05-13
+excluded,450641,Malva × clementii,garden tree-mallow,Malvaceae,,planted,low,1,0,2023-06-18,2023-06-18
+excluded,48872,Mangifera indica,Indian mango,Anacardiaceae,,planted,low,1,0,2020-07-14,2020-07-14
+excluded,54605,Marrubium vulgare,white horehound,Lamiaceae,exotic,planted,low,1,0,2025-06-01,2025-06-01
+excluded,82574,Matteuccia struthiopteris,ostrich fern,Onocleaceae,native,planted,low,1,0,2016-03-25,2016-03-25
+excluded,122521,Monstera deliciosa,swiss cheese plant,Araceae,,planted,low,1,0,2020-12-17,2020-12-17
+excluded,502195,Musa basjoo,Japanese banana,Musaceae,,planted,low,1,0,2019-09-18,2019-09-18
+excluded,558384,Nematanthus gregarius,goldfish plant,Gesneriaceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,59936,Nemophila maculata,fivespot,Boraginaceae,,persisting or waif,low,1,1,2024-06-01,2024-06-01
+excluded,410913,Nepeta × faassenii,garden catmint,Lamiaceae,,planted,low,1,0,2021-10-08,2021-10-08
+excluded,441312,Nymphaea rubra,red water lily,Nymphaeaceae,,planted,low,1,0,2022-08-27,2022-08-27
+excluded,78237,Nymphoides peltata,water fringe,Menyanthaceae,exotic,planted,low,1,0,2025-07-18,2025-07-18
+excluded,57140,Olea europaea,olive,Oleaceae,,planted,low,1,0,2026-07-09,2026-07-09
+excluded,165925,Origanum majorana,sweet marjoram,Lamiaceae,,planted,low,1,0,2026-07-23,2026-07-23
+excluded,126496,Oxalis adenophylla,silver shamrock,Oxalidaceae,,planted,low,1,0,2026-05-24,2026-05-24
+excluded,291533,Oxalis tetraphylla,fourleaf pink-sorrel,Oxalidaceae,,planted,low,1,0,2020-07-21,2020-07-21
+excluded,133354,Oxydendrum arboreum,sourwood,Ericaceae,,planted,low,1,0,2026-11-05,2026-11-05
+excluded,127857,Paeonia lactiflora,Chinese peony,Paeoniaceae,,planted,low,1,0,2026-05-27,2026-05-27
+excluded,464251,Parrotia persica,Persian ironwood,Hamamelidaceae,,planted,low,1,0,2025-08-22,2025-08-22
+excluded,50278,Parthenocissus quinquefolia,Virginia creeper,Vitaceae,,persisting or waif,low,1,0,2025-10-11,2025-10-11
+excluded,51454,Passiflora caerulea,bluecrown passionflower,Passifloraceae,,planted,low,1,0,2020-06-23,2020-06-23
+excluded,166493,Peperomia obtusifolia,baby rubber plant,Piperaceae,,planted,low,1,0,2020-03-19,2020-03-19
+excluded,119136,Perilla frutescens,beefsteak plant,Lamiaceae,,planted,low,1,0,2025-09-22,2025-09-22
+excluded,62831,Persea americana,avocado,Lauraceae,,planted,low,1,0,2022-08-31,2022-08-31
+excluded,181815,Petunia integrifolia,violetflower petunia,Solanaceae,,planted,low,1,0,2026-08-23,2026-08-23
+excluded,170914,Petunia × atkinsiana,garden petunia,Solanaceae,,planted,low,1,0,2023-06-26,2023-06-26
+excluded,68884,Phlox subulata,moss phlox,Polemoniaceae,,persisting or waif,low,1,1,2024-05-09,2024-05-09
+excluded,135802,Picea orientalis,Oriental spruce,Pinaceae,,planted,low,1,0,2025-10-11,2025-10-11
+excluded,49705,Pieris floribunda,mountain andromeda,Ericaceae,,planted,low,1,0,2025-04-20,2025-04-20
+excluded,125439,Pilea peperomioides,Chinese money plant,Urticaceae,,planted,low,1,0,2022-08-17,2022-08-17
+excluded,48414,Pinus longaeva,Great Basin bristlecone pine,Pinaceae,,planted,low,1,0,2019-04-15,2019-04-15
+excluded,52383,Pinus resinosa,red pine,Pinaceae,,planted,low,1,0,2022-11-28,2022-11-28
+excluded,52391,Pinus strobus,eastern white pine,Pinaceae,,planted,low,1,0,2024-08-26,2024-08-26
+excluded,54522,Pisum sativum,common pea,Fabaceae,,planted,low,1,0,2020-07-02,2020-07-02
+excluded,141623,Platycodon grandiflorus,balloon flower,Campanulaceae,,planted,low,1,0,2020-07-14,2020-07-14
+excluded,1263850,Pleroma urvilleanum,glory bush,Melastomataceae,,planted,low,1,0,2023-10-08,2023-10-08
+excluded,61454,Polygonatum odoratum,scented Solomon's-seal,Asparagaceae,,planted,low,1,0,2020-11-29,2020-11-29
+excluded,1593175,Polystichum polyblepharon,Japanese tassel fern,Dryopteridaceae,,planted,low,1,0,2025-06-19,2025-06-19
+excluded,167309,Portulaca grandiflora,moss rose,Portulacaceae,,planted,low,1,0,2024-08-18,2024-08-18
+excluded,69936,Prunus amygdalus,almond,Rosaceae,,planted,low,1,0,2021-04-05,2021-04-05
+excluded,78755,Prunus persica,peach,Rosaceae,,persisting or waif,low,1,1,2026-08-04,2026-08-04
+excluded,1004926,Prunus × subhirtella,rosebud cherry,Rosaceae,,planted,low,1,0,2021-11-14,2021-11-14
+excluded,841645,Pteridium pinetorum,pinewood bracken,Dennstaedtiaceae,,persisting or waif,low,1,0,2020-08-01,2020-08-01
+excluded,78790,Pyracantha crenulata,Himalayan firethorn,Rosaceae,,planted,low,1,0,2026-12-07,2026-12-07
+excluded,119793,Pyrus calleryana,Callery pear,Rosaceae,,planted,low,1,0,2020-04-22,2020-04-22
+excluded,54785,Quercus palustris,pin oak,Fagaceae,,planted,low,1,0,2025-05-05,2025-05-05
+excluded,283915,Rhapis excelsa,little lady palm,Arecaceae,,planted,low,1,0,2020-12-13,2020-12-13
+excluded,51251,Rheum rhabarbarum,rhubarb,Polygonaceae,exotic,planted,low,1,0,2023-05-06,2023-05-06
+excluded,118749,Rhododendron calendulaceum,flame azalea,Ericaceae,,planted,low,1,0,2020-05-10,2020-05-10
+excluded,49486,Rhododendron catawbiense,catawba rhododendron,Ericaceae,,planted,low,1,0,2024-06-02,2024-06-02
+excluded,898448,Rhododendron diversipilosum,ledum milky way,Ericaceae,,planted,low,1,0,2020-02-21,2020-02-21
+excluded,83059,Rhododendron maximum,great rhododendron,Ericaceae,,planted,low,1,0,2019-07-18,2019-07-18
+excluded,524497,Rhododendron pseudochrysanthum,false-gold-flower rhododendron,Ericaceae,,planted,low,1,0,2024-06-02,2024-06-02
+excluded,336127,Rodgersia podophylla,Japanese rodgersia,Saxifragaceae,,planted,low,1,0,2023-05-19,2023-05-19
+excluded,125489,Rubus occidentalis,black raspberry,Rosaceae,,persisting or waif,low,1,0,2016-07-10,2016-07-10
+excluded,128694,Rudbeckia maxima,great coneflower,Asteraceae,,planted,low,1,0,2022-08-18,2022-08-18
+excluded,181862,Salix × pendulina,weeping crack willow,Salicaceae,,planted,low,1,0,2024-11-08,2024-11-08
+excluded,168442,Satureja montana,winter savory,Lamiaceae,,planted,low,1,0,2021-08-01,2021-08-01
+excluded,132437,Saxifraga paniculata,livelong saxifrage,Saxifragaceae,,planted,low,1,0,2026-05-12,2026-05-12
+excluded,51223,Schlumbergera truncata,crab cactus,Cactaceae,,planted,low,1,0,2020-07-30,2020-07-30
+excluded,129057,Sciadopitys verticillata,koyamaki,Sciadopityaceae,,planted,low,1,0,2020-09-06,2020-09-06
+excluded,68357,Scilla forbesii,Forbes' glory-of-the-snow,Asparagaceae,,persisting or waif,low,1,1,2023-04-21,2023-04-21
+excluded,334591,Sempervivum arachnoideum,cobweb houseleek,Crassulaceae,,planted,low,1,0,2020-06-26,2020-06-26
+excluded,328092,Solanum laciniatum,kangaroo-apple,Solanaceae,,planted,low,1,0,2026-05-24,2026-05-24
+excluded,62642,Solanum rostratum,buffalo-bur,Solanaceae,exotic,planted,low,1,1,2023-09-04,2023-09-04
+excluded,54265,Sorbus americana,American mountain ash,Rosaceae,,planted,low,1,0,2020-07-24,2020-07-24
+excluded,284040,Spathiphyllum wallisii,peace lily,Araceae,,planted,low,1,0,2026-08-28,2026-08-28
+excluded,84092,Spinacia oleracea,spinach,Amaranthaceae,,planted,low,1,0,2020-09-07,2020-09-07
+excluded,49143,Strelitzia reginae,common bird-of-paradise flower,Strelitziaceae,,planted,low,1,0,2019-11-21,2019-11-21
+excluded,927983,Streptocarpus ionanthus,african violet,Gesneriaceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,426720,Stromanthe thalia,,Marantaceae,,planted,low,1,0,2020-02-22,2020-02-22
+excluded,117443,Symphyotrichum novae-angliae,New England aster,Asteraceae,,planted,low,1,0,2022-10-11,2022-10-11
+excluded,143208,Syngonium podophyllum,goosefoot-plant,Araceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,777243,Tagetes patula,French marigold,Asteraceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,418653,Tetragonia tetragonoides,New Zealand spinach,Aizoaceae,,persisting or waif,low,1,1,2023-09-15,2023-09-15
+excluded,406465,Teucrium hircanicum,,Lamiaceae,,persisting or waif,low,1,1,2024-08-21,2024-08-21
+excluded,132458,Thunbergia alata,black-eyed Susan vine,Acanthaceae,,planted,low,1,0,2025-08-29,2025-08-29
+excluded,169878,Tradescantia spathacea,moses-in-the-cradle,Commelinaceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,130991,Tradescantia virginiana,Virginia spiderwort,Commelinaceae,,planted,low,1,0,2025-06-07,2025-06-07
+excluded,79461,Ulmus minor,field elm,Ulmaceae,,persisting or waif,low,1,0,2020-10-15,2020-10-15
+excluded,52740,Vaccinium corymbosum,northern highbush blueberry,Ericaceae,exotic,persisting or waif,low,1,0,2021-07-21,2021-07-21
+excluded,56312,Vaccinium vitis-idaea,lingonberry,Ericaceae,native,planted,low,1,0,2020-02-21,2020-02-21
+excluded,56160,Valeriana officinalis,common valerian,Caprifoliaceae,exotic,doubtful,low,1,0,2020-07-16,2020-07-16
+excluded,738668,Veronica brachysiphon,Hooker's hebe,Plantaginaceae,,planted,low,1,0,2025-06-15,2025-06-15
+excluded,738770,Veronica topiaria,,Plantaginaceae,,planted,low,1,0,2026-06-30,2026-06-30
+excluded,142734,Viburnum opulus var. opulus,common guelder-rose,Viburnaceae,exotic,planted,low,1,0,2021-05-20,2021-05-20
+excluded,523141,Viburnum × bodnantense,bodnant viburnum,Viburnaceae,,planted,low,1,0,2021-01-21,2021-01-21
+excluded,493742,Viburnum × carlcephalum,fragrant snowball viburnum,Viburnaceae,,planted,low,1,0,2024-05-07,2024-05-07
+excluded,126864,Viola rotundifolia,round-leaved violet,Violaceae,,persisting or waif,low,1,0,2016-07-10,2016-07-10
+excluded,1446403,Viola × williamsii,horned pansy,Violaceae,,planted,low,1,0,2019-05-28,2019-05-28
+excluded,170271,Vitex agnus-castus,lilac chaste tree,Lamiaceae,,planted,low,1,0,2020-07-18,2020-07-18
+excluded,79519,Vitis vinifera,wine grape,Vitaceae,exotic,persisting or waif,low,1,0,2024-06-13,2024-06-13
+excluded,332548,Yucca flaccida,weak-leaf yucca,Asparagaceae,,planted,low,1,0,2021-07-15,2021-07-15
+excluded,367277,Zamioculcas zamiifolia,zanzibar gem,Araceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,181901,Zinnia elegans,elegant zinnia,Asteraceae,,planted,low,1,0,2026-10-17,2026-10-17
+excluded,1515671,× Hesperotropsis leylandii,Leyland cypress,Cupressaceae,,planted,low,1,0,2021-10-03,2021-10-03
+excluded,158132,Agrostis canina,,,exotic,doubtful,low,0,0,,
+excluded,158696,Arnoseris minima,,,,persisting or waif,low,0,0,,
+excluded,70383,Balsamorhiza deltoidea,deltoid balsamroot,Asteraceae,native,doubtful,low,0,0,,
+excluded,942779,Calamagrostis arenaria,,,exotic,persisting or waif,low,0,0,,
+excluded,64315,Carex subbracteata,,Cyperaceae,exotic,doubtful,low,0,0,,
+excluded,160354,Ceratophyllum echinatum,spring hornwort,Ceratophyllaceae,native,doubtful,low,0,0,,
+excluded,153412,Corydalis scouleri,,Papaveraceae,native,doubtful,low,0,0,,
+excluded,125903,Festuca ovina,,,exotic,doubtful,low,0,0,,
+excluded,361652,Graphephorum wolfii,,,native,doubtful,low,0,0,,
+excluded,name:Hypericum dubium,Hypericum dubium,,Hypericaceae,,doubtful,low,0,0,,
+excluded,name:Koeleria cristata,Koeleria cristata,,Poaceae,,doubtful,low,0,0,,
+excluded,52405,Linaria maroccana,,,,persisting or waif,low,0,0,,
+excluded,name:Malus x domestica,Malus x domestica,,,exotic,persisting or waif,low,0,0,,
+excluded,name:Malus x_domestica,Malus x_domestica,,,,persisting or waif,low,0,0,,
+excluded,136376,Rudbeckia triloba,,,,persisting or waif,low,0,0,,
+excluded,84300,Sambucus canadensis,,,,doubtful,low,0,0,,
+excluded,431617,Sedum tetractinum,,,,persisting or waif,low,0,0,,
+excluded,50806,Uropappus lindleyi,Lindley's false silverpuffs,Asteraceae,native,doubtful,low,0,0,,
+underReview,82689,Arbutus unedo,strawberry tree,Ericaceae,,review remaining,low,42,2,2017-10-28,2026-11-08
+underReview,57418,Polygonatum multiflorum,Solomon's-seal,Asparagaceae,,review remaining,medium-low,20,12,2019-06-16,2026-06-10
+underReview,78705,Potamogeton amplifolius,broad-leaved pondweed,Potamogetonaceae,native,review remaining,medium-low,18,3,2023-06-02,2025-09-13
+underReview,127181,Pieris japonica,Japanese andromeda,Ericaceae,,review remaining,low,16,1,2019-04-21,2026-09-20
+underReview,122793,Juglans ailantifolia,Japanese walnut,Juglandaceae,exotic,review remaining,medium-high,15,7,2021-06-05,2026-09-23
+underReview,48098,Acer rubrum,red maple,Sapindaceae,exotic,review remaining,low,14,0,2020-02-14,2026-10-20
+underReview,128614,Cornus kousa,kousa dogwood,Cornaceae,,review remaining,low,12,0,2020-09-17,2026-09-27
+underReview,52468,Philadelphus coronarius,sweet mock orange,Hydrangeaceae,,review remaining,low,12,0,2020-07-05,2026-06-06
+underReview,59567,Sequoiadendron giganteum,giant sequoia,Cupressaceae,,review remaining,low,12,1,2020-02-15,2026-08-24
+underReview,57165,Danthonia californica,California oatgrass,Poaceae,native,review remaining,medium-high,11,7,2024-02-07,2026-05-09
+underReview,117437,Phlox paniculata,fall phlox,Polemoniaceae,,review remaining,medium-low,11,4,2019-08-01,2026-07-21
+underReview,337821,Deutzia crenata,,Hydrangeaceae,,review remaining,medium-low,10,4,2020-05-23,2026-06-10
+underReview,168032,Rubus canadensis,smooth blackberry,Rosaceae,,review remaining,medium-low,10,3,2019-10-05,2025-09-28
+underReview,54227,Fagus sylvatica,European beech,Fagaceae,,review remaining,low,9,0,2018-06-27,2026-07-13
+underReview,81605,Yucca filamentosa,common yucca,Asparagaceae,,review remaining,low,9,0,2022-05-15,2026-07-15
+underReview,1697136,Trautvetteria grandis,Pacific tassel-rue,Ranunculaceae,,review remaining,low,8,7,2015-06-06,2026-06-19
+underReview,117433,Euonymus alatus,winged euonymus,Celastraceae,,review remaining,low,7,1,2020-06-16,2026-05-13
+underReview,58826,Euthamia occidentalis,western goldenrod,Asteraceae,native,review remaining,medium-low,7,2,2025-08-19,2026-09-17
+underReview,1487484,Spiraea lucida,shinyleaf meadowsweet,Rosaceae,native,review remaining,low,7,0,2023-08-06,2026-09-18
+underReview,75931,Calendula officinalis,pot marigold,Asteraceae,exotic,review remaining,low,6,1,2019-10-11,2026-10-17
+underReview,1527029,Humulus neomexicanus,western hop,Cannabaceae,,review remaining,low,6,1,2018-06-08,2023-08-19
+underReview,777468,Lonicera ligustrina,boxleaf honeysuckle,Caprifoliaceae,,review remaining,low,6,1,2023-08-10,2026-08-09
+underReview,126710,Magnolia stellata,star magnolia,Magnoliaceae,,review remaining,low,6,0,2019-04-07,2026-05-02
+underReview,62652,Mentha spicata,spearmint,Lamiaceae,exotic,review remaining,low,6,0,2022-04-16,2026-04-28
+underReview,78887,Rosa woodsii,Woods' rose,Rosaceae,native,review remaining,low,6,0,2020-06-21,2025-05-27
+underReview,128909,Skimmia japonica,Japanese skimmia,Rutaceae,,review remaining,low,6,0,2023-05-06,2026-12-08
+underReview,79487,Verbena bonariensis,purpletop vervain,Verbenaceae,exotic,review remaining,low,6,0,2021-07-27,2026-07-15
+underReview,120525,Acer griseum,paperbark maple,Sapindaceae,,review remaining,low,5,0,2025-04-30,2026-09-18
+underReview,75705,Atriplex gmelinii,Gmelin's saltbush,Amaranthaceae,native,review remaining,low,5,0,2025-07-18,2026-09-22
+underReview,61048,Clarkia amoena,farewell-to-spring,Onagraceae,native,review remaining,medium-low,5,2,2020-09-05,2026-06-15
+underReview,56306,Erica carnea,spring heath,Ericaceae,,review remaining,low,5,0,2019-03-03,2025-04-12
+underReview,77791,Lithophragma parviflorum,smallflower woodland star,Saxifragaceae,native,review remaining,medium-low,5,5,2025-04-12,2026-05-04
+underReview,name:Sedum forsterianum,Sedum forsterianum,,Crassulaceae,,review remaining,medium-low,5,0,2001-06-15,2017-05-26
+underReview,170203,Viburnum plicatum,Japanese snowball,Viburnaceae,,review remaining,low,5,1,2020-05-10,2026-09-30
+underReview,119791,Acer pseudoplatanus,sycamore maple,Sapindaceae,exotic,review remaining,medium-low,4,3,2024-07-27,2025-04-25
+underReview,570676,Callianthe picta,redvein abutilon,Malvaceae,,review remaining,low,4,0,2020-07-21,2026-08-20
+underReview,124879,Cornus alba,Tatarian dogwood,Cornaceae,,review remaining,low,4,0,2020-06-16,2022-08-09
+underReview,128506,Davidia involucrata,dove tree,Nyssaceae,,review remaining,low,4,1,2021-05-09,2025-09-12
+underReview,77843,Luina hypoleuca,littleleaf silverback,Asteraceae,native,review remaining,medium-low,4,4,2023-07-05,2026-08-25
+underReview,85320,Monarda fistulosa,wild bergamot,Lamiaceae,native,review remaining,low,4,1,2021-10-08,2025-08-01
+underReview,1562069,Mutarda arvensis,charlock,Brassicaceae,exotic,review remaining,low,4,0,2022-05-08,2025-07-07
+underReview,78346,Papaver somniferum,opium poppy,Papaveraceae,exotic,review remaining,low,4,1,2019-06-28,2026-06-13
+underReview,129048,Physocarpus opulifolius,common ninebark,Rosaceae,,review remaining,low,4,0,2024-05-31,2025-06-03
+underReview,48461,Pinus ponderosa,,Pinaceae,native,review remaining,low,4,1,2018-09-08,2023-05-20
+underReview,63735,Prunus domestica,plum,Rosaceae,exotic,review remaining,low,4,1,2021-08-07,2026-03-22
+underReview,129061,Rubus rolfei,creeping Taiwan bramble,Rosaceae,,review remaining,low,4,3,2022-02-21,2025-10-17
+underReview,60350,Artemisia absinthium,absinthe wormwood,Asteraceae,exotic,review remaining,low,3,0,2018-09-17,2022-08-16
+underReview,75589,Artemisia michauxiana,lemon sagewort,Asteraceae,native,review remaining,low,3,0,2026-08-05,2026-08-05
+underReview,156224,Asplenium scolopendrium ssp. scolopendrium,European hart's-tongue fern,Aspleniaceae,,review remaining,low,3,2,2020-02-20,2025-04-20
+underReview,133397,Buxus sempervirens,common box,Buxaceae,,review remaining,low,3,1,2019-02-17,2024-11-03
+underReview,75991,Campanula scouleri,Scouler's harebell,Campanulaceae,native,review remaining,low,3,0,2022-06-12,2026-08-05
+underReview,75997,Cannabis sativa,cannabis,Cannabaceae,,review remaining,low,3,1,2018-08-25,2025-06-16
+underReview,1490928,Doellingeria engelmannii,Engelmann's aster,Asteraceae,native,review remaining,medium-low,3,2,2016-08-12,2025-08-10
+underReview,129000,Elymus canadensis,Canada wild rye,Poaceae,native,review remaining,medium-low,3,1,2024-08-02,2026-07-31
+underReview,162821,Euphorbia esula,leafy spurge,Euphorbiaceae,,review remaining,low,3,0,2020-04-24,2024-05-29
+underReview,77128,Fallopia baldschuanica,Bukhara fleeceflower,Polygonaceae,,review remaining,low,3,0,2021-07-26,2025-08-28
+underReview,163112,Fuchsia magellanica,hardy fuchsia,Onagraceae,exotic,review remaining,low,3,0,2021-10-07,2026-09-15
+underReview,77836,Lonicera tatarica,Tatarian honeysuckle,Caprifoliaceae,exotic,review remaining,medium-low,3,1,2020-09-12,2025-05-10
+underReview,56971,Madia exigua,small tarweed,Asteraceae,native,review remaining,low,3,0,2024-04-26,2024-05-25
+underReview,166162,Parthenocissus tricuspidata,Japanese creeper,Vitaceae,,review remaining,low,3,0,2020-04-26,2024-10-13
+underReview,55884,Rosa canina,dog-rose,Rosaceae,exotic,review remaining,low,3,0,2023-09-02,2025-05-31
+underReview,79147,Soleirolia soleirolii,baby's tears,Urticaceae,,review remaining,medium-low,3,0,2015-05-30,2020-07-16
+underReview,169252,Spiraea prunifolia,bridal-wreath,Rosaceae,,review remaining,low,3,0,2020-05-04,2026-05-04
+underReview,146898,Artemisia frigida,fringed sagebrush,Asteraceae,native,review remaining,low,2,0,2026-09-23,2026-09-23
+underReview,75597,Artemisia suksdorfii,coastal mugwort,Asteraceae,native,review remaining,low,2,0,2022-09-03,2025-04-25
+underReview,64017,Arundo donax,giant reed,Poaceae,,review remaining,low,2,2,2024-12-02,2025-01-11
+underReview,name:Aster foliaceus,Aster foliaceus,,Asteraceae,,review remaining,medium-low,2,0,1951-08-04,1951-08-29
+underReview,75850,Botrychium pinnatum,northwestern moonwort,Ophioglossaceae,native,review remaining,medium-low,2,1,2026-08-29,2026-08-30
+underReview,336005,Campanula poscharskyana,trailing bellflower,Campanulaceae,,review remaining,low,2,1,2024-07-01,2026-05-31
+underReview,76069,Carex leptalea,bristle-stalked sedge,Cyperaceae,native,review remaining,low,2,0,2022-06-26,2026-06-10
+underReview,146931,Castilleja rupicola,cliff paintbrush,Orobanchaceae,native,review remaining,medium-low,2,1,2026-06-21,2026-08-04
+underReview,50859,Catalpa bignonioides,southern catalpa,Bignoniaceae,,review remaining,low,2,0,2025-07-14,2025-08-04
+underReview,559683,Cleome houtteana,spider flower,Cleomaceae,,review remaining,low,2,0,2022-09-17,2026-08-11
+underReview,131586,Colchicum autumnale,autumn crocus,Colchicaceae,,review remaining,low,2,2,2026-09-15,2026-09-30
+underReview,54428,Crataegus laevigata,midland hawthorn,Rosaceae,,review remaining,low,2,0,2024-05-21,2026-05-16
+underReview,name:Epilobium alpinum,Epilobium alpinum,,Onagraceae,,review remaining,medium-low,2,0,1961,1967-06-24
+underReview,76830,Epilobium glaberrimum,glaucous willowherb,Onagraceae,native,review remaining,low,2,0,2025-08-10,2026-08-05
+underReview,77045,Eriophorum gracile,slender cotton-grass,Cyperaceae,native,review remaining,medium-low,2,1,2021-07-10,2026-06-10
+underReview,77058,Eruca vesicaria,rocketsalad,Brassicaceae,exotic,review remaining,low,2,0,2020-09-07,2025-06-05
+underReview,163058,Forsythia suspensa,golden-bell,Oleaceae,,review remaining,low,2,0,2025-04-25,2026-04-04
+underReview,77300,Gratiola ebracteata,bractless hedge-hyssop,Plantaginaceae,native,review remaining,medium-low,2,2,2025-05-22,2025-05-28
+underReview,77310,Gunnera tinctoria,Chilean rhubarb,Gunneraceae,exotic,review remaining,medium-low,2,1,2024-08-31,2026-08-08
+underReview,163787,Hieracium laevigatum,,Asteraceae,exotic,review remaining,medium-high,2,0,2020-07-11,2020-07-11
+underReview,157642,Houttuynia cordata,chameleon plant,Saururaceae,,review remaining,low,2,1,2017-08-29,2026-06-02
+underReview,128684,Hydrocotyle sibthorpioides,,Araliaceae,,review remaining,medium-low,2,0,2015-05-30,2015-05-30
+underReview,77485,Iberis umbellata,globe candytuft,Brassicaceae,exotic,review remaining,low,2,0,2026-07-15,2026-08-05
+underReview,59432,Levisticum officinale,lovage,Apiaceae,,review remaining,low,2,0,2022-06-30,2025-04-25
+underReview,57184,Leymus triticoides,creeping wild rye,Poaceae,,review remaining,low,2,0,2025-05-29,2026-05-07
+underReview,138900,Lupinus nootkatensis,Nootka lupine,Fabaceae,native,review remaining,low,2,0,2019-08-24,2024-07-25
+underReview,83074,Magnolia grandiflora,southern magnolia,Magnoliaceae,,review remaining,low,2,0,2019-07-28,2021-08-13
+underReview,181525,Mentha × piperita,peppermint,Lamiaceae,exotic,review remaining,low,2,0,2019-06-04,2022-06-25
+underReview,165660,Nassella tenuissima,Mexican feathergrass,Poaceae,,review remaining,medium-low,2,0,2020-04-12,2023-12-17
+underReview,62313,Nigella damascena,love-in-a-mist,Ranunculaceae,,review remaining,low,2,0,2020-06-14,2024-08-10
+underReview,269941,Ophiopogon planiscapus,black mondo grass,Asparagaceae,,review remaining,low,2,0,2021-06-12,2026-07-27
+underReview,166318,Penstemon albertinus,,Plantaginaceae,native,review remaining,medium-high,2,0,1923-07-15,1923-07-15
+underReview,166740,Photinia serratifolia,Chinese photinia,Rosaceae,,review remaining,low,2,0,2024-03-22,2024-04-22
+underReview,58763,Polystichum imbricans,narrowleaf sword fern,Dryopteridaceae,native,review remaining,medium-low,2,2,2024-06-09,2025-01-27
+underReview,68763,Prunus cerasus,sour cherry,Rosaceae,,review remaining,low,2,0,2020-06-22,2023-08-06
+underReview,143793,Prunus padus,bird cherry,Rosaceae,exotic,review remaining,low,2,0,2022-05-02,2022-07-22
+underReview,53089,Pseudognaphalium stramineum,cottonbatting plant,Asteraceae,native,review remaining,medium-low,2,1,2022-05-01,2024-08-25
+underReview,78903,Rumex fueginus,golden dock,Polygonaceae,native,review remaining,medium-low,2,1,2015-07-19,2020-08-30
+underReview,128880,Saxifraga oppositifolia,purple saxifrage,Saxifragaceae,native,review remaining,medium-low,2,1,2026-08-05,2026-08-05
+underReview,79040,Selaginella scopulorum,Rocky Mountain spikemoss,Selaginellaceae,native,review remaining,medium-high,2,1,1962-11,2026-08-31
+underReview,51779,Sempervivum tectorum,houseleek,Crassulaceae,,review remaining,low,2,0,2020-07-10,2026-07-07
+underReview,58780,Silene antirrhina,sleepy catchfly,Caryophyllaceae,native,review remaining,medium-low,2,1,2004,2024-07-16
+underReview,171129,Spiraea × pyramidata,,Rosaceae,native,review remaining,medium-high,2,0,1961-07-03,1980-06-15
+underReview,name:Vaccinium alaskaense × membranaceum,Vaccinium alaskaense × membranaceum,,,,review remaining,medium-low,2,0,1960-08-24,1960-08-24
+underReview,55752,Valerianella locusta,common cornsalad,Caprifoliaceae,exotic,review remaining,medium-low,2,2,2025-05-10,2025-05-10
+underReview,1626108,Achillea borealis,boreal yarrow,Asteraceae,native,review remaining,low,1,0,2026-07-28,2026-07-28
+underReview,75363,Allium sativum,garlic,Amaryllidaceae,exotic,review remaining,low,1,0,2026-07-01,2026-07-01
+underReview,52328,Amaranthus cruentus,red amaranth,Amaranthaceae,exotic,review remaining,low,1,0,2023-08-11,2023-08-11
+underReview,75446,Angelica arguta,Lyall's angelica,Apiaceae,native,review remaining,low,1,0,2026-05-07,2026-05-07
+underReview,158434,Anthriscus cerefolium,,Apiaceae,exotic,review remaining,low,1,0,2017-05-14,2017-05-14
+underReview,425083,Anticlea occidentalis,bronze-bells,Melanthiaceae,native,review remaining,low,1,0,2026-04-25,2026-04-25
+underReview,119826,Arabidopsis lyrata,lyreleaf rockcress,Brassicaceae,native,review remaining,low,1,0,2025-07-26,2025-07-26
+underReview,48935,Arceuthobium americanum,lodgepole pine dwarf-mistletoe,Santalaceae,native,review remaining,low,1,0,2025-08-11,2025-08-11
+underReview,75553,Arenaria serpyllifolia,thyme-leaved sandwort,Caryophyllaceae,exotic,review remaining,low,1,1,2022-05-08,2022-05-08
+underReview,name:Arnica diversifolia,Arnica diversifolia,,Asteraceae,native,review remaining,low,1,0,1938-08-08,1938-08-08
+underReview,71127,Artemisia ludoviciana,silver wormwood,Asteraceae,native,review remaining,low,1,0,2026-07-15,2026-07-15
+underReview,336344,Artemisia verlotiorum,Chinese mugwort,Asteraceae,,review remaining,low,1,1,2026-10-14,2026-10-14
+underReview,1115464,Athyrium cyclosorum,western lady fern,Athyriaceae,,review remaining,low,1,0,2026-05-03,2026-05-03
+underReview,1701229,Atriplex gmelinii var. gmelinii,,Amaranthaceae,,review remaining,low,1,0,2026-08-04,2026-08-04
+underReview,857208,Berberis japonica,Japanese mahonia,Berberidaceae,,review remaining,low,1,0,2026-06-27,2026-06-27
+underReview,75797,Boechera lemmonii,Lemmon's rockcress,Brassicaceae,native,review remaining,low,1,0,2023-06-28,2023-06-28
+underReview,75845,Botrychium crenulatum,,Ophioglossaceae,native,review remaining,low,1,0,1917-08-08,1917-08-08
+underReview,204260,Calamagrostis epigejos,bushgrass,Poaceae,exotic,review remaining,low,1,0,2020-10-12,2020-10-12
+underReview,75929,Calamagrostis purpurascens,,Poaceae,native,review remaining,low,1,0,1941-08-07,1941-08-07
+underReview,159684,Callistephus chinensis,Chinese aster,Asteraceae,,review remaining,low,1,0,2025-09-20,2025-09-20
+underReview,52542,Calochortus leichtlinii,,Liliaceae,,review remaining,low,1,0,1978-08-08,1978-08-08
+underReview,336201,Campanula lactiflora,milky bellflower,Campanulaceae,exotic,review remaining,low,1,0,2022-07-22,2022-07-22
+underReview,48588,Campanula trachelium,nettle-leaved bellflower,Campanulaceae,,review remaining,low,1,0,2021-06-27,2021-06-27
+underReview,159833,Cardamine corymbosa,New Zealand bittercress,Brassicaceae,exotic,review remaining,low,1,0,2015-05-30,2015-05-30
+underReview,76045,Carex hassei,Hasse's sedge,Cyperaceae,native,review remaining,low,1,0,2024-07-26,2024-07-26
+underReview,159973,Carex hirta,,Cyperaceae,exotic,review remaining,low,1,0,,
+underReview,520225,Carex micropoda,anderson sedge,Cyperaceae,native,review remaining,low,1,0,2025-08-23,2025-08-23
+underReview,924157,Carex myosuroides,mouse-tail bog sedge,Cyperaceae,native,review remaining,low,1,0,2026-07-20,2026-07-20
+underReview,160042,Carex obtusata,blunt sedge,Cyperaceae,native,review remaining,low,1,0,2026-08-03,2026-08-03
+underReview,76095,Carex praticola,northern meadow sedge,Cyperaceae,native,review remaining,low,1,0,1969-09-03,1969-09-03
+underReview,152956,Carex rostrata,beaked sedge,Cyperaceae,native,review remaining,low,1,0,2020-05-18,2020-05-18
+underReview,76124,Carex utriculata,Northwest Territory sedge,Cyperaceae,native,review remaining,low,1,0,2026-08-10,2026-08-10
+underReview,56236,Centaurium erythraea,common centaury,Gentianaceae,exotic,review remaining,low,1,0,2026-10-11,2026-10-11
+underReview,61236,Chaenomeles japonica,Japanese quince,Rosaceae,,review remaining,low,1,0,2026-05-10,2026-05-10
+underReview,62396,Chaenorhinum minus,dwarf snapdragon,Plantaginaceae,exotic,review remaining,low,1,0,2026-08-10,2026-08-10
+underReview,784685,Chenopodium betaceum,striped goosefoot,Amaranthaceae,exotic,review remaining,low,1,0,2026-09-18,2026-09-18
+underReview,208769,Chenopodium giganteum,tree spinach,Amaranthaceae,,review remaining,low,1,0,2026-05-10,2026-05-10
+underReview,48865,Cocos nucifera,coconut palm,Arecaceae,,review remaining,low,1,1,2026-12-14,2026-12-14
+underReview,61871,Collomia grandiflora,grand collomia,Polemoniaceae,native,review remaining,low,1,1,2025-06-23,2025-06-23
+underReview,name:Cotoneaster conspicuus,Cotoneaster conspicuus,,Rosaceae,,review remaining,low,1,0,2006-06-14,2006-06-14
+underReview,name:Cotoneaster perpusillus,Cotoneaster perpusillus,,Rosaceae,,review remaining,low,1,0,2008-06-23,2008-06-23
+underReview,58883,Crassula tillaea,mossy stonecrop,Crassulaceae,exotic,review remaining,low,1,0,2022-04-16,2022-04-16
+underReview,55859,Cyclamen coum,eastern sowbread,Primulaceae,,review remaining,low,1,1,2020-02-23,2020-02-23
+underReview,63696,Dicentra eximia,fringed bleeding heart,Papaveraceae,,review remaining,low,1,0,2020-05-01,2020-05-01
+underReview,123177,Dicranum fuscescens,,Dicranaceae,native,review remaining,low,1,0,,
+underReview,583774,Dierama igneum,fairy bell,Iridaceae,,review remaining,low,1,0,2026-07-03,2026-07-03
+underReview,76658,Digitaria ischaemum,smooth crabgrass,Poaceae,exotic,review remaining,low,1,0,2023-09-24,2023-09-24
+underReview,52671,Dryopteris arguta,coastal woodfern,Dryopteridaceae,native,review remaining,low,1,0,2024-07-12,2024-07-12
+underReview,name:Dryopteris austriaca,Dryopteris austriaca,,Dryopteridaceae,,review remaining,low,1,0,1965-07-14,1965-07-14
+underReview,76793,Elodea canadensis,Canadian waterweed,Hydrocharitaceae,native,review remaining,low,1,0,2026-03-23,2026-03-23
+underReview,name:Elymus alaskanus subsp. latiglumis,Elymus alaskanus subsp. latiglumis,,Poaceae,native,review remaining,low,1,0,,
+underReview,774063,Elymus tsukushiensis,wheatgrass,Poaceae,,review remaining,low,1,0,2026-08-04,2026-08-04
+underReview,162364,Epilobium montanum,,Onagraceae,exotic,review remaining,low,1,1,2024-06-14,2024-06-14
+underReview,63870,Equisetum laevigatum,smooth horsetail,Equisetaceae,native,review remaining,low,1,0,2026-09-17,2026-09-17
+underReview,76846,Equisetum palustre,,Equisetaceae,native,review remaining,low,1,0,1986-07-22,1986-07-22
+underReview,118537,Equisetum sylvaticum,,Equisetaceae,native,review remaining,low,1,0,2021-07-01,2021-07-01
+underReview,76942,Erigeron strigosus,,Asteraceae,native,review remaining,low,1,1,2024-08-11,2024-08-11
+underReview,771876,Erythranthe grandis,magnificent seep monkeyflower,Phrymaceae,,review remaining,low,1,0,2025-04-25,2025-04-25
+underReview,57662,Euphorbia amygdaloides,wood spurge,Euphorbiaceae,,review remaining,low,1,0,2020-05-17,2020-05-17
+underReview,464595,Euphorbia griffithii,fireglow spurge,Euphorbiaceae,,review remaining,low,1,0,2026-07-15,2026-07-15
+underReview,name:Fagus sylvatica var. atro-punicea,Fagus sylvatica var. atro-punicea,,Fagaceae,,review remaining,low,1,0,1978-08-15,1978-08-15
+underReview,77129,Fallopia convolvulus,black-bindweed,Polygonaceae,exotic,review remaining,low,1,1,2026-08-07,2026-08-07
+underReview,452363,Forsythia koreana,Korean goldenbell tree,Oleaceae,,review remaining,low,1,0,2025-04-14,2025-04-14
+underReview,57511,Galanthus woronowii,green snowdrop,Amaryllidaceae,,review remaining,low,1,0,2026-03-22,2026-03-22
+underReview,48178,Galinsoga parviflora,gallant soldier,Asteraceae,exotic,review remaining,low,1,1,2026-11-01,2026-11-01
+underReview,77206,Galium mollugo,white bedstraw,Rubiaceae,exotic,review remaining,low,1,0,2026-04-18,2026-04-18
+underReview,163184,Galium palustre,common marsh-bedstraw,Rubiaceae,native,review remaining,low,1,0,2022-06-26,2022-06-26
+underReview,208784,Galium spurium,false cleavers,Rubiaceae,exotic,review remaining,low,1,0,2026-03-25,2026-03-25
+underReview,84328,Galium verum,lady's bedstraw,Rubiaceae,exotic,review remaining,low,1,0,2019-06-16,2019-06-16
+underReview,77259,Geranium pyrenaicum,hedgerow crane's-bill,Geraniaceae,exotic,review remaining,low,1,0,2022-05-08,2022-05-08
+underReview,77265,Geum aleppicum,yellow avens,Rosaceae,native,review remaining,low,1,1,2024-06-19,2024-06-19
+underReview,50832,Gilia tricolor,bird's-eye gilia,Polemoniaceae,,review remaining,low,1,0,2025-06-22,2025-06-22
+underReview,366187,Gladiolus murielae,abyssinian gladiolus,Iridaceae,,review remaining,low,1,1,2026-09-26,2026-09-26
+underReview,77291,Glyceria grandis,American manna grass,Poaceae,native,review remaining,low,1,0,2020-07-18,2020-07-18
+underReview,57980,Gnaphalium palustre,western marsh cudweed,Asteraceae,native,review remaining,low,1,0,2022-09-03,2022-09-03
+underReview,name:Gnaphalium purpureum var. purpureum,Gnaphalium purpureum var. purpureum,,,native,review remaining,low,1,0,2004,2004
+underReview,82271,Gunnera manicata,giant rhubarb,Gunneraceae,,review remaining,low,1,0,2026-08-24,2026-08-24
+underReview,name:Habenaria dilatata var. leucostachys,Habenaria dilatata var. leucostachys,,,,review remaining,low,1,0,1938-08-12,1938-08-12
+underReview,name:Habenaria unalascensis,Habenaria unalascensis,,Orchidaceae,,review remaining,low,1,0,1947-07-28,1947-07-28
+underReview,359903,Hakonechloa macra,Japanese forest grass,Poaceae,,review remaining,low,1,0,2026-05-23,2026-05-23
+underReview,name:Heuchera cylindrica var. septentrionalis,Heuchera cylindrica var. septentrionalis,,Saxifragaceae,,review remaining,low,1,0,1923-07-15,1923-07-15
+underReview,144224,Huperzia haleakalae,,Lycopodiaceae,native,review remaining,low,1,0,1914-07-28,1914-07-28
+underReview,912411,Jacobaea × albescens,common × silver ragwort,Asteraceae,,review remaining,low,1,0,2025-09-07,2025-09-07
+underReview,204335,Juncus conglomeratus,,Juncaceae,exotic,review remaining,low,1,0,2007-11-13,2007-11-13
+underReview,77574,Juncus hesperius,lamp rush,Juncaceae,native,review remaining,low,1,0,2026-03-14,2026-03-14
+underReview,61826,Juncus occidentalis,western rush,Juncaceae,native,review remaining,low,1,0,2026-08-10,2026-08-10
+underReview,name:Kiaeria blyttii,Kiaeria blyttii,,Dicranaceae,native,review remaining,low,1,0,,
+underReview,name:Kiaeria starkei,Kiaeria starkei,,Dicranaceae,native,review remaining,low,1,0,,
+underReview,429696,Knautia macedonica,macedonian scabious,Caprifoliaceae,,review remaining,low,1,0,2025-09-10,2025-09-10
+underReview,58320,Koelreuteria paniculata,golden rain tree,Sapindaceae,,review remaining,low,1,0,2026-07-10,2026-07-10
+underReview,768203,Koenigia polystachya,Himalayan knotweed,Polygonaceae,exotic,review remaining,low,1,0,2024-10-24,2024-10-24
+underReview,53108,Lactuca virosa,bitter lettuce,Asteraceae,,review remaining,low,1,0,2025-07-30,2025-07-30
+underReview,403427,Leucanthemum ircutianum,,Asteraceae,,review remaining,low,1,1,2026-06-07,2026-06-07
+underReview,77741,Ligustrum ovalifolium,garden privet,Oleaceae,,review remaining,low,1,0,2026-07-10,2026-07-10
+underReview,223665,Lilium bulbiferum,fire lily,Liliaceae,,review remaining,low,1,0,2019-07-13,2019-07-13
+underReview,181602,Limnanthes macounii,Macoun's meadowfoam,Limnanthaceae,native,review remaining,low,1,0,2021-03-16,2021-03-16
+underReview,1691847,Linaria × versicolor,,Plantaginaceae,,review remaining,low,1,1,2024-08-15,2024-08-15
+underReview,866252,Lolium pratense,meadow fescue,Poaceae,exotic,review remaining,low,1,0,2026-07-12,2026-07-12
+underReview,1199528,Lolium × boucheanum,hybrid ryegrass,Poaceae,,review remaining,low,1,1,2025-10-06,2025-10-06
+underReview,77805,Lomatium dissectum,fernleaf biscuitroot,Apiaceae,native,review remaining,low,1,0,2010-02-24,2010-02-24
+underReview,603382,Lonicera acuminata,,Caprifoliaceae,exotic,review remaining,low,1,0,2018-02-12,2018-02-12
+underReview,77835,Lonicera japonica,Japanese honeysuckle,Caprifoliaceae,,review remaining,low,1,1,2026-06-02,2026-06-02
+underReview,77838,Lotus tenuis,narrow-leaf bird's-foot trefoil,Fabaceae,exotic,review remaining,low,1,0,2025-08-03,2025-08-03
+underReview,55795,Luzula campestris,,Juncaceae,exotic,review remaining,low,1,0,2023-05-17,2023-05-17
+underReview,82390,Lycopodium lagopus,Arctic stag's-horn clubmoss,Lycopodiaceae,native,review remaining,low,1,0,2025-07-20,2025-07-20
+underReview,165054,Macleaya cordata,plume poppy,Papaveraceae,,review remaining,low,1,1,2026-09-17,2026-09-17
+underReview,61223,Malus sylvestris,European wild apple,Rosaceae,,review remaining,low,1,0,2025-04-20,2025-04-20
+underReview,467568,Micromeria graeca ssp. fruticulosa,,Lamiaceae,,review remaining,low,1,0,2020-04-12,2020-04-12
+underReview,63920,Myosotis verna,early forget-me-not,Boraginaceae,,review remaining,low,1,0,2026-04-25,2026-04-25
+underReview,name:Nuphar lutea subsp. polysepala,Nuphar lutea subsp. polysepala,,Nymphaeaceae,,review remaining,low,1,0,,
+underReview,51813,Oenothera elata,tall evening primrose,Onagraceae,,review remaining,low,1,0,2025-07-22,2025-07-22
+underReview,78251,Oenothera villosa,hairy evening primrose,Onagraceae,,review remaining,low,1,0,2021-08-04,2021-08-04
+underReview,84772,Oxalis dillenii,slender yellow woodsorrel,Oxalidaceae,exotic,review remaining,low,1,0,2026-08-13,2026-08-13
+underReview,59780,Pedicularis groenlandica,,Orobanchaceae,native,review remaining,low,1,0,1961,1961
+underReview,48986,Pedicularis ornithorhynchos,ducksbill lousewort,Orobanchaceae,native,review remaining,low,1,0,2026-09-20,2026-09-20
+underReview,name:Penstemon menziesii,Penstemon menziesii,,,,review remaining,low,1,0,1961,1961
+underReview,914942,Persicaria filiformis,Asian jumpseed,Polygonaceae,,review remaining,low,1,1,2025-07-23,2025-07-23
+underReview,78455,Persicaria pensylvanica,pinkweed,Polygonaceae,exotic,review remaining,low,1,0,2022-09-07,2022-09-07
+underReview,155484,Phytolacca acinosa,Indian pokeweed,Phytolaccaceae,,review remaining,low,1,1,2021-05-29,2021-05-29
+underReview,569962,Pilosella flagellaris,spreading mouse-ear-hawkweed,Asteraceae,exotic,review remaining,low,1,1,2025-08-03,2025-08-03
+underReview,402509,Pilosella officinarum,mouse-eared hawkweed,Asteraceae,exotic,review remaining,low,1,0,2026-09-15,2026-09-15
+underReview,166953,Plagiobothrys scouleri,Scouler's popcornflower,Boraginaceae,native,review remaining,low,1,0,2025-07-05,2025-07-05
+underReview,181829,Platanthera × estesii,,Orchidaceae,,review remaining,low,1,1,2009-07-06,2009-07-06
+underReview,78657,Poa trivialis,rough meadow-grass,Poaceae,exotic,review remaining,low,1,0,2025-06-08,2025-06-08
+underReview,53179,Polygonum arenastrum,oval leaf knotweed,Polygonaceae,exotic,review remaining,low,1,0,2024-10-22,2024-10-22
+underReview,80164,Polystichum imbricans ssp. imbricans,narrowleaf sword fern,Dryopteridaceae,native,review remaining,low,1,1,2025-01-20,2025-01-20
+underReview,167282,Polystichum setigerum,Alaska holly fern,Dryopteridaceae,native,review remaining,low,1,0,1979-12-02,1979-12-02
+underReview,name:Potentilla anserina ssp. anserina,Potentilla anserina ssp. anserina,,Rosaceae,native,review remaining,low,1,0,,
+underReview,498114,Primula jeffreyi,Sierra shooting star,Primulaceae,native,review remaining,low,1,0,2026-05-02,2026-05-02
+underReview,name:Pseudognaphalium canescens subsp. thermale,Pseudognaphalium canescens subsp. thermale,,Asteraceae,,review remaining,low,1,0,,
+underReview,68057,Ranunculus occidentalis,western buttercup,Ranunculaceae,native,review remaining,low,1,0,2025-05-26,2025-05-26
+underReview,78847,Rhododendron columbianum,western Labrador tea,Ericaceae,native,review remaining,low,1,0,2026-05-02,2026-05-02
+underReview,490902,Rhododendron tomentosum ssp. decumbens,,Ericaceae,native,review remaining,low,1,0,,
+underReview,132527,Rosa acicularis,prickly wild rose,Rosaceae,native,review remaining,low,1,0,2022-09-24,2022-09-24
+underReview,168250,Rumex sanguineus,wood dock,Polygonaceae,exotic,review remaining,low,1,0,2026-08-09,2026-08-09
+underReview,69816,Sagittaria platyphylla,delta arrowhead,Alismataceae,,review remaining,low,1,0,2026-08-06,2026-08-06
+underReview,1190992,Salix babylonica f. tortuosa,curly willow,Salicaceae,,review remaining,low,1,1,2024-06-15,2024-06-15
+underReview,name:Salix bella,Salix bella,,,,review remaining,low,1,0,1961,1961
+underReview,324812,Salix lanata,,Salicaceae,,review remaining,low,1,0,2024-08-28,2024-08-28
+underReview,78952,Salix prolixa,Mackenzie willow,Salicaceae,native,review remaining,low,1,0,2017-05-15,2017-05-15
+underReview,name:Salix subcoerulea,Salix subcoerulea,,,,review remaining,low,1,0,1961,1961
+underReview,53778,Santolina chamaecyparissus,lavender-cotton,Asteraceae,,review remaining,low,1,0,2026-06-09,2026-06-09
+underReview,name:Saxifraga arguta,Saxifraga arguta,,,,review remaining,low,1,0,1961,1961
+underReview,name:Schoenoplectus maritimus,Schoenoplectus maritimus,,Cyperaceae,,review remaining,low,1,0,,
+underReview,168640,Scirpus atrocinctus,black-girdle bulrush,Cyperaceae,native,review remaining,low,1,1,2025-05-30,2025-05-30
+underReview,909393,Sempervivum globiferum,rolling hen-and-chicks,Crassulaceae,,review remaining,low,1,0,2024-08-25,2024-08-25
+underReview,594258,Senecio hastatus,spear ragwort,Asteraceae,,review remaining,low,1,0,2026-02-10,2026-02-10
+underReview,name:Senecio subnudus,Senecio subnudus,,,,review remaining,low,1,0,1961,1961
+underReview,52586,Silybum marianum,milk thistle,Asteraceae,exotic,review remaining,low,1,1,2024-12-22,2024-12-22
+underReview,169152,Sparganium fluctuans,,Typhaceae,native,review remaining,low,1,0,1938-08-16,1938-08-16
+underReview,245578,Symphytum grandiflorum,creeping comfrey,Boraginaceae,,review remaining,low,1,0,2026-04-22,2026-04-22
+underReview,56015,Tamarix ramosissima,saltcedar,Tamaricaceae,exotic,review remaining,low,1,0,2021-05-23,2021-05-23
+underReview,747344,Taraxacum pseudoretroflexum,spur-lobed dandelion,Asteraceae,,review remaining,low,1,0,2025-07-02,2025-07-02
+underReview,79343,Thalictrum occidentale,western meadow-rue,Ranunculaceae,native,review remaining,low,1,0,2024-07-21,2024-07-21
+underReview,79385,Tragopogon pratensis,meadow salsify,Asteraceae,exotic,review remaining,low,1,1,2025-05-10,2025-05-10
+underReview,name:Trientalis europaea subsp. arctica,Trientalis europaea subsp. arctica,,Primulaceae,,review remaining,low,1,0,,
+underReview,58911,Trifolium microcephalum,small-headed clover,Fabaceae,native,review remaining,low,1,0,1983-05-20,1983-05-20
+underReview,1107658,Triticum turgidum ssp. durum,durum wheat,Poaceae,,review remaining,low,1,1,2026-07-17,2026-07-17
+underReview,79463,Ulmus pumila,Siberian elm,Ulmaceae,exotic,review remaining,low,1,0,2026-08-21,2026-08-21
+underReview,170079,Urtica chamaedryoides,heartleaf nettle,Urticaceae,,review remaining,low,1,0,2018-06-12,2018-06-12
+underReview,371658,Verbascum chaixii,,Scrophulariaceae,,review remaining,low,1,0,2020-07-11,2020-07-11
+underReview,62339,Verbascum densiflorum,,Scrophulariaceae,exotic,review remaining,low,1,0,2020-07-11,2020-07-11
+underReview,859269,Veronica umbrosa,creeping speedwell,Plantaginaceae,,review remaining,low,1,0,2025-05-10,2025-05-10
+underReview,1019998,× Comagaria rosea,,Rosaceae,,review remaining,low,1,1,2024-05-09,2024-05-09
+underReview,name:× triticosecale,× triticosecale,triticale,Poaceae,,review remaining,low,1,0,2024-07-02,2024-07-02
+underReview,84512,Scirpus sylvaticus,,,,review remaining,low,0,0,,

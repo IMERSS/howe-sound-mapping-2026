@@ -7,21 +7,17 @@
 config <- c(yaml::read_yaml("bioreportr.yaml")$data, yaml::read_yaml("bioreportr-prep.yaml")$data)
 
 project <- list(
-  # The settings of scripts/prepare_ultimate_list.R, which builds the ultimate checklist and catalogue from the synthesis
-  # of the Átl’ḵa7tsem/Howe Sound Biodiversity Review in adfsimon-bioinfo, whose files are named in bioreportr-prep.yaml
+  # The settings of scripts/prepare_ultimate_list.R, which builds the ultimate checklist and catalogue from the outputs of
+  # workflow/ and the synthesis of the Átl’ḵa7tsem/Howe Sound Biodiversity Review in adfsimon-bioinfo, whose files are named
+  # in bioreportr-prep.yaml
   ultimate = list(
     # Where adfsimon-bioinfo is checked out, relative to this project
     sourceRoot = "../adfsimon-bioinfo",
-    # The period of Solow's (1993) analysis of each taxon's sightings: from its baseline year to its analysis year
-    baselineYear = 1897,
-    analysisYear = 2024,
-    # Names of the catalogue's records which differ from those of the summary, as the summary names them
-    renames = c("Heterocodon rariflorum" = "Heterocodon rariflorus", "Ranunculus aquatilis" = "Ranunculus aquatilis complex"),
     # The records of a dataset which is a species list rather than sightings - the appendix of the 2020 UNESCO
-    # nomination, entered as 583 pseudo-records dated 2020-07-01 at one placeholder coordinate. They stay in the
-    # catalogue and are shown, but count in no Solow analysis - the story counts them as no sightings either, by its
-    # isSighting in static/local/story/howe-story.vue
-    listOnlyDatasets = "UNESCO Nomination"
+    # nomination, whose entries have neither date nor position. They stay in the catalogue and are shown, but count in no
+    # Solow analysis - the story counts them as no sightings either, by its sightingPredicates in
+    # static/local/story/howe-story.vue
+    listOnlyDatasets = "Howe Sound Biosphere Region nomination"
   ),
   # The source catalogue, whose records are labelled with the regions they fall in
   obsFile = file.path("tabular_data", config$catalogue),
@@ -29,6 +25,23 @@ project <- list(
   shapeIndexFile = file.path("tabular_data", config$shapeIndex),
   # Records with no genus are dropped too
   filterObs = function (obs) obs %>% filter(!is.na(genus)),
+  # The observations which scripts/fetch_inaturalist.R fetches from iNaturalist: those within the place Howe Sound Proposed Biosphere Reserve,
+  # from which the workflow takes those of the region. taxon is the iNaturalist id of the vascular plants, and file the name of the download in big_data
+  inaturalist = list(queries = list(list(place_id = 137739)), taxon = 211194, file = "Howe_Sound_iNaturalist"),
+  # The records which scripts/fetch_gbif.R fetches from GBIF: those within the region's boundary, or so near it as workflow/scripts/source_file_functions.R
+  # keeps, and those which name the place
+  gbif = list(boundary = "spatial_data/vectors/Howe_Sound", margin = 500, place = "Howe Sound", country = "CA", taxon = 7707728, file = "Howe_Sound_GBIF"),
+  # What scripts/update_records.R runs to bring the site up to date, after workflow/run_workflow.R: the steps which prepare its data, in order,
+  # and the panes whose text or maps follow it
+  update = list(
+    steps = c(
+      "scripts/prepare_ultimate_list.R",
+      "scripts/prepare_excluded_taxa.R", "scripts/prepare_set_aside_taxa.R", "scripts/prepare_excluded_taxa.R",
+      "scripts/prepare_summary.R", "scripts/prepare_summary_final.R", "scripts/prepare_obs.R", "scripts/prepare_set_aside.R",
+      "scripts/intersectShapes.R", "scripts/assign_reporting_status.R", "scripts/assign_conservation_status.R",
+      "scripts/assign_accepted_names.R", "scripts/assign_reporting_status.R", "scripts/assign_conservation_status.R",
+      "scripts/prepare_curation_history.R", "scripts/prepare_excluded_taxa.R", "scripts/write_penultimate_list.R"),
+    panes = c("Traces", "Status", "LostPlants", "Solow", "TopContributions", "Protected", "History", "Vascular_BEC")),
   # The summary of the catalogue's taxa
   summaryFile = file.path("tabular_data", config$summary),
   # The columns of the checklist naming each taxon and giving its provincial and national statuses, read by
@@ -39,7 +52,20 @@ project <- list(
   # the reasons of its review for setting taxa aside, are the compiler's own, unsigned, in one column each - so there
   # are no reviewers' initials to spell out and no reviewers to name. The working list is prepared from the review by
   # scripts/prepare_working_list.R
+  # What workflow/run_workflow.R runs for this project beside the steps which every project has: the scripts which digitize its sources, those of a list
+  # within the list side by side, and those together one after the other
+  workflow = list(sources = list(list(
+    c("workflow/scripts/digitize_GBIF.R", "workflow/scripts/digitize_CPNWH_vascular_plants.R"), "workflow/scripts/digitize_GBIF_specimens_by_locality.R",
+    "workflow/scripts/digitize_UNESCO_2020_list.R", c("workflow/scripts/digitize_Whistler_BioBlitz_2015.R", "workflow/scripts/digitize_Biodiversity_Squamish_checklist.R")))),
+  # The pooling of the workflow's records, by scripts/consolidate_records.R: the name of its files, the files of its taxon key, in workflow/keys,
+  # the first to have a name deciding it, and the latitudes and longitudes to which a decision may move a record
+  consolidation = list(
+    name = "Howe_Sound",
+    taxonKeys = c("review_sheet_answered.csv", "taxon_key_additions_2026-12-28.csv", "vascular_plant_taxon_key_2024.csv"),
+    position = "^(49|50)(\\.\\d+)?, ?-12[23](\\.\\d+)?$"),
   curation = list(
+    # The region as the review list names it
+    region = "Átl’ḵa7tsem/Howe Sound",
     # The columns of the checklist naming each taxon, and giving its iNaturalist id
     nameColumn = "taxonName",
     idColumn = "linkTaxonID",

@@ -8,8 +8,9 @@ knit: (function(input, ...) { source(here::here("R/knit_render.R"), local = TRUE
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
 options(error = rlang::entrace, rlang_backtrace_on_error = "full")
 library(tidyverse)
-plants <- read.csv("tabular_data/AHSBR_Tracheophyta_ultimate-catalogue_2026-06-16-selected-labels.csv")
-plant.summary <- read.csv("tabular_data/AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-prepared-taxa.csv", fileEncoding = "UTF-8") %>%
+data <- yaml::read_yaml("bioreportr.yaml")$data
+plants <- read.csv(file.path("tabular_data", data$labels))
+plant.summary <- read.csv(file.path("tabular_data", data$summary), fileEncoding = "UTF-8") %>%
   filter(inSummary == 1)
 new <- plant.summary %>% filter(str_detect(reportingStatus, "new"))
 confirmed <- plant.summary %>% filter(reportingStatus == 'confirmed')

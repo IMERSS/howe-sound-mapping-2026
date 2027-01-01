@@ -22,6 +22,19 @@
 fluid.registerNamespace("bioreportr.solowTaxa");
 bioreportr.solowTaxa.valueOf = record => Object.prototype.hasOwnProperty.call(record, "valueOf") ? record.valueOf : null;
 
+/**
+ * The taxa of the analysis - those of the summary, with the values to which the filters' records fix its pane, e.g. native.
+ * @param {TaxonRow[]} rows - The taxa
+ * @param {Object[]} records - The records of the filters, each with any fixed values of this pane in `paneValues.Solow`
+ * @return {TaxonRow[]} The taxa
+ */
+bioreportr.solowTaxa.input = (rows, records) => bioreportr.summaryTaxaRows(rows).filter(row =>
+    records.every(({fieldName, paneValues}) => !paneValues?.Solow || paneValues.Solow.includes(row[fieldName])));
+
+// The records of the filters with something to choose on this pane - those of paneFilters, if it names any for the pane
+bioreportr.solowTaxa.choices = (records, paneFilters) => records.filter(record => !record.paneValues?.Solow &&
+    (!paneFilters?.Solow || paneFilters.Solow.includes(record.filterName)));
+
 bioreportr.solowTaxa.count = rows => fluid.makeArray(fluid.unwrapProxy(rows)).length.toLocaleString();
 
 fluid.def("bioreportr.solowTaxa", {
@@ -29,13 +42,14 @@ fluid.def("bioreportr.solowTaxa", {
     // filterRecords: Object[]
     // columns: Object[] - the columns of the table, as for hortis.dataTable
     filterRecords: [],
+    filterChoices: "$compute:bioreportr.solowTaxa.choices({self}.filterRecords, {storyPage}.paneFilters)",
     columns: [],
     filtersCollapsed: true,
     toggleFilters: "$method:bioreportr.storyPage.toggleFilters({self})",
     taxaFilters: {
         $component: {
             $layers: "hortis.taxaFilters",
-            allInput: "$compute:bioreportr.summaryTaxaRows({vizLoader}.taxa.allRows)",
+            allInput: "$compute:bioreportr.solowTaxa.input({vizLoader}.taxa.allRows, {solowTaxa}.filterRecords)",
             filterComps: "{solowTaxa hortis.taxaFilter}"
         }
     },
@@ -43,7 +57,7 @@ fluid.def("bioreportr.solowTaxa", {
         $component: {
             $layers: "hortis.valueFilter",
             $for: {
-                source: "{solowTaxa}.filterRecords",
+                source: "{solowTaxa}.filterChoices",
                 valueAs: "record"
             },
             filterName: "{self}.record.filterName",
@@ -131,86 +145,40 @@ fluid.def("bioreportr.solowTaxa", {
     margin-left: 12px;
 }
 
-/* The filters of the species list: a row for each, its label beside its choices, which are set as chips, so that they
-   read in order and leave room for the list beneath them */
-.mxcw-solow-taxa .imerss-taxa-filters {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 2px 8px 6px;
+.mxcw-solow-taxa .mxcw-taxa-filters-holder {
+    flex: none;
 }
-
-/* Collapsed with its panel, as before */
-.mxcw-solow-taxa .imerss-filters-collapsed .imerss-taxa-filters {
-    display: none;
+/* The filters are styled with those of the records, in imerss-story.css, but flow along the lines of the panel, as many to
+   each as fit, and collapse as theirs do */
+.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) {
+    display: flex;
+    flex-flow: row wrap;
+    flex: none;
+    align-content: flex-start;
+    gap: 4px 14px;
+    height: auto;
 }
-
-.mxcw-solow-taxa .imerss-taxa-filters > div:not(.imerss-filter) {
-    display: contents;
-}
-
-.mxcw-solow-taxa .imerss-taxa-filters .imerss-filter {
-    display: grid;
-    grid-template-columns: 8.5em minmax(0, 1fr);
-    align-items: center;
-    column-gap: 10px;
-    margin: 0;
-    padding: 5px 0;
-    border-top: 1px solid #e5e7eb;
-}
-
-.mxcw-solow-taxa .imerss-taxa-filters .imerss-ep-filter {
-    border-top: 0;
-}
-
-.mxcw-solow-taxa .imerss-taxa-filters .imerss-filter-title {
-    margin: 0;
-    color: #4b778f;
-    font-size: var(--story-data);
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-.mxcw-solow-taxa .imerss-value-filter-rows {
+.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter,
+.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) .imerss-ep-filter-body {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-}
-
-.mxcw-solow-taxa .imerss-value-filter-rows .imerss-filter-row {
-    display: flex;
-    flex: none;
     width: auto;
-    align-items: center;
     margin: 0;
-    padding: 1px 10px 1px 6px;
-    font-size: var(--story-data);
-    border: 1px solid #d5dde2;
-    border-radius: 100px;
+    padding: 0;
 }
-
-.mxcw-solow-taxa .imerss-taxa-filters .mxcw-ep-range {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-}
-
-.mxcw-solow-taxa .imerss-taxa-filters .mxcw-ep-range label span {
+.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-body {
     width: auto;
-    color: #4b778f;
 }
-
-.mxcw-solow-taxa .imerss-taxa-filters .mxcw-ep-range label {
-    display: grid;
-    grid-template-columns: 2.6em minmax(0, 1fr) 3em;
-    align-items: center;
-    gap: 8px;
-    font-size: var(--story-data);
+.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) :is(.imerss-filter-title, .imerss-filter-row) {
+    font-size: 13px;
 }
-
-.mxcw-solow-taxa .imerss-taxa-filters .mxcw-ep-range output {
-    text-align: right;
+.mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) .imerss-filter-row {
+    padding: 0 7px;
+    line-height: 1.35;
+}
+.mxcw-solow-taxa .imerss-filters-collapsed :is(#imerss-main-filters, .imerss-taxa-filters) {
+    display: none;
 }
 </style>

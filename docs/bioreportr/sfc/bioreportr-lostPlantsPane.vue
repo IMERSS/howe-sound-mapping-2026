@@ -201,7 +201,7 @@ bioreportr.lostPlants.nameMarkup = function (name) {
 
 // The ranks of the confidence which the curation workflow, checklist-catalogue-alignment-workflow, gives each taxon of its
 // working list from the weight of the evidence for it - its vouchers, its presence on the BC reference list, its records
-// and how many of them still need identifying. A taxon which never reached the list has none, having scored too low
+// and how many of them still need identifying. A name never reviewed has one only in a project with a common working list
 bioreportr.lostPlants.confidenceRanks = {"high": 0, "medium-high": 1, "medium-low": 2, "low": 3};
 
 /**
@@ -476,7 +476,7 @@ bioreportr.lostPlants.backMarkup = function (plant, {historyById, sources, byTax
         !Number.isNaN(plant.lastRecorded) && "last seen " + plant.lastRecorded
     ]).filter(Boolean).map(fact => encode(String(fact))).join(" · ");
     const history = excluded?.group === "unlisted" ?
-        "<p class=\"mxcw-curation-none\">Not yet reviewed: this name is in the records, but scored too low in confidence to be prioritized for review.</p>" :
+        "<p class=\"mxcw-curation-none\">Not yet reviewed.</p>" :
         bioreportr.lostPlants.notesMarkup(taxon, historyById || {}, sources || [], byTaxon || {});
     // Only a plant of the site's own data has records in the atlas, and may be curated
     const known = !!rowById?.[taxon.id];
@@ -1483,18 +1483,20 @@ community members in searching for it, sharing what you find with the <a href="h
 Sound Biosphere Region</a> project on iNaturalist.</p>
 </div>
 <div class="mxcw-lost-text" data-gallery="confirmed" hidden="hidden">
-<p>These native species were reported for the region in the past, and
-have been seen again since 2000. They represent the enduring core of its
-native flora—though being found again is no promise of security, and
-some plants are known to occur in only one or two places.</p>
+<p>These native species were documented in the region historically and
+have been observed again since 2000. Together, they form the enduring
+core of its native flora. Yet their continued presence does not
+guarantee their security: some remain known from just one or two
+locations.</p>
 <p><span class="mxcw-callout">Select a plant from the gallery</span> to
 read its curatorial notes, then explore its distribution on the <a href="#pane:Status">Atlas</a>, or add curatorial notes in <a href="#pane:Curation">Living Data</a>.</p>
 </div>
 <div class="mxcw-lost-text" data-gallery="new" hidden="hidden">
-<p>These native species were first reported for the Átl’ḵa7tsem/Howe
-Sound Biosphere Region since 2000. Some were surely here all along,
-overlooked by earlier botanists or confused with their relatives; others
-may be new arrivals or newly recognized taxonomically.</p>
+<p>These native species were first documented in the Átl’ḵa7tsem/Howe
+Sound Biosphere Region in 2000 or later. Some were likely present all
+along, overlooked by earlier botanists or mistaken for closely related
+species. Others may be more recent arrivals or species only recently
+recognized as distinct.</p>
 <p><span class="mxcw-callout">Select a plant from the gallery</span> to
 read its curatorial notes, then explore its distribution on the <a href="#pane:Status">Atlas</a>, or add curatorial notes in <a href="#pane:Curation">Living Data</a>.</p>
 </div>
@@ -1506,6 +1508,22 @@ without establishing, some to have been planted, and a few to have been
 misreported.</p>
 <p><span class="mxcw-callout">Select a plant from the gallery</span> to
 read curatorial notes.</p>
+</div>
+<div class="mxcw-lost-text" data-gallery="underReview" hidden="hidden">
+<p>These taxa are under review, and are not yet on the checklist. Plants
+are evaluated and prioritized for review based on the weight of
+evidence.</p>
+<p><span class="mxcw-callout">Select a plant from the gallery</span> to
+read curatorial notes.</p>
+</div>
+<div class="mxcw-lost-review">
+<p></p><p class="mxcw-lost-review-title">Not every report is certain</p><p></p>
+<p>Some species reports may depend on misidentified or misplaced
+records. Many have been
+<button type="button" class="mxcw-lost-goto" data-gallery="excluded">excluded</button>,
+and others are still
+<button type="button" class="mxcw-lost-goto" data-gallery="underReview">under review</button>.</p>
+<p><a class="mxcw-lost-review-cta" href="#pane:Curation">Please help us review the data!</a></p>
 </div>
 </div></div></div>
 </template>

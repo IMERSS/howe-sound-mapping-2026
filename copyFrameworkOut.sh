@@ -149,6 +149,9 @@ FILES=(
     scripts/mapbox_map_common.R
     # The labelling of each record with the regions it falls in, whose project's settings are in scripts/project.R
     scripts/intersectShapes.R
+    # The map of the Atlas pane, whose view may be set in scripts/project.R, and the period of the records, which the panes' text gives
+    scripts/Community_science_contributions_mapbox.R
+    scripts/record_period.R
     # The map and summaries of the Protected Areas pane, whose project's settings are in scripts/project.R
     scripts/Protected_map_mapbox.R
     # The map of Harvey Janszen's checklists, for a project's pane in memory of him, whose settings are in project.R
@@ -161,11 +164,28 @@ FILES=(
     # The common curatorial rules, which each project's workflow and the preparation of its site share, and the document of them
     notes/curatorial-rules.md
     scripts/curatorial_rules.R
+    # How the records which one source repeats of another are found and eliminated
+    scripts/deduplicate_records.R
+    # The pooling of the records of many sources, for a project whose workflow does so, whose settings are in project.R
+    scripts/consolidate_records.R
+    scripts/fetch_gbif.R
+    scripts/fetch_inaturalist.R
+    scripts/gbif_records.R
+    scripts/gbif_sources.csv
+    scripts/inaturalist_taxonomy.R
+    scripts/sort_fetched.R
+    scripts/source_files.R
+    scripts/take_sources.R
+    scripts/update_records.R
     # The conservation status and origin of each taxon of the summary, from the BC CDC's rankings
     scripts/assign_conservation_status.R
     # The name of each taxon accepted by all the projects, with the ids corrected and the taxa still in question
     scripts/assign_accepted_names.R
     scripts/taxon_id_corrections.csv
+    scripts/taxon_names.csv
+    scripts/bc_cdc_names.csv
+    scripts/common_names.csv
+    scripts/write_penultimate_list.R
     scripts/taxon_questions.csv
     # The taxa kept off the checklist, and their records, brought into the story's data for the Atlas and Living Data
     scripts/prepare_set_aside_taxa.R
@@ -176,8 +196,17 @@ FILES=(
     scripts/prepare_rediscovered.R
     # The reporting status of each taxon, assigned afresh from its records
     scripts/assign_reporting_status.R
+    # The steps of the workflow, which are the same in every project: its sources, keys and decisions are its own, as are the two scripts of
+    # workflow/scripts which read them, write_one_DwC_file_per_source.R and pool_review_decisions.R
+    workflow/run_workflow.R
     # The columns and terms of the common review key and working list which each project's workflow writes, and their checks
     scripts/review_key.R
+    scripts/write_working_list.R
+    # The review list, the workbook in which reviewers settle the names in question: its format, the writing of it, and the
+    # collecting of what is filled in
+    scripts/review_list.R
+    scripts/write_review_list.R
+    scripts/collect_review_answers.R
 
     # Lint configuration
     .eslintrc.json

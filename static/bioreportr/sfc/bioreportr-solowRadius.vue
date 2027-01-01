@@ -6,8 +6,9 @@
 fluid.def("bioreportr.solowRadius", {
     $layers: "fluid.component",
     // The index of the default radius among the snap values, which a story may override along with selectedIndex
-    defaultIndex: 4,
-    selectedIndex: 4,
+    // - 1000 m, the third of them
+    defaultIndex: 2,
+    selectedIndex: 2,
     defaultRadius: "$compute:bioreportr.solowRadius.indexToRadius({self}.defaultIndex)",
     radius: "$compute:bioreportr.solowRadius.indexToRadius({self}.selectedIndex)",
     display: "$compute:bioreportr.solowRadius.display({self}.selectedIndex)",

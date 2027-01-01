@@ -338,27 +338,23 @@ default.text <- list(
   overview = function (v) str_glue("Of the {v$stats$species} native vascular plants known from the region, ",
     "{v$stats$protected} ({v$stats$protected.percent}%) have been recorded in at least one protected or ",
     "conserved area. The remaining {v$stats$unprotected} are so far known only from outside protected areas."),
-  category = function (v) str_glue("{length(v$ids)} of the region's {v$stats$species} native vascular plants ",
-    "({v$percent(length(v$ids))}%) have been recorded in {v$in_phrase(v$category)}."),
-  # Its rank among the areas of its category, e.g. "—the most of the 14 provincial parks", "—3rd among the 14 provincial parks"
-  standing = function (v) `if`(v$peers > 1, str_glue("\u2014{`if`(v$rank == 1, 'the most of', paste(v$ordinal(v$rank), 'among'))} ",
+  category = function (v) str_glue("{length(v$ids)} of the {v$stats$species} native vascular plant species have been reported ",
+    "within {v$in_phrase(v$category)}."),
+  # Its rank among the areas of its category, e.g. ", the 3rd richest of the 16 regional parks"
+  standing = function (v) `if`(v$peers > 1, str_glue(", the {`if`(v$rank == 1, '', paste0(v$ordinal(v$rank), ' '))}richest of ",
     "the {v$peers} {v$in_phrase(v$category) %>% str_remove('^the ')}"), ""),
-  area = function (v) `if`(length(v$ids) == 0, str_glue("No native plants have yet been recorded in {v$name}."),
-    str_glue("{length(v$ids)} native {ifelse(length(v$ids) == 1, 'plant has', 'plants have')} been recorded in {v$name}, ",
-      "{v$percent(length(v$ids))}% of the region's native flora{v$standing}.")),
-  unprotected = function (v) str_glue("{v$stats$unprotected} native plants ({v$percent(v$stats$unprotected)}% of the ",
-    "region's native flora) have so far been recorded only outside protected and conserved areas. The grid on the map ",
-    "shows where they have been found\u2014places protection has yet to reach, or species still to be looked for ",
-    "within the protected areas."),
+  area = function (v) `if`(length(v$ids) == 0, str_glue("No native species have yet been reported within {v$name}."),
+    str_glue("{length(v$ids)} native species {ifelse(length(v$ids) == 1, 'has', 'have')} been reported within {v$name}{v$standing}.")),
+  unprotected = function (v) str_glue("{v$stats$unprotected} native species have so far been reported only outside protected ",
+    "and conserved areas. The grid on the map shows where they have been recorded."),
   kbas = function (v) str_glue("Key Biodiversity Areas mark the places that matter most for the persistence of species and ",
     "ecosystems. The region holds {v$published} published Key Biodiversity Areas. {v$stats$kba} of the region's ",
     "{v$stats$species} native vascular plants ({v$percent(v$stats$kba)}%) have been recorded within them."),
-  kba = function (v) `if`(length(v$ids) == 0, str_glue("No native plants have yet been recorded in {v$name}."),
-    str_glue("{length(v$ids)} native {ifelse(length(v$ids) == 1, 'plant has', 'plants have')} been recorded in {v$name}, ",
-      "{v$percent(length(v$ids))}% of the region's native flora.")),
-  records = "native plant records",
-  unique = "species found in no other category",
-  unprotectedKba = "recorded within a Key Biodiversity Area"
+  kba = function (v) `if`(length(v$ids) == 0, str_glue("No native species have yet been reported within {v$name}."),
+    str_glue("{length(v$ids)} native species {ifelse(length(v$ids) == 1, 'has', 'have')} been reported within {v$name}.")),
+  records = "records of native species",
+  unique = "species reported in no other category",
+  unprotectedKba = "reported within a Key Biodiversity Area"
 )
 text <- modifyList(default.text, settings$text %||% list())
 # The helpers a summary may use

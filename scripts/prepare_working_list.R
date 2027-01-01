@@ -17,7 +17,7 @@ source("scripts/project.R")
 #   planted             - "apparently planted"
 #   doubtful            - "misreported"
 # A dropped name whose reason is none of these - e.g. "confirm variety", "possibly introduced", or none at all - is
-# left out, since this project's review does not track taxa under review.
+# left out here: the taxa under review are taken from the workflow's working list, by scripts/prepare_excluded_taxa.R.
 #
 # Run by hand when the review key is refreshed, before scripts/prepare_curation_history.R and
 # scripts/prepare_excluded_taxa.R - never as a step of the build. Until the whole curation workflow is brought into this

@@ -1,6 +1,3 @@
-<script src="../vendor/plotly-2.1.1.js" fluid-client data-fl-scope="global"></script>
-<script src="../vendor/htmlwidgets.js" fluid-client data-fl-scope="global"></script>
-<script src="../vendor/htmlwidgets-plotly.js" fluid-client data-fl-scope="global"></script>
 <script src="%imerss-bioinfo/src/client/js/i6/imerss-core.js"></script>
 <script src="%imerss-bioinfo/src/client/js/i6/filters.js"></script>
 <script src="../js/story.js"></script>
@@ -28,13 +25,15 @@ fluid.def("bioreportr.dataPane", {
         }
     },
     paneClick: "$method:bioreportr.storyPane.click({storyPage}, {0}:event)",
+    // The libraries which draw the pane's widgets, loaded once a pane which has some is first shown
+    widgetLibraries: "$compute:bioreportr.loadWidgetLibraries({self}.content.view.renderedContainer, {self}.active)",
     widgets: {
         $bindable: {
-            bind: "bioreportr.storyPane.renderWidgets({self}.content.view.renderedContainer, {global}.HTMLWidgets)",
+            bind: "bioreportr.storyPane.renderWidgets({self}.content.view.renderedContainer, {self}.widgetLibraries.HTMLWidgets)",
             onceOnly: true
         }
     },
-    resize: "$effect:bioreportr.dataPane.resize({self}.widgets, {self}.active, {self}.pane.resizeHeight, {global}.Plotly)",
+    resize: "$effect:bioreportr.dataPane.resize({self}.widgets, {self}.active, {self}.pane.resizeHeight, {self}.widgetLibraries.Plotly)",
     iNatPanels: {
         $component: {
             $layers: "bioreportr.iNatPanel",
@@ -66,7 +65,7 @@ fluid.def("bioreportr.choroplethSlider", {
     element: "$compute:bioreportr.choroplethSlider.element({dataPane}.widgets, {self}.slider.widgetId)",
     binding: {
         $bindable: {
-            bind: "bioreportr.choroplethSlider.bind({self}, {self}.element, {global}.Plotly)",
+            bind: "bioreportr.choroplethSlider.bind({self}, {self}.element, {dataPane}.widgetLibraries.Plotly)",
             unbind: "bioreportr.choroplethSlider.unbind({boundValue})",
             onceOnly: true
         }

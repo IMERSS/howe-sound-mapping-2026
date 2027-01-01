@@ -70,6 +70,7 @@ id,scientificName,notes
 76111,Carex spectabilis,iNat: needs i.d.
 76114,Carex stipata,iNat: needs i.d.
 160115,Carex stylosa,UBC: Hollyburn Plateau
+76118,Carex tahoensis,"UBC: Garibaldi PP below Warren Glacier, identified by Frank Lomer in 2023"
 1409520,Carex viridula ssp. viridula,sole subp of C. viridula recorded in BC
 494316,Carex zikae,RBCM: Grantham's Landing Witherby Pt (bet Gibsons & Langdale)
 153373,Cassiope tetragona,RBCM: Garibaldi PP
@@ -125,7 +126,6 @@ id,scientificName,notes
 53075,Geranium dissectum,UBC: Bowen Island
 163269,Geum calthifolium,UBC: The Lions
 77293,Glyceria striata,RBCM: Bowen Island Tunstall Bay
-361652,Graphephorum wolfii,"Reported as Graphephorum sp. by P. M. Peterson, J. Saarela & S. F. Smith (US: 3500292); Graphephorum wolfii the only taxon known for BC"
 55364,Grindelia hirsutula,"UBC: Christie Island, Howe Sound"
 61992,Grindelia stricta,RBCM: Grindelia stricta DC. var. stricta
 941891,Halerpestes cymbalaria,RBCM: Squamish River Road NW side at Mile 15
@@ -260,7 +260,7 @@ id,scientificName,notes
 79161,Sparganium angustifolium,UBC: Cypress PP Hollyburn Mt. base of ski slope
 79162,Sparganium natans,RBCM: Murrin PP Browning Lake; original record S. minimum
 1349992,Spiraea × hitchcockii,Taxon not recognized in BC
-79199,Stellaria borealis ssp. borealis,UBC: Garibaldi PP Sentinel Gl foreland
+238712,Stellaria borealis ssp. borealis,UBC: Garibaldi PP Sentinel Gl foreland
 79200,Stellaria calycantha,UBC: Garibaldi PP Sphinx Gl foreland
 169334,Stellaria crassifolia,UBC: Garibaldi PP Garibaldi Lake
 79201,Stellaria crispa,UBC: Bowen Island Plot 10
@@ -294,116 +294,116 @@ id,scientificName,notes
 360545,Veratrum viride var. eschscholzianum,only this one variety recorded in BC
 170185,Veronica alpina?,"UBC: Garibaldi PP near Garibaldi Lake, however is a European sp not recorded in BC- was this V. wormskioldii?"
 61145,Veronica wormskjoldii,CDC ranking: V. nutans Bongard
-name:Acer ginnala,Acer ginnala,domesticated plant
-name:Acer palmatum,Acer palmatum,domesticated plant
-name:Alcea rosea,Alcea rosea,apparently planted; not clear that it is introduced
-name:Alisma plantago-aquatica,Alisma plantago-aquatica,apparently planted; not clear that it is introduced
-name:Anemonoides blanda,Anemonoides blanda,non-established
-name:Antirrhinum majus,Antirrhinum majus,non-established
-name:Arctostaphylos crustacea,Arctostaphylos crustacea,non-established
-name:Arnoseris minima,Arnoseris minima,non-established
-name:Aronia melanocarpa,Aronia melanocarpa,non-established
-name:Berberis darwinii,Berberis darwinii,non-established
-name:Berberis julianae,Berberis julianae,non-established
-name:Borago officinalis,Borago officinalis,apparently planted; not clear that it is introduced
-name:Brachyglottis greyi,Brachyglottis greyi,non-established
-name:Brunnera macrophylla,Brunnera macrophylla,non-established
-name:Calamagrostis arenaria,Calamagrostis arenaria,non-established
-name:Cedrus deodara,Cedrus deodara,non-established
-name:Cenchrus alopecuroides,Cenchrus alopecuroides,non-established
-name:Chaenomeles speciosa,Chaenomeles speciosa,non-established
-name:Cortaderia selloana,Cortaderia selloana,non-established
-name:Cosmos bipinnatus,Cosmos bipinnatus,non-established
-name:Cotinus coggygria,Cotinus coggygria,non-established
-name:Cotoneaster × suecicus,Cotoneaster × suecicus,non-established
-name:Crocus neapolitanus,Crocus neapolitanus,non-established
-name:Crocus speciosus,Crocus speciosus,non-established
-name:Crocus tommasinianus,Crocus tommasinianus,non-established
-name:Crocus vernus,Crocus vernus,non-established
-name:Darmera peltata,Darmera peltata,non-established
-name:Erysimum × cheiri,Erysimum × cheiri,non-established
-name:Erysimum capitatum,Erysimum capitatum,apparently planted
-name:Euphorbia characias,Euphorbia characias,non-established
-name:Fargesia murielae,Fargesia murielae,non-established
-name:Forsythia × intermedia,Forsythia × intermedia,non-established
-name:Fragaria × ananassa,Fragaria × ananassa,non-established
-name:Gaillardia pulchella,Gaillardia pulchella,non-established
-name:Gentiana septemfida,Gentiana septemfida,misreported
-name:Geranium × oxonianum,Geranium × oxonianum,non-established
-name:Geranium sanguineum,Geranium sanguineum,non-established
-name:Gilia capitata,Gilia capitata,apparently planted; not clear that it is introduced
-name:Hemerocallis fulva,Hemerocallis fulva,non-established
-name:Hemerocallis fulva kwanso,Hemerocallis fulva kwanso,non-established
-name:Hottonia palustris,Hottonia palustris,non-established
-name:Hyacinthoides × massartiana,Hyacinthoides × massartiana,non-established
-name:Hyacinthus orientalis,Hyacinthus orientalis,non-established
-name:Hypericum grandifolium,Hypericum grandifolium,non-established
-name:Inula helenium,Inula helenium,apparently planted; not clear that it is introduced
-name:Iris × hybrida,Iris × hybrida,non-established
-name:Iris reticulata,Iris reticulata,non-established
-name:Iris sanguinea,Iris sanguinea,non-established
-name:Iris versicolor,Iris versicolor,non-established
-name:Jasminum nudiflorum,Jasminum nudiflorum,non-established
-name:Juglans mandshurica,Juglans mandshurica,non-established
-name:Juglans nigra,Juglans nigra,non-established
-name:Juniperus rigida,Juniperus rigida,non-established
-name:Juniperus rigida conferta,Juniperus rigida conferta,non-established
-name:Kniphofia uvaria,Kniphofia uvaria,non-established
-name:Lactuca sativa,Lactuca sativa,non-established
-name:Lamium maculatum,Lamium maculatum,non-established
-name:Lavandula angustifolia,Lavandula angustifolia,non-established
-name:Leucojum aestivum,Leucojum aestivum,non-established
-name:Linaria maroccana,Linaria maroccana,non-established
-name:Linum grandiflorum,Linum grandiflorum,non-established
-name:Lonicera periclymenum,Lonicera periclymenum,apparently planted; not clear that it is introduced
-name:Malus baccata,Malus baccata,non-established
-name:Malus domestica,Malus domestica,non-established
+123638,Acer ginnala,domesticated plant
+63512,Acer palmatum,domesticated plant
+62205,Alcea rosea,apparently planted; not clear that it is introduced
+60253,Alisma plantago-aquatica,apparently planted; not clear that it is introduced
+950617,Anemonoides blanda,non-established
+48969,Antirrhinum majus,non-established
+75507,Arctostaphylos crustacea,non-established
+158696,Arnoseris minima,non-established
+128798,Aronia melanocarpa,non-established
+75751,Berberis darwinii,non-established
+437555,Berberis julianae,non-established
+52287,Borago officinalis,apparently planted; not clear that it is introduced
+400069,Brachyglottis greyi,non-established
+55852,Brunnera macrophylla,non-established
+942779,Calamagrostis arenaria,non-established
+69820,Cedrus deodara,non-established
+1030051,Cenchrus alopecuroides,non-established
+160369,Chaenomeles speciosa,non-established
+64240,Cortaderia selloana,non-established
+68562,Cosmos bipinnatus,non-established
+133366,Cotinus coggygria,non-established
+790747,Cotoneaster × suecicus,non-established
+929050,Crocus neapolitanus,non-established
+55938,Crocus speciosus,non-established
+55875,Crocus tommasinianus,non-established
+1371920,Crocus vernus,non-established
+67696,Darmera peltata,non-established
+55892,Erysimum × cheiri,non-established
+50628,Erysimum capitatum,apparently planted
+181594,Euphorbia characias,non-established
+480755,Fargesia murielae,non-established
+411276,Forsythia × intermedia,non-established
+55366,Fragaria × ananassa,non-established
+51768,Gaillardia pulchella,non-established
+153938,Gentiana septemfida,misreported
+450392,Geranium × oxonianum,non-established
+129853,Geranium sanguineum,non-established
+57793,Gilia capitata,apparently planted; not clear that it is introduced
+126583,Hemerocallis fulva,non-established
+359318,Hemerocallis fulva kwanso,non-established
+320809,Hottonia palustris,non-established
+863646,Hyacinthoides × massartiana,non-established
+126637,Hyacinthus orientalis,non-established
+181908,Hypericum grandifolium,non-established
+133951,Inula helenium,apparently planted; not clear that it is introduced
+857006,Iris × hybrida,non-established
+128728,Iris reticulata,non-established
+164133,Iris sanguinea,non-established
+48726,Iris versicolor,non-established
+164232,Jasminum nudiflorum,non-established
+366815,Juglans mandshurica,non-established
+54504,Juglans nigra,non-established
+135879,Juniperus rigida,non-established
+411366,Juniperus rigida conferta,non-established
+56035,Kniphofia uvaria,non-established
+122976,Lactuca sativa,non-established
+55828,Lamium maculatum,non-established
+133395,Lavandula angustifolia,non-established
+55809,Leucojum aestivum,non-established
+52405,Linaria maroccana,non-established
+77781,Linum grandiflorum,non-established
+55885,Lonicera periclymenum,apparently planted; not clear that it is introduced
+165104,Malus baccata,non-established
+469472,Malus domestica,non-established
 name:Malus x domestica,Malus x domestica,non-established
 name:Malus x_domestica,Malus x_domestica,non-established
-name:Miscanthus sinensis,Miscanthus sinensis,non-established
-name:Nemophila maculata,Nemophila maculata,non-established
-name:Oreopteris quelpartensis,Oreopteris quelpartensis,non-established
-name:Papaver orientale,Papaver orientale,non-established
-name:Parthenocissus inserta,Parthenocissus inserta,non-established
-name:Parthenocissus quinquefolia,Parthenocissus quinquefolia,non-established
-name:Petrosedum orientale,Petrosedum orientale,non-established
-name:Petrosedum rupestre,Petrosedum rupestre,non-established
-name:Phedimus spurius,Phedimus spurius,non-established
-name:Phlox subulata,Phlox subulata,non-established
-name:Pinus mugo,Pinus mugo,non-established
-name:Pinus sylvestris,Pinus sylvestris,non-established
-name:Platanus occidentalis,Platanus occidentalis,non-established
-name:Polygonatum × hybridum,Polygonatum × hybridum,non-established
-name:Polypodium vulgare,Polypodium vulgare,non-established
-name:Pontederia cordata,Pontederia cordata,non-established
-name:Populus alba,Populus alba,non-established
-name:Primula japonica,Primula japonica,non-established
-name:Prunus persica,Prunus persica,non-established
-name:Pteridium pinetorum,Pteridium pinetorum,non-established
-name:Rhododendron × hybridum,Rhododendron × hybridum,non-established
-name:Rhododendron ponticum,Rhododendron ponticum,non-established
-name:Ribes rubrum,Ribes rubrum,apparently planted; not clear that it is introduced
-name:Rubus occidentalis,Rubus occidentalis,non-established
-name:Rudbeckia triloba,Rudbeckia triloba,non-established
-name:Salix × pendulina tristis,Salix × pendulina tristis,non-established
-name:Salix babylonica,Salix babylonica,non-established
-name:Salvia rosmarinus,Salvia rosmarinus,non-established
-name:Sambucus canadensis,Sambucus canadensis,misreported?
-name:Scilla forbesii,Scilla forbesii,non-established
-name:Sedum tetractinum,Sedum tetractinum,non-established
-name:Solanum rostratum,Solanum rostratum,apparently planted; not clear that it is introduced
-name:Spiraea cantoniensis,Spiraea cantoniensis,non-established
-name:Syringa vulgaris,Syringa vulgaris,apparently planted; not clear that it is introduced
-name:Taxus baccata,Taxus baccata,non-established
-name:Tetragonia tetragonoides,Tetragonia tetragonoides,non-established
-name:Teucrium hircanicum,Teucrium hircanicum,non-established
-name:Thymus pulegioides,Thymus pulegioides,apparently planted; not clear that it is introduced
-name:Ulmus minor,Ulmus minor,non-established
-name:Vaccinium corymbosum,Vaccinium corymbosum,non-established
-name:Valeriana officinalis,Valeriana officinalis,misreported?
-name:Viburnum davidii,Viburnum davidii,domesticated plant
-name:Viola rotundifolia,Viola rotundifolia,domesticated plant
-name:Viola tricolor,Viola tricolor,domesticated plant
-name:Vitis vinifera,Vitis vinifera,non-established
-name:Wisteria floribunda,Wisteria floribunda,domesticated plant
-name:Wisteria sinensis,Wisteria sinensis,domesticated plant
+165474,Miscanthus sinensis,non-established
+59936,Nemophila maculata,non-established
+503922,Oreopteris quelpartensis,non-established
+166114,Papaver orientale,non-established
+181927,Parthenocissus inserta,non-established
+50278,Parthenocissus quinquefolia,non-established
+911385,Petrosedum orientale,non-established
+734805,Petrosedum rupestre,non-established
+204380,Phedimus spurius,non-established
+68884,Phlox subulata,non-established
+135727,Pinus mugo,non-established
+58722,Pinus sylvestris,non-established
+49662,Platanus occidentalis,non-established
+863670,Polygonatum × hybridum,non-established
+127079,Polypodium vulgare,non-established
+52599,Pontederia cordata,non-established
+47570,Populus alba,non-established
+204392,Primula japonica,non-established
+78755,Prunus persica,non-established
+841645,Pteridium pinetorum,non-established
+793886,Rhododendron × hybridum,non-established
+60364,Rhododendron ponticum,non-established
+54431,Ribes rubrum,apparently planted; not clear that it is introduced
+125489,Rubus occidentalis,non-established
+136376,Rudbeckia triloba,non-established
+1377466,Salix × pendulina tristis,non-established
+58316,Salix babylonica,non-established
+636795,Salvia rosmarinus,non-established
+84300,Sambucus canadensis,misreported?
+68357,Scilla forbesii,non-established
+431617,Sedum tetractinum,non-established
+62642,Solanum rostratum,apparently planted; not clear that it is introduced
+125789,Spiraea cantoniensis,non-established
+83072,Syringa vulgaris,apparently planted; not clear that it is introduced
+47553,Taxus baccata,non-established
+418653,Tetragonia tetragonoides,non-established
+406465,Teucrium hircanicum,non-established
+169753,Thymus pulegioides,apparently planted; not clear that it is introduced
+79461,Ulmus minor,non-established
+52740,Vaccinium corymbosum,non-established
+56160,Valeriana officinalis,misreported?
+128767,Viburnum davidii,domesticated plant
+126864,Viola rotundifolia,domesticated plant
+55739,Viola tricolor,domesticated plant
+79519,Vitis vinifera,non-established
+170331,Wisteria floribunda,domesticated plant
+127306,Wisteria sinensis,domesticated plant

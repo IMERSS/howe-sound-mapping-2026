@@ -15,26 +15,28 @@ fluid.def("bioreportr.recordFilters", {
     // The filters shown, and applied, on each pane which doesn't show them all, by the pane's key - see
     // bioreportr.storyPage.filterShown. The Protected Areas pane, which assesses the native flora of the checklist by place, has
     // those of its status and concern; and Living Data, for curating records, those which find the records to be corrected,
-    // and the taxa kept off the list
+    // and the taxa kept off the list. Find the Plants has, beside its own of extirpation probability, that of concern alone,
+    // so as to leave its room to the list of plants
     paneFilters: {
         Protected: ["Status", "Introduction", "Conservation"],
+        Solow: ["Conservation"],
         Curation: ["Status", "Checklist", "Introduction", "Evidence", "Recorder", "Locality", "Time period"]
     },
     // The filters of the records by attributes of their taxa, each as bioreportr-taxonAttributeFilter.vue describes. They
     // define the filters of the extirpation risk pane's table of taxa too, so that each has one definition
     taxaFilterRecords: [
-        // The Protected Areas pane assesses the native flora alone, and shows the filter fixed so
+        // The Protected Areas and Find the Plants panes are of the native flora alone, so have no choice of it to show
         {filterName: "Introduction", fieldName: "introduction_status", fieldValues: ["native", "exotic", "unknown"],
-            fieldLabels: ["Native", "Exotic", "Unknown"], paneValues: {Protected: ["native"]}},
+            fieldLabels: ["Native", "Exotic", "Unknown"], paneValues: {Protected: ["native"], Solow: ["native"]}},
         {filterName: "Conservation", fieldName: "provincial_concern", fieldValues: ["concern", "secure"],
             fieldLabels: ["Of concern", "Secure"]},
+        {filterName: "Graminoid", fieldName: "graminoid", fieldValues: ["graminoid", "non-graminoid"], valueOf: "hortis.graminoidValue",
+            fieldLabels: ["Graminoid", "Other"]},
         // Named apart from the provenance of the taxon panel, which is whether a plant is native or exotic
         {filterName: "Evidence", fieldName: "provenance_status", fieldValues: ["voucher", "no_voucher", "unknown"],
             fieldLabels: ["Vouchered", "Not vouchered", "Unknown"]},
         {filterName: "Rank", fieldName: "infrataxon_status", fieldValues: ["non-infrataxon", "infrataxon"],
-            fieldLabels: ["Species", "Subspecies or variety"]},
-        {filterName: "Graminoid", fieldName: "graminoid", fieldValues: ["graminoid", "non-graminoid"], valueOf: "hortis.graminoidValue",
-            fieldLabels: ["Graminoid", "Other"]}
+            fieldLabels: ["Species", "Subspecies or variety"]}
     ],
     taxonAttributeFilterRecords: "{self}.taxaFilterRecords",
     taxonAttributeFilters: {

@@ -151,7 +151,7 @@ bioreportr.curationForm.model = function (taxon, observation, rowById, byTaxon, 
     const own = authored(notes);
     const original = row && hortis.libreMap.hasCoords(row) ? {lat: +row.decimalLatitude, long: +row.decimalLongitude} : null;
     const position = row ? bioreportr.curationForm.position(observation.recordId, own, correction) : null;
-    const taxonName = subjectTaxon ? hortis.rowToScientific(subjectTaxon) : row?.taxon_name || "";
+    const taxonName = subjectTaxon ? hortis.rowToScientific(subjectTaxon) : row?.scientificName || "";
     return {
         hasSubject: !!(taxon || row),
         type,

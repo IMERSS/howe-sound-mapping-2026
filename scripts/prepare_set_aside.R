@@ -3,6 +3,7 @@ library(stringr)
 
 source("scripts/utils.R")
 source("scripts/project.R")
+source("scripts/source_files.R")
 
 # Bring the taxa which checklist-catalogue-alignment-workflow kept off the list, and their records, into the story's
 # data, beside the list's own, so that the Atlas may show them and Living Data curate them once they are chosen through
@@ -13,11 +14,9 @@ source("scripts/project.R")
 #      scripts/prepare_set_aside_taxa.R, and any of their parents not already in the summary - are added to the prepared
 #      summary, each marked by its checklist_status, "excluded" or "underReview". A taxon assigned to the id of one of the
 #      list's own taxa is the list's already, under that name, and is reported and left out.
-#   2. Their records, from the penultimate catalogue, a file of big_data (not checked in), are matched to them by
-#      iNaturalist id, or by the names and synonyms under which the working list knows them, and shaped as
-#      scripts/prepare_obs.R shapes the list's records. They are added to the prepared catalogue, each with its
-#      `checklist`, the status of its taxon, the list's own records being marked "listed". A record which the catalogue
-#      already holds under one of the list's taxa is left out, so that no record is counted twice.
+#   2. The records, of these and of the list's own taxa alike, are those which the workflow has pooled from the project's sources, in
+#      workflow/synthesized, each with its `checklist`, the status of its taxon, those of the list's own being marked "listed". A project
+#      whose own scripts/prepare_obs.R prepares its records has them so marked by that already, and here they are only checked.
 # The taxa restored to the checklist - those the working list carries to it by its own rules, but missing from the
 # ultimate list, see working_list_restored in scripts/utils.R - are added as the others, but listed: counted in the
 # summary as its own, and their records marked "listed" - only those which the list itself would hold, the research grade
@@ -30,7 +29,7 @@ source("scripts/project.R")
 
 clean <- function (x) {
   x <- str_squish(as.character(x))
-  ifelse(is.na(x) | x %in% c("NA", "Na", "N/A", "na"), "", x)
+  replace(x, is.na(x) | x %in% c("NA", "Na", "N/A", "na"), "")
 }
 
 # ── 1. The taxa ────────────────────────────────────────────
@@ -97,71 +96,44 @@ message("Added ", nrow(newTaxa), " taxa to the summary, of which ", sum(newTaxa$
 
 # ── 2. Their records ───────────────────────────────────────
 
+# Every record comes from the workflow's pool, with the decisions on single records applied, each by the taxon it is of: one of a taxon on the
+# checklist is listed, and one of a taxon kept off it has the status of that. What the workflow left out, and the repeats which it eliminated, are
+# not among them - see workflow/scripts/write_one_DwC_file_per_source.R
 marked <- summaryOut %>% filter(checklist_status != "")
-working <- if (is.null(config$workingList)) NULL else timedFread(file.path("tabular_data", config$workingList))
+if ("scripts/prepare_obs.R" %in% project$update$steps) {
+  obs <- timedReadText(project$obsFile)
+  # The names whose id is that of one of the list's own taxa, left out above
+  repeated <- obs$checklist != "listed" & !obs$iNaturalistTaxonId %in% marked$id
+  if (any(repeated)) {
+    message(sum(repeated), " records are of a name whose id is that of a taxon of the checklist, so are not shown: ", paste(unique(obs$scientificName[repeated]), collapse = ", "))
+  }
+  obs <- obs[!repeated, ]
+} else {
+  obs <- consolidated_records()
 
-# The names under which each taxon kept off the list may be catalogued: its own, and the working list's link name and
-# synonyms, separated by ";" in its verbatim names
-names_of <- function (name) {
-  row <- if (is.null(working)) NULL else working[working[[project$curation$nameColumn]] == name, ]
-  extra <- if (is.null(row) || nrow(row) == 0) character() else
-    c(row$link_name[1], str_split(row$verbatim_taxon_name[1], ";")[[1]])
-  names <- str_trim(c(name, extra))
-  unique(names[!is.na(names) & names != ""])
+  # Those of a taxon whose id scripts/assign_accepted_names.R has corrected are under the id it gave them, which a summary prepared afresh
+  # doesn't have until that is run again
+  corrections <- timedFread("scripts/taxon_id_corrections.csv", colClasses = "character")
+  own_id <- function (rows) coalesce(corrections$correctId[match(paste(rows$scientificName, rows$id), paste(corrections$name, corrections$id))], rows$id)
+  listed_rows <- summaryOut %>% filter(id %in% c(listed_ids, restored_ids))
+  restored_ids <- unique(c(restored_ids, own_id(listed_rows %>% filter(id %in% restored_ids))))
+  status <- ifelse(obs$iNaturalistTaxonId %in% c(listed_rows$id, own_id(listed_rows)), "listed",
+                   coalesce(marked$checklist_status[match(obs$iNaturalistTaxonId, marked$id)], marked$checklist_status[match(obs$iNaturalistTaxonId, own_id(marked))], ""))
+  # A taxon restored to the list keeps only the records the list holds - its observations of research grade, and its records of other kinds
+  status[obs$iNaturalistTaxonId %in% restored_ids & !(obs$identificationVerificationStatus %in% c("", "research"))] <- ""
+  lost <- intersect(obs$scientificName[status == ""], unlist(summary[summary$id %in% listed_ids, intersect(c("scientificName", "acceptedName"), names(summary))]))
+  if (length(lost)) {
+    stop("The records of these taxa would be lost, though they are on the checklist, being under another id: ", paste(lost, collapse = ", "))
+  }
+  if (any(status == "")) {
+    message(sum(status == ""), " records are of no taxon of the site, so are not shown: ", paste(head(unique(obs$scientificName[status == ""]), 40), collapse = ", "))
+  }
+  obs$checklist <- status
+  obs <- obs %>% filter(checklist != "") %>% select(-identificationVerificationStatus)
 }
-name_index <- bind_rows(lapply(seq_len(nrow(marked)), function (i)
-  tibble(name = names_of(marked$scientificName[i]), id = marked$id[i]))) %>%
-  group_by(name) %>% filter(n_distinct(id) == 1) %>% ungroup() %>% distinct()
+message("Records: ", paste(names(table(obs$checklist)), table(obs$checklist), collapse = ", "))
 
-catalogue <- timedFread(file.path("big_data", config$penultimateCatalogue)) %>%
-  mutate(linkTaxonID = clean(linkTaxonID))
-byId <- match(catalogue$linkTaxonID, marked$id)
-byName <- coalesce(match(catalogue$linkName, name_index$name), match(catalogue$originalLinkName, name_index$name))
-taxonId <- ifelse(!is.na(byId), marked$id[byId], ifelse(!is.na(byName), name_index$id[byName], NA))
-
-records <- catalogue[!is.na(taxonId), ] %>%
-  mutate(iNaturalistTaxonId = taxonId[!is.na(taxonId)])
-# A taxon restored to the list keeps only the records the list holds - its observations of research grade, and its
-# records of other kinds, which have no grade
-records <- records %>%
-  filter(!(iNaturalistTaxonId %in% restored_ids) | clean(quality_grade) %in% c("", "research"))
-records <- records %>%
-  mutate(taxon_name = marked$scientificName[match(iNaturalistTaxonId, marked$id)],
-         checklist = marked$checklist_status[match(iNaturalistTaxonId, marked$id)],
-         coordinateUncertaintyInMeters = coalesce(as.numeric(coordinateUncertaintyInMeters), as.numeric(coordinateUncertaintyInMetres)))
-# Obscured records carry only iNaturalist's randomised point, as in scripts/prepare_obs.R
-obscured <- records$coordinates_obscured %in% c(TRUE, "TRUE")
-records$decimalLatitude[obscured] <- NA
-records$decimalLongitude[obscured] <- NA
-
-# Read as text by readr, which undoes the doubling of the quotes within a field, so that the list's records are written
-# back exactly as they were - data.table's fread keeps the doubled quotes, so that each pass through it and fwrite
-# would double them again
-obs <- readr::read_csv(project$obsFile, col_types = readr::cols(.default = readr::col_character()), na = character(), trim_ws = FALSE,
-                       progress = FALSE)
-if ("checklist" %in% names(obs)) {
-  obs <- obs %>% filter(is.na(checklist) | checklist == "" | checklist == "listed")
-}
-# The records of the taxa restored to the list, which the list itself lacks, are those an earlier run added - removed,
-# as the others it added are, so that they are added afresh
-obs <- obs %>% filter(!(iNaturalistTaxonId %in% restored_ids))
-# The records of a taxon which has left the checklist since scripts/prepare_obs.R wrote them are no longer the list's. They are
-# removed, so that those of a taxon kept off the list are added below with the others, marked by its status
-left <- !(obs$iNaturalistTaxonId %in% listed_ids)
-if (any(left)) {
-  message("Removed ", sum(left), " records of taxa no longer on the checklist: ", paste(unique(obs$taxon_name[left]), collapse = ", "))
-}
-obs <- obs[!left, ]
-obs$checklist <- "listed"
-
-records <- records %>%
-  select(any_of(names(obs))) %>%
-  filter(!(clean(occurrenceID) != "" & occurrenceID %in% obs$occurrenceID)) %>%
-  mutate(across(everything(), ~ ifelse(is.na(.x), "", as.character(.x))))
-message("Added ", nrow(records), " records of ", n_distinct(records$iNaturalistTaxonId), " taxa kept off the list: ",
-        paste(names(table(records$checklist)), table(records$checklist), collapse = ", "))
-
-timedWrite(bind_rows(obs, records), project$obsFile)
+timedWrite(obs, project$obsFile)
 
 # ── 3. The taxa restored to the checklist ──────────────────
 

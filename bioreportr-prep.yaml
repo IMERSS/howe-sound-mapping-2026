@@ -20,16 +20,51 @@ data:
   # checked in), from adfsimon-bioinfo/Howe_Sound/2026_synthesis/rankings, read by scripts/assign_conservation_status.R
   # and the workflow
   conservationRanks: bc-cdc_full_2026-04-10-assigned.csv
-  # The sources of the ultimate checklist and catalogue above, built by scripts/prepare_ultimate_list.R - each a file of
-  # adfsimon-bioinfo, under its checkout named in scripts/project.R. The summary of the 2026 synthesis of the review:
+  # The sources of the ultimate checklist and catalogue above, built by scripts/prepare_ultimate_list.R. The records of the
+  # checklist's taxa, and the summary of its taxa, written by the workflow - paths from the project's root:
+  consolidatedRecords: workflow/synthesized/Howe_Sound_vascular_plant_records_consolidated.csv
+  workflowSummary: workflow/summaries/Tracheophyta_summary.csv
+  # The iNaturalist details of the taxa which the assignment of the summary's names lacks: those added to the checklist since, and
+  # the species held at species, shown above their infrataxa. Filled by scripts/prepare_summary_final.R, a file of tabular_data
+  addedTaxa: AHSBR_Tracheophyta_added-taxa_2026-06-16.csv
+  # Each of these is a file of adfsimon-bioinfo, under its checkout named in scripts/project.R. The summary of the 2026
+  # synthesis of the review:
   synthesisSummary: Howe_Sound/2026_synthesis/summary/Howe_Sound_Tracheophyta_summary_2026-04-20.csv
-  # The summary of the 2024 review, from which taxa recorded in the catalogue but missing from the 2026 summary are restored
+  # The summary of the 2024 review, from which taxa of the checklist missing from the 2026 summary are restored
   reviewSummary: Howe_Sound/review/Plantae_et_Chromista/vascular_plants/outputs/vascular_plant_summary_resynthesized_2024-11-14.csv
-  # The consolidated records of the review, which become the catalogue
-  consolidatedRecords: Howe_Sound/consolidate_records/Plantae_et_Chromista/vascular_plants/synthesized/Howe_Sound_vascular_plant_records_consolidated.csv
   # The entries of the 2026 summary not yet resolved to a taxon, set aside by scripts/prepare_ultimate_list.R - a file
   # of tabular_data
   unresolvedStubs: Howe_Sound_Tracheophyta_summary_2026-04-20_unresolved-stubs.csv
   # Corrections of the provincial conservation status of taxa whose rank or its year in the synthesis is out of date,
   # applied by scripts/prepare_ultimate_list.R - taxonName and provincial_conservation_status, as the checklist writes it
   provincialStatusCorrections: AHSBR_Tracheophyta_provincial-status-corrections_2026-11-14.csv
+  # The list of every name reported with the decision on it, written by the workflow, workflow/run_workflow.R, and its records, whose
+  # first and last are given in the review list - paths from the project's root
+  commonWorkingList: workflow/working_list/Howe_Sound_Tracheophyta_working_list.csv
+  reviewRecords:
+    - workflow/synthesized/Howe_Sound_vascular_plant_records_consolidated.csv
+    - workflow/synthesized/Howe_Sound_vascular_plant_records_not_on_summary.csv
+  # The review list, the workbook which reviewers fill in, and the answers collected from it, written by scripts/write_review_list.R
+  # and scripts/collect_review_answers.R, and given as paths from the project's root
+  reviewList: workflow/keys/Howe_Sound_Tracheophyta_review_list.xlsx
+  reviewAnswers: workflow/keys/review_sheet_answered.csv
+  # The penultimate working list: every taxon on the checklist, excluded or under review, up to date and in the columns of the
+  # reviewers' Google Sheet, to bring that up to date by hand. Written by scripts/write_penultimate_list.R, and not checked in
+  penultimateList: workflow/working_list/Howe_Sound_Tracheophyta_penultimate_list.csv
+  # Every name and iNaturalist id which each taxon of the checklist has had, each with the date since which it is known. Written by
+  # scripts/assign_accepted_names.R, which only ever adds to it: never delete it, since it outlives the files prepared afresh
+  nameHistory: AHSBR_Tracheophyta_name-history.csv
+  # The whole catalogue, in tabular_data, from which scripts/prepare_obs.R takes the records and fields which the site shows
+  ultimateCatalogue: AHSBR_Tracheophyta_ultimate-catalogue_2026-06-16.csv
+  # The checklist as assignBNames.js takes it, and what it writes: the checklist with the iNaturalist taxon of each name, those taxa and
+  # their parents, and any two names which it gave one taxon
+  summaryOrig: AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-orig.csv
+  summaryAssigned: AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-assigned.csv
+  summaryAssignedTaxa: AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-assigned-taxa.csv
+  summaryAssignedDupes: AHSBR_Tracheophyta_ultimate-merged-summary_2026-06-16-assigned-dupes.csv
+  # The taxa kept off the checklist, excluded or under review, prepared by scripts/prepare_set_aside_taxa.R, which assigns them to the iNaturalist
+  # taxonomy as assignBNames.js assigns the summary's: each with its iNaturalist id, and every taxon of the assignment with its parent. Read by
+  # scripts/prepare_obs.R, which brings in their records, and scripts/prepare_set_aside.R
+  setAsideOrig: AHSBR_Tracheophyta_set-aside-taxa_2026-06-16-orig.csv
+  setAsideAssigned: AHSBR_Tracheophyta_set-aside-taxa_2026-06-16-assigned.csv
+  setAsideAssignedTaxa: AHSBR_Tracheophyta_set-aside-taxa_2026-06-16-assigned-taxa.csv

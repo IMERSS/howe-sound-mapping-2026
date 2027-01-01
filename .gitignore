@@ -14,3 +14,9 @@ big_data
 
 moduleOverrides.json5
 moduleOverrides-inactive.json5
+
+# The review lists and what the reviewers fill in in them, with their initials and comments: this repository is public
+workflow/keys/*_review_list*.xlsx
+workflow/keys/review_sheet_answered*.csv
+workflow/working_list/*_penultimate_list*.csv
+~$*.xlsx
