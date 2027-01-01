@@ -27,8 +27,8 @@ nearer the middle, since so few records say little either way.
 
 **To look for a plant:**
 
-1. **Choose a plant.** The table lists the native plants, the highest EP first. Tick a species, and use *Filters* to
-   narrow the list by EP or conservation status.
+1. **Choose a plant.** The table opens on the native plants, the highest EP first. Tick a species, and use
+   *Filters* to change which plants are listed.
 2. **See where it grew.** Each circle on the map is a group of sightings treated as one population, coloured by its EP.
    Hover over one for its *Cluster EP*. A smaller *Population radius* can reveal sites where a plant has gone unseen
    even though it persists elsewhere. A ⚠ marks plants with records that have no coordinates and so cannot be mapped.

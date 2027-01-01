@@ -340,7 +340,7 @@ fluid.def("bioreportr.storyPage", {
             columns: "{storyPage}.taxonColumns",
             taxaFilters: {
                 $component: {
-                    allInput: "$compute:bioreportr.solowTaxa.input({storyPage}.annotatedTaxa, {storyPage}.taxaFilterRecords)"
+                    allInput: "{storyPage}.annotatedTaxa"
                 }
             }
         }

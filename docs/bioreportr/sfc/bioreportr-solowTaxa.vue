@@ -22,18 +22,23 @@
 fluid.registerNamespace("bioreportr.solowTaxa");
 bioreportr.solowTaxa.valueOf = record => Object.prototype.hasOwnProperty.call(record, "valueOf") ? record.valueOf : null;
 
-/**
- * The taxa of the analysis - those of the summary, with the values to which the filters' records fix its pane, e.g. native.
- * @param {TaxonRow[]} rows - The taxa
- * @param {Object[]} records - The records of the filters, each with any fixed values of this pane in `paneValues.Solow`
- * @return {TaxonRow[]} The taxa
- */
-bioreportr.solowTaxa.input = (rows, records) => bioreportr.summaryTaxaRows(rows).filter(row =>
-    records.every(({fieldName, paneValues}) => !paneValues?.Solow || paneValues.Solow.includes(row[fieldName])));
+// The choice of the native flora, with which the list opens, is left out of the URL, and that of every taxon held as "all"
+bioreportr.solowTaxa.nativeCodec = {
+    encode: function (state) {
+        const text = hortis.urlCodecs.keys.encode(state);
+        return text === "native" ? undefined : text || "all";
+    },
+    decode: text => text === "all" ? {} : hortis.urlCodecs.keys.decode(text || "native")
+};
 
-// The records of the filters with something to choose on this pane - those of paneFilters, if it names any for the pane
-bioreportr.solowTaxa.choices = (records, paneFilters) => records.filter(record => !record.paneValues?.Solow &&
-    (!paneFilters?.Solow || paneFilters.Solow.includes(record.filterName)));
+// Return a filter to the state in which the list opens
+bioreportr.solowTaxa.resetFilter = function (that) {
+    that.filterState = fluid.getGlobalValue(that.urlCodec).decode();
+};
+
+bioreportr.solowTaxa.urlKey = record => record.listFilter?.urlKey || record.fieldName;
+
+bioreportr.solowTaxa.urlCodec = record => record.listFilter?.urlCodec || "hortis.urlCodecs.keys";
 
 bioreportr.solowTaxa.count = rows => fluid.makeArray(fluid.unwrapProxy(rows)).length.toLocaleString();
 
@@ -42,14 +47,13 @@ fluid.def("bioreportr.solowTaxa", {
     // filterRecords: Object[]
     // columns: Object[] - the columns of the table, as for hortis.dataTable
     filterRecords: [],
-    filterChoices: "$compute:bioreportr.solowTaxa.choices({self}.filterRecords, {storyPage}.paneFilters)",
     columns: [],
     filtersCollapsed: true,
     toggleFilters: "$method:bioreportr.storyPage.toggleFilters({self})",
     taxaFilters: {
         $component: {
             $layers: "hortis.taxaFilters",
-            allInput: "$compute:bioreportr.solowTaxa.input({vizLoader}.taxa.allRows, {solowTaxa}.filterRecords)",
+            allInput: "$compute:bioreportr.summaryTaxaRows({vizLoader}.taxa.allRows)",
             filterComps: "{solowTaxa hortis.taxaFilter}"
         }
     },
@@ -57,11 +61,14 @@ fluid.def("bioreportr.solowTaxa", {
         $component: {
             $layers: "hortis.valueFilter",
             $for: {
-                source: "{solowTaxa}.filterChoices",
+                source: "{solowTaxa}.filterRecords",
                 valueAs: "record"
             },
             filterName: "{self}.record.filterName",
             fieldName: "{self}.record.fieldName",
+            urlKey: "$compute:bioreportr.solowTaxa.urlKey({self}.record)",
+            urlCodec: "$compute:bioreportr.solowTaxa.urlCodec({self}.record)",
+            reset: "$method:bioreportr.solowTaxa.resetFilter({self})",
             fieldValues: "{self}.record.fieldValues",
             // The labels shown for the values, if the project gives them - otherwise the values themselves
             fieldLabels: "{self}.record.fieldLabels",
@@ -132,13 +139,29 @@ fluid.def("bioreportr.solowTaxa", {
 /* The filters, the count and the search above the species list share two edges - their labels begin at one, and their choices
    and the search box at the other, in the columns of the filters of the other panes, as imerss-story.css styles them */
 .mxcw-solow-taxa .mxcw-taxa-filters-holder {
-    flex: none;
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
     padding: 2px 12px 2px 14px;
 }
 
+/* Opened, the filters scroll if the panel has less than the height they need, as those of the other panes do, so that the
+   first plants of the list stay in view to show each choice take effect */
 .mxcw-solow-taxa .imerss-taxa-filters {
-    flex: none;
+    flex: 0 1 auto;
     height: auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.mxcw-solow-taxa .imerss-filters-header {
+    flex: none;
+}
+
+.mxcw-solow-taxa .hortis-dataTable-wrap {
+    min-height: 96px;
 }
 
 .mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) {

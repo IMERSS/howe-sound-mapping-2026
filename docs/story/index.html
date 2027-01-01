@@ -255,6 +255,54 @@ fluid.def("bioreportr.storyData", {
 
 }).call(globalThis);
 //# sourceURL=bioreportr-storyData.vue</script>
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.storyPageLostPlants-0">(function () {
+"use strict";
+
+// The story page's wiring of the Lost Plants pane, whose gallery of "lost" plants is shown in place of the map - see
+// bioreportr-lostPlantsPane.vue. A project names bioreportr.storyPageLostPlants in the $layers of its
+// <project>-story.vue, together with bioreportr.atlasPanel. It has a file of its own, since a Single File Component is
+// loaded only when the layer named after its file is demanded
+
+// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
+var bioreportr = fluid.registerNamespace("bioreportr");
+
+fluid.def("bioreportr.storyPageLostPlants", {
+    $layers: ["fluid.sfcLayer","fluid.component"],
+    // The gallery of "lost" plants shown beside the Lost Plants pane, in place of the map
+    lostPlants: {
+        $component: {
+            $layers: "bioreportr.lostPlants"
+        }
+    },
+    paneMarkup: "$compute:bioreportr.lostPlants.paneMarkup({self}.lostPlants.markup)"
+});
+
+}).call(globalThis);
+//# sourceURL=../bioreportr/sfc/bioreportr-storyPageLostPlants.vue</script>
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.storyPageTraces-0">(function () {
+"use strict";
+
+// The story page's wiring of the opening pane, In Memory of Plants, whose timeline of plants' key moments plays across
+// the map - see bioreportr-tracesPane.vue. A project names bioreportr.storyPageTraces in the $layers of its
+// <project>-story.vue, together with bioreportr.atlasPanel. It has a file of its own, since a Single File Component is
+// loaded only when the layer named after its file is demanded
+
+// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
+var bioreportr = fluid.registerNamespace("bioreportr");
+
+fluid.def("bioreportr.storyPageTraces", {
+    $layers: ["fluid.sfcLayer","fluid.component"],
+    traces: {
+        $component: {
+            $layers: "bioreportr.traces"
+        }
+    },
+    // The classes of the story's left pane - those of the timeline, to which a project may add its own
+    leftPaneClass: "{self}.traces.leftPaneClass"
+});
+
+}).call(globalThis);
+//# sourceURL=../bioreportr/sfc/bioreportr-storyPageTraces.vue</script>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.storyPageProtectedAreas-0">(function () {
 "use strict";
 
@@ -341,54 +389,6 @@ bioreportr.protectedAreas.clearTaxonOnRegionChange = function (storyPage, region
 
 }).call(globalThis);
 //# sourceURL=../bioreportr/sfc/bioreportr-storyPageProtectedAreas.vue</script>
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.storyPageLostPlants-0">(function () {
-"use strict";
-
-// The story page's wiring of the Lost Plants pane, whose gallery of "lost" plants is shown in place of the map - see
-// bioreportr-lostPlantsPane.vue. A project names bioreportr.storyPageLostPlants in the $layers of its
-// <project>-story.vue, together with bioreportr.atlasPanel. It has a file of its own, since a Single File Component is
-// loaded only when the layer named after its file is demanded
-
-// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
-var bioreportr = fluid.registerNamespace("bioreportr");
-
-fluid.def("bioreportr.storyPageLostPlants", {
-    $layers: ["fluid.sfcLayer","fluid.component"],
-    // The gallery of "lost" plants shown beside the Lost Plants pane, in place of the map
-    lostPlants: {
-        $component: {
-            $layers: "bioreportr.lostPlants"
-        }
-    },
-    paneMarkup: "$compute:bioreportr.lostPlants.paneMarkup({self}.lostPlants.markup)"
-});
-
-}).call(globalThis);
-//# sourceURL=../bioreportr/sfc/bioreportr-storyPageLostPlants.vue</script>
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.storyPageTraces-0">(function () {
-"use strict";
-
-// The story page's wiring of the opening pane, In Memory of Plants, whose timeline of plants' key moments plays across
-// the map - see bioreportr-tracesPane.vue. A project names bioreportr.storyPageTraces in the $layers of its
-// <project>-story.vue, together with bioreportr.atlasPanel. It has a file of its own, since a Single File Component is
-// loaded only when the layer named after its file is demanded
-
-// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
-var bioreportr = fluid.registerNamespace("bioreportr");
-
-fluid.def("bioreportr.storyPageTraces", {
-    $layers: ["fluid.sfcLayer","fluid.component"],
-    traces: {
-        $component: {
-            $layers: "bioreportr.traces"
-        }
-    },
-    // The classes of the story's left pane - those of the timeline, to which a project may add its own
-    leftPaneClass: "{self}.traces.leftPaneClass"
-});
-
-}).call(globalThis);
-//# sourceURL=../bioreportr/sfc/bioreportr-storyPageTraces.vue</script>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.storyPage-0" fluid-client="" fluid-src="../vendor/@imerss/inat-components/dist/standalone.min.js" src="../vendor/@imerss/inat-components/dist/standalone.min.js"></script>
     <script data-fluid-indent="4" data-fluid-hydrated="" fluid-src="../vendor/papaparse/papaparse.min.js" id="fl-script-bioreportr.storyPage-1">/* @license
 Papa Parse
@@ -5177,7 +5177,7 @@ bioreportr.share.plantsShown = function (storyPage) {
 };
 
 // The keys of the hash which select no records by themselves
-bioreportr.share.paneKeys = ["pane", "gallery", "ep", "radius", "taxon", "plant", "record"];
+bioreportr.share.paneKeys = ["pane", "gallery", "ep", "introduction", "radius", "taxon", "plant", "record"];
 
 /**
  * The file of the page standing for what the story page shows when it is shared, so that the site it is shared on
@@ -5205,7 +5205,8 @@ bioreportr.share.file = function (storyPage, hash) {
         selection = bioreportr.share.representative(events.filter(event => event.year === latest).map(({taxon}) => ({row: rowById[taxon.id], records: 1})));
     } else if (paneKey === "Solow") {
         // The plants of the list stand in its order, the likeliest lost first
-        const shown = hash.ep || hash.provincial_concern ? read(storyPage.solowTaxa.taxaTable.displayRows) : [];
+        const keys = ["ep", ...read(storyPage.taxaFilterRecords).map(bioreportr.solowTaxa.urlKey)];
+        const shown = keys.some(key => hash[key]) ? read(storyPage.solowTaxa.taxaTable.displayRows) : [];
         const first = shown.find(bioreportr.share.hasOpenPhoto);
         selection = first && `selection-${first.id}.html`;
     } else if ((storyPage.activePane?.visibleFilters || hash.year) && Object.keys(hash).some(key => hortis.isValue(hash[key]) && !bioreportr.share.paneKeys.includes(key))) {
@@ -6161,7 +6162,7 @@ fluid.def("bioreportr.storyPage", {
             columns: "{storyPage}.taxonColumns",
             taxaFilters: {
                 $component: {
-                    allInput: "$compute:bioreportr.solowTaxa.input({storyPage}.annotatedTaxa, {storyPage}.taxaFilterRecords)"
+                    allInput: "{storyPage}.annotatedTaxa"
                 }
             }
         }
@@ -7727,19 +7728,19 @@ fluid.def("bioreportr.recordFilters", {
     // The filters shown, and applied, on each pane which doesn't show them all, by the pane's key - see
     // bioreportr.storyPage.filterShown. The Protected Areas pane, which assesses the native flora of the checklist by place, has
     // those of its status and concern; and Living Data, for curating records, those which find the records to be corrected,
-    // and the taxa kept off the list. Find the Plants has, beside its own of extirpation probability, that of concern alone,
-    // so as to leave its room to the list of plants
+    // and the taxa kept off the list
     paneFilters: {
         Protected: ["Status", "Introduction", "Conservation"],
-        Solow: ["Conservation"],
         Curation: ["Status", "Checklist", "Introduction", "Evidence", "Recorder", "Locality", "Time period"]
     },
     // The filters of the records by attributes of their taxa, each as bioreportr-taxonAttributeFilter.vue describes. They
     // define the filters of the extirpation risk pane's table of taxa too, so that each has one definition
     taxaFilterRecords: [
-        // The Protected Areas and Find the Plants panes are of the native flora alone, so have no choice of it to show
+        // The Protected Areas pane is of the native flora alone, so has no choice of it to show. The list of Find the Plants
+        // opens on the native flora, from which its own filter departs, held apart from that of the records in the URL
         {filterName: "Introduction", fieldName: "introduction_status", fieldValues: ["native", "exotic", "unknown"],
-            fieldLabels: ["Native", "Exotic", "Unknown"], paneValues: {Protected: ["native"], Solow: ["native"]}},
+            fieldLabels: ["Native", "Exotic", "Unknown"], paneValues: {Protected: ["native"]},
+            listFilter: {urlKey: "introduction", urlCodec: "bioreportr.solowTaxa.nativeCodec"}},
         {filterName: "Conservation", fieldName: "provincial_concern", fieldValues: ["concern", "secure"],
             fieldLabels: ["Of concern", "Secure"]},
         {filterName: "Graminoid", fieldName: "graminoid", fieldValues: ["graminoid", "non-graminoid"], valueOf: "hortis.graminoidValue",
@@ -8455,18 +8456,23 @@ hortis.dataTable.navigate = function (that, scrollEl, move) {
 fluid.registerNamespace("bioreportr.solowTaxa");
 bioreportr.solowTaxa.valueOf = record => Object.prototype.hasOwnProperty.call(record, "valueOf") ? record.valueOf : null;
 
-/**
- * The taxa of the analysis - those of the summary, with the values to which the filters' records fix its pane, e.g. native.
- * @param {TaxonRow[]} rows - The taxa
- * @param {Object[]} records - The records of the filters, each with any fixed values of this pane in `paneValues.Solow`
- * @return {TaxonRow[]} The taxa
- */
-bioreportr.solowTaxa.input = (rows, records) => bioreportr.summaryTaxaRows(rows).filter(row =>
-    records.every(({fieldName, paneValues}) => !paneValues?.Solow || paneValues.Solow.includes(row[fieldName])));
+// The choice of the native flora, with which the list opens, is left out of the URL, and that of every taxon held as "all"
+bioreportr.solowTaxa.nativeCodec = {
+    encode: function (state) {
+        const text = hortis.urlCodecs.keys.encode(state);
+        return text === "native" ? undefined : text || "all";
+    },
+    decode: text => text === "all" ? {} : hortis.urlCodecs.keys.decode(text || "native")
+};
 
-// The records of the filters with something to choose on this pane - those of paneFilters, if it names any for the pane
-bioreportr.solowTaxa.choices = (records, paneFilters) => records.filter(record => !record.paneValues?.Solow &&
-    (!paneFilters?.Solow || paneFilters.Solow.includes(record.filterName)));
+// Return a filter to the state in which the list opens
+bioreportr.solowTaxa.resetFilter = function (that) {
+    that.filterState = fluid.getGlobalValue(that.urlCodec).decode();
+};
+
+bioreportr.solowTaxa.urlKey = record => record.listFilter?.urlKey || record.fieldName;
+
+bioreportr.solowTaxa.urlCodec = record => record.listFilter?.urlCodec || "hortis.urlCodecs.keys";
 
 bioreportr.solowTaxa.count = rows => fluid.makeArray(fluid.unwrapProxy(rows)).length.toLocaleString();
 
@@ -8475,14 +8481,13 @@ fluid.def("bioreportr.solowTaxa", {
     // filterRecords: Object[]
     // columns: Object[] - the columns of the table, as for hortis.dataTable
     filterRecords: [],
-    filterChoices: "$compute:bioreportr.solowTaxa.choices({self}.filterRecords, {storyPage}.paneFilters)",
     columns: [],
     filtersCollapsed: true,
     toggleFilters: "$method:bioreportr.storyPage.toggleFilters({self})",
     taxaFilters: {
         $component: {
             $layers: "hortis.taxaFilters",
-            allInput: "$compute:bioreportr.solowTaxa.input({vizLoader}.taxa.allRows, {solowTaxa}.filterRecords)",
+            allInput: "$compute:bioreportr.summaryTaxaRows({vizLoader}.taxa.allRows)",
             filterComps: "{solowTaxa hortis.taxaFilter}"
         }
     },
@@ -8490,11 +8495,14 @@ fluid.def("bioreportr.solowTaxa", {
         $component: {
             $layers: "hortis.valueFilter",
             $for: {
-                source: "{solowTaxa}.filterChoices",
+                source: "{solowTaxa}.filterRecords",
                 valueAs: "record"
             },
             filterName: "{self}.record.filterName",
             fieldName: "{self}.record.fieldName",
+            urlKey: "$compute:bioreportr.solowTaxa.urlKey({self}.record)",
+            urlCodec: "$compute:bioreportr.solowTaxa.urlCodec({self}.record)",
+            reset: "$method:bioreportr.solowTaxa.resetFilter({self})",
             fieldValues: "{self}.record.fieldValues",
             // The labels shown for the values, if the project gives them - otherwise the values themselves
             fieldLabels: "{self}.record.fieldLabels",
@@ -8550,13 +8558,29 @@ fluid.def("bioreportr.solowTaxa", {
 /* The filters, the count and the search above the species list share two edges - their labels begin at one, and their choices
    and the search box at the other, in the columns of the filters of the other panes, as imerss-story.css styles them */
 .mxcw-solow-taxa .mxcw-taxa-filters-holder {
-    flex: none;
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
     padding: 2px 12px 2px 14px;
 }
 
+/* Opened, the filters scroll if the panel has less than the height they need, as those of the other panes do, so that the
+   first plants of the list stay in view to show each choice take effect */
 .mxcw-solow-taxa .imerss-taxa-filters {
-    flex: none;
+    flex: 0 1 auto;
     height: auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.mxcw-solow-taxa .imerss-filters-header {
+    flex: none;
+}
+
+.mxcw-solow-taxa .hortis-dataTable-wrap {
+    min-height: 96px;
 }
 
 .mxcw-solow-taxa :is(#imerss-main-filters, .imerss-taxa-filters) {
@@ -8646,167 +8670,6 @@ fluid.def("bioreportr.solowTaxonInfo", {
 
 }).call(globalThis);
 //# sourceURL=../bioreportr/sfc/bioreportr-solowTaxonInfo.vue</script>
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.listInvite-0">(function () {
-"use strict";
-
-// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
-var bioreportr = fluid.registerNamespace("bioreportr");
-// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
-var hortis = fluid.registerNamespace("hortis");
-fluid.registerNamespace("bioreportr.listInvite");
-
-// The invitation to make a list, a tile laid over the Atlas's map on first view - see bioreportr-storyPage.vue's slot
-// listInvite. It is closed by its X, which is remembered for the rest of the visit, or by making a selection of a place
-fluid.def("bioreportr.listInvite", {
-    $layers: ["fluid.sfcLayer","fluid.component"],
-    // The panes on which the invitation is shown
-    panes: ["Status"],
-    // The key under which its closing is remembered in the browser's storage
-    storageKey: "bioreportr-list-invite-closed",
-    // Whether the invitation was closed earlier in the visit, as remembered in the browser's storage
-    storedDismissal: "$compute:bioreportr.listInvite.storedDismissal({self}.storageKey, {global})",
-    // Whether the invitation has been closed in this view of the page
-    dismissed: false,
-    hasSelection: "$compute:bioreportr.listInvite.hasSelection({storyPage}.selectedRegion, {storyPage}.map.polygonDraw.filterState, {storyPage}.map.gridSelector.filterState)",
-    shown: `$compute:bioreportr.listInvite.shown({storyPage}.activePaneKey, {self}.panes, {self}.storedDismissal, {self}.dismissed,
-        {self}.hasSelection)`,
-    close: "$method:bioreportr.listInvite.close({self}, {self}.storageKey, {global})",
-    draw: "$method:bioreportr.listInvite.draw({self}, {storyPage})",
-    // A button over the map clears the area drawn, which the shape tool's own bin does less plainly
-    hasPolygon: "$compute:bioreportr.listInvite.hasPolygon({storyPage}.map.polygonDraw.filterState)",
-    clearArea: "$method:bioreportr.listInvite.clearArea({storyPage})",
-    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
-"template":{"sfcLayer":"bioreportr.listInvite"}}}
-});
-
-/**
- * Determine whether the invitation was closed earlier in the visit, as remembered in the browser's storage.
- * @param {String} storageKey - The key under which its closing is remembered
- * @param {Window} window - The window of the page
- * @return {Boolean} `true` if it was closed
- */
-bioreportr.listInvite.storedDismissal = function (storageKey, window) {
-    let closed = false;
-    try {
-        closed = window.sessionStorage.getItem(storageKey) === "true";
-    } catch (e) {
-        // A browser without storage remembers nothing, and the invitation is shown afresh
-        closed = false;
-    }
-    return closed;
-};
-
-bioreportr.listInvite.hasSelection = (region, polygons, cell) => !!region || fluid.makeArray(fluid.unwrapProxy(polygons)).length > 0 ||
-    hortis.isValue(fluid.unwrapProxy(cell)) && !(Array.isArray(fluid.unwrapProxy(cell)) && fluid.unwrapProxy(cell).length === 0) &&
-    !(typeof(fluid.unwrapProxy(cell)) === "object" && Object.keys(fluid.unwrapProxy(cell) || {}).length === 0);
-
-bioreportr.listInvite.shown = (activePaneKey, panes, storedDismissal, dismissed, hasSelection) => fluid.makeArray(panes).includes(activePaneKey) &&
-    !storedDismissal && !dismissed && !hasSelection;
-
-bioreportr.listInvite.close = function (that, storageKey, window) {
-    that.dismissed = true;
-    try {
-        window.sessionStorage.setItem(storageKey, "true");
-    } catch (e) {
-        // A browser without storage shows the invitation again when the page reloads
-    }
-};
-
-bioreportr.listInvite.hasPolygon = polygons => (fluid.unwrapProxy(polygons) || []).length > 0;
-
-bioreportr.listInvite.clearArea = function (storyPage) {
-    storyPage.map.polygonDraw.reset();
-};
-
-/**
- * Start drawing an area on the map, as the shape tool at its top left does, the invitation stepping aside for this view.
- * @param {bioreportr.listInvite} that - The invitation
- * @param {bioreportr.storyPage} storyPage - The story page
- */
-bioreportr.listInvite.draw = function (that, storyPage) {
-    that.dismissed = true;
-    const record = fluid.unwrapProxy(storyPage.map.polygonDraw.mapboxDraw);
-    record?.draw?.changeMode("draw_polygon");
-};
-
-}).call(globalThis);
-//# sourceURL=../bioreportr/sfc/bioreportr-listInvite.vue</script>
-    <style data-fluid-indent="4" data-fluid-hydrated="" id="fl-style-bioreportr.listInvite-0">
-/* The invitation to make a list, over the Atlas's map - see bioreportr.listInvite */
-.mxcw-list-invite {
-    position: absolute;
-    top: 12px;
-    left: 56px;
-    z-index: 6;
-    max-width: 340px;
-    padding: 12px 14px;
-    color: #eefaff;
-    background: rgba(13, 48, 64, 0.94);
-    border-top: 3px solid #FDF2CE;
-    border-radius: var(--data-table-radius, 6px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    font-size: var(--story-data);
-}
-
-.mxcw-list-invite h3 {
-    margin: 0 20px 6px 0;
-    font-size: var(--story-body);
-    font-weight: 700;
-    color: #FDF2CE;
-}
-
-.mxcw-list-invite p {
-    margin: 0 0 8px;
-}
-
-/* The link to the Protected Areas pane, whose areas may be listed too */
-.mxcw-list-invite .mxcw-list-invite-link {
-    color: #FDF2CE;
-    text-decoration: underline;
-}
-
-.mxcw-list-invite-close {
-    position: absolute;
-    top: 6px;
-    right: 8px;
-    padding: 0 4px;
-    font-size: 18px;
-    line-height: 1;
-    color: #eefaff;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-/* The button clearing the area drawn, at the top right of the map */
-.mxcw-clear-area {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 6;
-    padding: 4px 12px;
-    font-size: var(--story-data);
-    font-weight: 700;
-    color: #0b2430;
-    background: #FDF2CE;
-    border: none;
-    border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    cursor: pointer;
-}
-
-.mxcw-list-invite-draw {
-    padding: 3px 10px;
-    font: inherit;
-    font-weight: 700;
-    color: #0b2430;
-    background: #FDF2CE;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-}
-
-/*# sourceURL=../bioreportr/sfc/bioreportr-listInvite.vue*/</style>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.list-2">(function () {
 "use strict";
 
@@ -9385,242 +9248,167 @@ bioreportr.list.fileName = function (that, window, area) {
 }
 
 /*# sourceURL=../bioreportr/sfc/bioreportr-list.vue*/</style>
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.taxonAttributeFilter-4">(function () {
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.listInvite-0">(function () {
 "use strict";
 
-// Filters the records by an attribute of their taxa, e.g. their introduction status or their conservation concern, as
-// the reporting status filter filters them by the status of their taxa - see bioreportr-statusFilter.vue. Each is
-// defined by a record of the story's taxaFilterRecords, which define the filters of the extirpation risk pane's table of
-// taxa too, so that each filter has one definition, with the same name and values, wherever it is used:
-//   filterName  - its name, e.g. "Introduction"
-//   fieldName   - the field of the taxa holding the attribute, e.g. "introduction_status"
-//   fieldValues - its values, in their order, and fieldLabels, the label of each
-//   valueOf     - optionally, the global name of a function computing the value from a taxon, e.g. hortis.graminoidValue
-//   urlKey      - optionally, the key under which its state is held in the URL, by default its fieldName - which is
-//                 that of the extirpation risk pane's filter of the same record too, so that the two are one in the URL,
-//                 a value chosen in either being chosen in both
-//   paneValues  - optionally, the values to which it is fixed on a pane, by the pane's key, e.g. {Protected: ["native"]}
-//                 for a pane which assesses only the native flora - applied there, and not shown
-// No value chosen leaves the records unfiltered. A taxon kept off the checklist is filtered by its attributes as any
-// other - see bioreportr.checklistStatusFilter
-fluid.def("bioreportr.taxonAttributeFilter", {
-    $layers: ["fluid.sfcLayer","hortis.obsFilter","hortis.urlMappedFilter"],
-    // record: Object - the filter's record, as above
-    filterName: "{self}.record.filterName",
-    urlKey: "$compute:bioreportr.taxonAttributeFilter.urlKey({self}.record)",
-    urlCodec: "hortis.urlCodecs.keys",
-    filterState: {},
-    // Shown and applied on the panes the story's paneFilters names for it - see bioreportr.storyPage.filterShown
-    isActive: "$compute:bioreportr.storyPage.filterShown({storyPage}.paneFilters, {self}.filterName, {storyPage}.activePaneKey, {storyPage}.activePane.visibleFilters)",
-    // The values to which the pane shown fixes the filter, if any, when there is nothing in it to choose
-    fixed: "$compute:bioreportr.taxonAttributeFilter.fixed({self}.record, {storyPage}.activePaneKey)",
-    isShown: "$compute:bioreportr.taxonAttributeFilter.isShown({self}.isActive, {self}.fixed)",
-    chosen: "$compute:bioreportr.taxonAttributeFilter.chosen({self}.filterState, {self}.fixed)",
-    idsByValue: "$compute:bioreportr.taxonAttributeFilter.idsByValue({vizLoader}.taxa.rowById, {self}.record)",
-    predicates: "$compute:bioreportr.taxonAttributeFilter.predicates({self}.chosen, {self}.idsByValue)",
-    filterSummary: "$compute:bioreportr.taxonAttributeFilter.summarise({self}.chosen, {self}.record, {self}.fixed)",
-    rows: {
-        $component: {
-            $layers: "hortis.verbatimSlot",
-            markup: "$compute:bioreportr.taxonAttributeFilter.rowsMarkup({taxonAttributeFilter}.record, {taxonAttributeFilter}.chosen)"
-        }
-    },
-    toggle: "$method:bioreportr.taxonAttributeFilter.toggle({self}, {0}:value)",
-    reset: "$method:bioreportr.taxonAttributeFilter.reset({self})",
-    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
-"template":{"sfcLayer":"bioreportr.taxonAttributeFilter"}}}
-});
+// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
+var bioreportr = fluid.registerNamespace("bioreportr");
+// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
+var hortis = fluid.registerNamespace("hortis");
+fluid.registerNamespace("bioreportr.listInvite");
 
-fluid.registerNamespace("bioreportr.taxonAttributeFilter");
-
-bioreportr.taxonAttributeFilter.urlKey = record => record.urlKey || record.fieldName;
-
-bioreportr.taxonAttributeFilter.fixed = (record, activePaneKey) => record.paneValues?.[activePaneKey] || null;
-
-bioreportr.taxonAttributeFilter.isShown = (isActive, fixed) => isActive && !fixed;
-
-/**
- * The values chosen - those to which the pane fixes the filter, if it does, or else those chosen in it.
- * @param {Object<String, Boolean>} filterState - The values chosen, as held in the URL
- * @param {String[]|null} fixed - The values to which the pane fixes the filter
- * @return {String[]} The values
- */
-bioreportr.taxonAttributeFilter.chosen = (filterState, fixed) => fixed || Object.keys(filterState || {}).filter(key => filterState[key]);
-
-/**
- * Index the taxa by the value of the filter's attribute - those of the summary, and any kept off the checklist.
- * @param {Object<String, TaxonRow>} rowById - The taxa, by id
- * @param {Object} record - The filter's record
- * @return {Map<String, String[]>} The ids of the taxa of each value
- */
-bioreportr.taxonAttributeFilter.idsByValue = function (rowById, record) {
-    // valueOf read only as the record's own, since every object inherits a method of that name - as in bioreportr.solowTaxa
-    const own = Object.prototype.hasOwnProperty.call(record, "valueOf") ? record.valueOf : null;
-    const valueOf = own ? fluid.getGlobalValue(own) : row => row[record.fieldName];
-    const togo = new Map();
-    Object.values(fluid.unwrapProxy(rowById) || {}).forEach(row => {
-        if (String(row.inSummary) === "1" || row.checklist_status) {
-            const value = String(valueOf(row, record.fieldName) ?? "").trim();
-            if (!togo.has(value)) {
-                togo.set(value, []);
-            }
-            togo.get(value).push(String(row.id));
-        }
-    });
-    return togo;
-};
-
-/**
- * The predicates of the filter - the records of the taxa of the values chosen, or none if none is.
- * @param {String[]} chosen - The values chosen
- * @param {Map<String, String[]>} idsByValue - The ids of the taxa of each value
- * @return {Object[]} The predicates
- */
-bioreportr.taxonAttributeFilter.predicates = (chosen, idsByValue) => chosen.length ?
-    [{field: "iNaturalistTaxonId", op: "in", value: chosen.flatMap(value => idsByValue.get(value) || [])}] : [];
-
-bioreportr.taxonAttributeFilter.summarise = (chosen, record, fixed) => chosen.length && !fixed ?
-    `${record.filterName}: ${chosen.map(value => record.fieldLabels?.[record.fieldValues.indexOf(value)] || value).join(", ")}` : "";
-
-/**
- * Render the filter's rows, one checkbox for each of its values.
- * @param {Object} record - The filter's record
- * @param {String[]} chosen - The values chosen
- * @return {String} The markup of the rows
- */
-bioreportr.taxonAttributeFilter.rowsMarkup = function (record, chosen) {
-    const encode = hortis.dataTable.encode;
-    return record.fieldValues.map((value, i) => `<div class="imerss-filter-row">
-        <div class="imerss-row-checkbox"><span class="pretty p-icon">
-            <input type="checkbox" class="checklist-check" data-value="${encode(value)}"${chosen.includes(value) ? " checked" : ""}/>
-            <span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span>
-        </span></div>
-        <div class="imerss-row-label">${encode(record.fieldLabels?.[i] || value)}</div>
-    </div>`).join("");
-};
-
-bioreportr.taxonAttributeFilter.toggle = function (that, value) {
-    const state = {...(that.filterState || {})};
-    state[value] = !state[value];
-    that.filterState = Object.fromEntries(Object.entries(state).filter(([, on]) => on));
-};
-
-bioreportr.taxonAttributeFilter.reset = function (that) {
-    that.filterState = {};
-};
-
-bioreportr.taxonAttributeFilter.click = function (event, that) {
-    const input = event.target.closest("input[data-value]");
-    if (input) {
-        that.toggle(input.dataset.value);
-    }
-};
-
-}).call(globalThis);
-//# sourceURL=../bioreportr/sfc/bioreportr-taxonAttributeFilter.vue</script>
-    <link data-fluid-indent="4" data-fluid-hydrated="" id="fl-style-bioreportr.taxonAttributeFilter-0" href="../vendor/pretty-checkbox/dist/pretty-checkbox.min.css" rel="stylesheet">
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.collectorFilter-2">(function () {
-"use strict";
-
-// Filters observations by a single collector chosen with an autocomplete
-fluid.def("hortis.collectorFilter", {
-    $layers: ["fluid.sfcLayer","hortis.autocompleteHost","hortis.obsDrivenFilter","hortis.urlMappedFilter"],
-    filterName: "Collector",
-    fieldName: "recordedBy",
-    controlId: "fli-imerss-collector",
-    placeholder: "Volunteer name",
-    filterState: null,
-    // TODO: This is lazy, we really want it computed at any "idle time" so as not to delay 3rd keystroke
-    allCollectors: "$compute:hortis.computeAllCollectors({self}.pkg, {self}.fieldName)",
-    filterSummary: "$compute:hortis.collectorFilter.summarise({self}.filterState, {self}.filterName)",
-    predicates: "$compute:hortis.collectorFilter.predicates({self}.filterState, {self}.fieldName)",
-    reset: "$method:hortis.collectorFilter.reset({self}, {global}.document)",
-    queryAutocomplete: "$method:hortis.queryAutocompleteCollector({self}.allCollectors, {0}:query, {1}:callback)",
-    confirmAutocomplete: "$method:hortis.collectorFilter.confirm({self}, {0}:selection)",
-    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
-"template":{"sfcLayer":"hortis.collectorFilter"}}}
-});
-
-hortis.collectorFilter.confirm = function (that, selection) {
-    // accessible-autocomplete confirms with undefined when the input is cleared or blurred without a choice
-    if (selection) {
-        that.filterState = selection;
-    }
-};
-
-hortis.collectorFilter.reset = function (that, dokkument) {
-    that.filterState = null;
-    hortis.autocomplete.clear(dokkument, that.controlId);
-};
-
-/**
- * Summarise a filter which is active when any value has been chosen.
- * @param {any} filterState - The chosen value, or a falsy value if none has been chosen
- * @param {String} filterName - The name of the filter
- * @return {FilterSummary} The summary of the filter
- */
-hortis.collectorFilter.summarise = function (filterState, filterName) {
-    return {
-        count: filterState ? 1 : 0,
-        title: "Filtering by a single " + filterName.toLowerCase()
-    };
-};
-
-/**
- * Find every collector named by the observations, whose field may name several separated by semicolons.
- * @param {VizPackage} pkg - The data package
- * @param {String} fieldName - The field naming the collectors
- * @return {String[]} The collectors
- */
-hortis.computeAllCollectors = function (pkg, fieldName) {
-    const collectors = new Set();
-    hortis.distinctObs(pkg, null, fieldName).forEach(value => value.split(";").forEach(lump => collectors.add(lump.trim())));
-    return [...collectors].filter(collector => collector);
-};
-
-/**
- * Compute the predicates of a filter of the observations to those whose field includes a chosen value.
- * @param {String|null} filterState - The chosen value, or null if none is chosen
- * @param {String} fieldName - The field
- * @return {Object[]} The predicates
- */
-hortis.collectorFilter.predicates = (filterState, fieldName) => filterState ? [{field: fieldName, op: "contains", value: filterState}] : [];
-
-hortis.queryAutocompleteCollector = function (allCollectors, query, callback) {
-    const lowerQuery = query.toLowerCase();
-    callback(query.length < 3 ? [] : allCollectors.filter(collector => collector.toLowerCase().includes(lowerQuery)));
-};
-
-}).call(globalThis);
-//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/filters/hortis-collectorFilter.vue</script>
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.recordReporter-1">(function () {
-"use strict";
-
-// Reports how many observations survive the filters and selections
-fluid.def("hortis.recordReporter", {
+// The invitation to make a list, a tile laid over the Atlas's map on first view - see bioreportr-storyPage.vue's slot
+// listInvite. It is closed by its X, which is remembered for the rest of the visit, or by making a selection of a place
+fluid.def("bioreportr.listInvite", {
     $layers: ["fluid.sfcLayer","fluid.component"],
-    // filtered: Selection - the observations shown
-    // all: Selection - every observation
-    counts: "$compute:hortis.recordReporter.renderModel({self}.filtered, {self}.all)",
+    // The panes on which the invitation is shown
+    panes: ["Status"],
+    // The key under which its closing is remembered in the browser's storage
+    storageKey: "bioreportr-list-invite-closed",
+    // Whether the invitation was closed earlier in the visit, as remembered in the browser's storage
+    storedDismissal: "$compute:bioreportr.listInvite.storedDismissal({self}.storageKey, {global})",
+    // Whether the invitation has been closed in this view of the page
+    dismissed: false,
+    hasSelection: "$compute:bioreportr.listInvite.hasSelection({storyPage}.selectedRegion, {storyPage}.map.polygonDraw.filterState, {storyPage}.map.gridSelector.filterState)",
+    shown: `$compute:bioreportr.listInvite.shown({storyPage}.activePaneKey, {self}.panes, {self}.storedDismissal, {self}.dismissed,
+        {self}.hasSelection)`,
+    close: "$method:bioreportr.listInvite.close({self}, {self}.storageKey, {global})",
+    draw: "$method:bioreportr.listInvite.draw({self}, {storyPage})",
+    // A button over the map clears the area drawn, which the shape tool's own bin does less plainly
+    hasPolygon: "$compute:bioreportr.listInvite.hasPolygon({storyPage}.map.polygonDraw.filterState)",
+    clearArea: "$method:bioreportr.listInvite.clearArea({storyPage})",
     view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
-"template":{"sfcLayer":"hortis.recordReporter"}}}
+"template":{"sfcLayer":"bioreportr.listInvite"}}}
 });
 
 /**
- * Render the counts of the observations shown and of all of them.
- * @param {Selection} filtered - The observations shown
- * @param {Selection} all - Every observation
- * @return {Object} Members `filteredRows` and `allRows`, the counts formatted
+ * Determine whether the invitation was closed earlier in the visit, as remembered in the browser's storage.
+ * @param {String} storageKey - The key under which its closing is remembered
+ * @param {Window} window - The window of the page
+ * @return {Boolean} `true` if it was closed
  */
-hortis.recordReporter.renderModel = function (filtered, all) {
-    return {
-        filteredRows: hortis.formatInt(filtered.count),
-        allRows: hortis.formatInt(all.count)
-    };
+bioreportr.listInvite.storedDismissal = function (storageKey, window) {
+    let closed = false;
+    try {
+        closed = window.sessionStorage.getItem(storageKey) === "true";
+    } catch (e) {
+        // A browser without storage remembers nothing, and the invitation is shown afresh
+        closed = false;
+    }
+    return closed;
+};
+
+bioreportr.listInvite.hasSelection = (region, polygons, cell) => !!region || fluid.makeArray(fluid.unwrapProxy(polygons)).length > 0 ||
+    hortis.isValue(fluid.unwrapProxy(cell)) && !(Array.isArray(fluid.unwrapProxy(cell)) && fluid.unwrapProxy(cell).length === 0) &&
+    !(typeof(fluid.unwrapProxy(cell)) === "object" && Object.keys(fluid.unwrapProxy(cell) || {}).length === 0);
+
+bioreportr.listInvite.shown = (activePaneKey, panes, storedDismissal, dismissed, hasSelection) => fluid.makeArray(panes).includes(activePaneKey) &&
+    !storedDismissal && !dismissed && !hasSelection;
+
+bioreportr.listInvite.close = function (that, storageKey, window) {
+    that.dismissed = true;
+    try {
+        window.sessionStorage.setItem(storageKey, "true");
+    } catch (e) {
+        // A browser without storage shows the invitation again when the page reloads
+    }
+};
+
+bioreportr.listInvite.hasPolygon = polygons => (fluid.unwrapProxy(polygons) || []).length > 0;
+
+bioreportr.listInvite.clearArea = function (storyPage) {
+    storyPage.map.polygonDraw.reset();
+};
+
+/**
+ * Start drawing an area on the map, as the shape tool at its top left does, the invitation stepping aside for this view.
+ * @param {bioreportr.listInvite} that - The invitation
+ * @param {bioreportr.storyPage} storyPage - The story page
+ */
+bioreportr.listInvite.draw = function (that, storyPage) {
+    that.dismissed = true;
+    const record = fluid.unwrapProxy(storyPage.map.polygonDraw.mapboxDraw);
+    record?.draw?.changeMode("draw_polygon");
 };
 
 }).call(globalThis);
-//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/core/hortis-recordReporter.vue</script>
+//# sourceURL=../bioreportr/sfc/bioreportr-listInvite.vue</script>
+    <style data-fluid-indent="4" data-fluid-hydrated="" id="fl-style-bioreportr.listInvite-0">
+/* The invitation to make a list, over the Atlas's map - see bioreportr.listInvite */
+.mxcw-list-invite {
+    position: absolute;
+    top: 12px;
+    left: 56px;
+    z-index: 6;
+    max-width: 340px;
+    padding: 12px 14px;
+    color: #eefaff;
+    background: rgba(13, 48, 64, 0.94);
+    border-top: 3px solid #FDF2CE;
+    border-radius: var(--data-table-radius, 6px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    font-size: var(--story-data);
+}
+
+.mxcw-list-invite h3 {
+    margin: 0 20px 6px 0;
+    font-size: var(--story-body);
+    font-weight: 700;
+    color: #FDF2CE;
+}
+
+.mxcw-list-invite p {
+    margin: 0 0 8px;
+}
+
+/* The link to the Protected Areas pane, whose areas may be listed too */
+.mxcw-list-invite .mxcw-list-invite-link {
+    color: #FDF2CE;
+    text-decoration: underline;
+}
+
+.mxcw-list-invite-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    padding: 0 4px;
+    font-size: 18px;
+    line-height: 1;
+    color: #eefaff;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* The button clearing the area drawn, at the top right of the map */
+.mxcw-clear-area {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 6;
+    padding: 4px 12px;
+    font-size: var(--story-data);
+    font-weight: 700;
+    color: #0b2430;
+    background: #FDF2CE;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+}
+
+.mxcw-list-invite-draw {
+    padding: 3px 10px;
+    font: inherit;
+    font-weight: 700;
+    color: #0b2430;
+    background: #FDF2CE;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/*# sourceURL=../bioreportr/sfc/bioreportr-listInvite.vue*/</style>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.timePeriodFilter-1">(function () {
 "use strict";
 
@@ -9760,6 +9548,264 @@ bioreportr.timePeriodFilter.reset = function (that) {
 
 }).call(globalThis);
 //# sourceURL=../bioreportr/sfc/bioreportr-timePeriodFilter.vue</script>
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.taxonAttributeFilter-4">(function () {
+"use strict";
+
+// Filters the records by an attribute of their taxa, e.g. their introduction status or their conservation concern, as
+// the reporting status filter filters them by the status of their taxa - see bioreportr-statusFilter.vue. Each is
+// defined by a record of the story's taxaFilterRecords, which define the filters of the extirpation risk pane's table of
+// taxa too, so that each filter has one definition, with the same name and values, wherever it is used:
+//   filterName  - its name, e.g. "Introduction"
+//   fieldName   - the field of the taxa holding the attribute, e.g. "introduction_status"
+//   fieldValues - its values, in their order, and fieldLabels, the label of each
+//   valueOf     - optionally, the global name of a function computing the value from a taxon, e.g. hortis.graminoidValue
+//   urlKey      - optionally, the key under which its state is held in the URL, by default its fieldName - which is
+//                 that of the extirpation risk pane's filter of the same record too, so that the two are one in the URL,
+//                 a value chosen in either being chosen in both
+//   paneValues  - optionally, the values to which it is fixed on a pane, by the pane's key, e.g. {Protected: ["native"]}
+//                 for a pane which assesses only the native flora - applied there, and not shown
+//   listFilter  - optionally, the urlKey and urlCodec of the extirpation risk pane's filter of the record, for one which
+//                 holds a state of its own there, e.g. to open on the native flora - see bioreportr-solowTaxa.vue
+// No value chosen leaves the records unfiltered. A taxon kept off the checklist is filtered by its attributes as any
+// other - see bioreportr.checklistStatusFilter
+fluid.def("bioreportr.taxonAttributeFilter", {
+    $layers: ["fluid.sfcLayer","hortis.obsFilter","hortis.urlMappedFilter"],
+    // record: Object - the filter's record, as above
+    filterName: "{self}.record.filterName",
+    urlKey: "$compute:bioreportr.taxonAttributeFilter.urlKey({self}.record)",
+    urlCodec: "hortis.urlCodecs.keys",
+    filterState: {},
+    // Shown and applied on the panes the story's paneFilters names for it - see bioreportr.storyPage.filterShown
+    isActive: "$compute:bioreportr.storyPage.filterShown({storyPage}.paneFilters, {self}.filterName, {storyPage}.activePaneKey, {storyPage}.activePane.visibleFilters)",
+    // The values to which the pane shown fixes the filter, if any, when there is nothing in it to choose
+    fixed: "$compute:bioreportr.taxonAttributeFilter.fixed({self}.record, {storyPage}.activePaneKey)",
+    isShown: "$compute:bioreportr.taxonAttributeFilter.isShown({self}.isActive, {self}.fixed)",
+    chosen: "$compute:bioreportr.taxonAttributeFilter.chosen({self}.filterState, {self}.fixed)",
+    idsByValue: "$compute:bioreportr.taxonAttributeFilter.idsByValue({vizLoader}.taxa.rowById, {self}.record)",
+    predicates: "$compute:bioreportr.taxonAttributeFilter.predicates({self}.chosen, {self}.idsByValue)",
+    filterSummary: "$compute:bioreportr.taxonAttributeFilter.summarise({self}.chosen, {self}.record, {self}.fixed)",
+    rows: {
+        $component: {
+            $layers: "hortis.verbatimSlot",
+            markup: "$compute:bioreportr.taxonAttributeFilter.rowsMarkup({taxonAttributeFilter}.record, {taxonAttributeFilter}.chosen)"
+        }
+    },
+    toggle: "$method:bioreportr.taxonAttributeFilter.toggle({self}, {0}:value)",
+    reset: "$method:bioreportr.taxonAttributeFilter.reset({self})",
+    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
+"template":{"sfcLayer":"bioreportr.taxonAttributeFilter"}}}
+});
+
+fluid.registerNamespace("bioreportr.taxonAttributeFilter");
+
+bioreportr.taxonAttributeFilter.urlKey = record => record.urlKey || record.fieldName;
+
+bioreportr.taxonAttributeFilter.fixed = (record, activePaneKey) => record.paneValues?.[activePaneKey] || null;
+
+bioreportr.taxonAttributeFilter.isShown = (isActive, fixed) => isActive && !fixed;
+
+/**
+ * The values chosen - those to which the pane fixes the filter, if it does, or else those chosen in it.
+ * @param {Object<String, Boolean>} filterState - The values chosen, as held in the URL
+ * @param {String[]|null} fixed - The values to which the pane fixes the filter
+ * @return {String[]} The values
+ */
+bioreportr.taxonAttributeFilter.chosen = (filterState, fixed) => fixed || Object.keys(filterState || {}).filter(key => filterState[key]);
+
+/**
+ * Index the taxa by the value of the filter's attribute - those of the summary, and any kept off the checklist.
+ * @param {Object<String, TaxonRow>} rowById - The taxa, by id
+ * @param {Object} record - The filter's record
+ * @return {Map<String, String[]>} The ids of the taxa of each value
+ */
+bioreportr.taxonAttributeFilter.idsByValue = function (rowById, record) {
+    // valueOf read only as the record's own, since every object inherits a method of that name - as in bioreportr.solowTaxa
+    const own = Object.prototype.hasOwnProperty.call(record, "valueOf") ? record.valueOf : null;
+    const valueOf = own ? fluid.getGlobalValue(own) : row => row[record.fieldName];
+    const togo = new Map();
+    Object.values(fluid.unwrapProxy(rowById) || {}).forEach(row => {
+        if (String(row.inSummary) === "1" || row.checklist_status) {
+            const value = String(valueOf(row, record.fieldName) ?? "").trim();
+            if (!togo.has(value)) {
+                togo.set(value, []);
+            }
+            togo.get(value).push(String(row.id));
+        }
+    });
+    return togo;
+};
+
+/**
+ * The predicates of the filter - the records of the taxa of the values chosen, or none if none is.
+ * @param {String[]} chosen - The values chosen
+ * @param {Map<String, String[]>} idsByValue - The ids of the taxa of each value
+ * @return {Object[]} The predicates
+ */
+bioreportr.taxonAttributeFilter.predicates = (chosen, idsByValue) => chosen.length ?
+    [{field: "iNaturalistTaxonId", op: "in", value: chosen.flatMap(value => idsByValue.get(value) || [])}] : [];
+
+bioreportr.taxonAttributeFilter.summarise = (chosen, record, fixed) => chosen.length && !fixed ?
+    `${record.filterName}: ${chosen.map(value => record.fieldLabels?.[record.fieldValues.indexOf(value)] || value).join(", ")}` : "";
+
+/**
+ * Render the filter's rows, one checkbox for each of its values.
+ * @param {Object} record - The filter's record
+ * @param {String[]} chosen - The values chosen
+ * @return {String} The markup of the rows
+ */
+bioreportr.taxonAttributeFilter.rowsMarkup = function (record, chosen) {
+    const encode = hortis.dataTable.encode;
+    return record.fieldValues.map((value, i) => `<div class="imerss-filter-row">
+        <div class="imerss-row-checkbox"><span class="pretty p-icon">
+            <input type="checkbox" class="checklist-check" data-value="${encode(value)}"${chosen.includes(value) ? " checked" : ""}/>
+            <span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span>
+        </span></div>
+        <div class="imerss-row-label">${encode(record.fieldLabels?.[i] || value)}</div>
+    </div>`).join("");
+};
+
+bioreportr.taxonAttributeFilter.toggle = function (that, value) {
+    const state = {...(that.filterState || {})};
+    state[value] = !state[value];
+    that.filterState = Object.fromEntries(Object.entries(state).filter(([, on]) => on));
+};
+
+bioreportr.taxonAttributeFilter.reset = function (that) {
+    that.filterState = {};
+};
+
+bioreportr.taxonAttributeFilter.click = function (event, that) {
+    const input = event.target.closest("input[data-value]");
+    if (input) {
+        that.toggle(input.dataset.value);
+    }
+};
+
+}).call(globalThis);
+//# sourceURL=../bioreportr/sfc/bioreportr-taxonAttributeFilter.vue</script>
+    <link data-fluid-indent="4" data-fluid-hydrated="" id="fl-style-bioreportr.taxonAttributeFilter-0" href="../vendor/pretty-checkbox/dist/pretty-checkbox.min.css" rel="stylesheet">
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.recordReporter-1">(function () {
+"use strict";
+
+// Reports how many observations survive the filters and selections
+fluid.def("hortis.recordReporter", {
+    $layers: ["fluid.sfcLayer","fluid.component"],
+    // filtered: Selection - the observations shown
+    // all: Selection - every observation
+    counts: "$compute:hortis.recordReporter.renderModel({self}.filtered, {self}.all)",
+    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
+"template":{"sfcLayer":"hortis.recordReporter"}}}
+});
+
+/**
+ * Render the counts of the observations shown and of all of them.
+ * @param {Selection} filtered - The observations shown
+ * @param {Selection} all - Every observation
+ * @return {Object} Members `filteredRows` and `allRows`, the counts formatted
+ */
+hortis.recordReporter.renderModel = function (filtered, all) {
+    return {
+        filteredRows: hortis.formatInt(filtered.count),
+        allRows: hortis.formatInt(all.count)
+    };
+};
+
+}).call(globalThis);
+//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/core/hortis-recordReporter.vue</script>
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.filterControls-0">(function () {
+"use strict";
+
+// The button resetting every filter and checklist beneath the visualisation loader
+fluid.def("hortis.filterControls", {
+    $layers: ["fluid.sfcLayer","hortis.icons","fluid.component"],
+    filters: "{vizLoader hortis.filter}",
+    checklists: "{vizLoader hortis.checklist}",
+    resetAll: "$method:hortis.filterControls.resetAll({self}.filters, {self}.checklists)",
+    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
+"template":{"sfcLayer":"hortis.filterControls"}}}
+});
+
+hortis.filterControls.resetAll = function (filters, checklists) {
+    filters.forEach(filter => filter.reset());
+    checklists.forEach(checklist => checklist.reset());
+};
+
+}).call(globalThis);
+//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/filters/hortis-filterControls.vue</script>
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.collectorFilter-2">(function () {
+"use strict";
+
+// Filters observations by a single collector chosen with an autocomplete
+fluid.def("hortis.collectorFilter", {
+    $layers: ["fluid.sfcLayer","hortis.autocompleteHost","hortis.obsDrivenFilter","hortis.urlMappedFilter"],
+    filterName: "Collector",
+    fieldName: "recordedBy",
+    controlId: "fli-imerss-collector",
+    placeholder: "Volunteer name",
+    filterState: null,
+    // TODO: This is lazy, we really want it computed at any "idle time" so as not to delay 3rd keystroke
+    allCollectors: "$compute:hortis.computeAllCollectors({self}.pkg, {self}.fieldName)",
+    filterSummary: "$compute:hortis.collectorFilter.summarise({self}.filterState, {self}.filterName)",
+    predicates: "$compute:hortis.collectorFilter.predicates({self}.filterState, {self}.fieldName)",
+    reset: "$method:hortis.collectorFilter.reset({self}, {global}.document)",
+    queryAutocomplete: "$method:hortis.queryAutocompleteCollector({self}.allCollectors, {0}:query, {1}:callback)",
+    confirmAutocomplete: "$method:hortis.collectorFilter.confirm({self}, {0}:selection)",
+    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
+"template":{"sfcLayer":"hortis.collectorFilter"}}}
+});
+
+hortis.collectorFilter.confirm = function (that, selection) {
+    // accessible-autocomplete confirms with undefined when the input is cleared or blurred without a choice
+    if (selection) {
+        that.filterState = selection;
+    }
+};
+
+hortis.collectorFilter.reset = function (that, dokkument) {
+    that.filterState = null;
+    hortis.autocomplete.clear(dokkument, that.controlId);
+};
+
+/**
+ * Summarise a filter which is active when any value has been chosen.
+ * @param {any} filterState - The chosen value, or a falsy value if none has been chosen
+ * @param {String} filterName - The name of the filter
+ * @return {FilterSummary} The summary of the filter
+ */
+hortis.collectorFilter.summarise = function (filterState, filterName) {
+    return {
+        count: filterState ? 1 : 0,
+        title: "Filtering by a single " + filterName.toLowerCase()
+    };
+};
+
+/**
+ * Find every collector named by the observations, whose field may name several separated by semicolons.
+ * @param {VizPackage} pkg - The data package
+ * @param {String} fieldName - The field naming the collectors
+ * @return {String[]} The collectors
+ */
+hortis.computeAllCollectors = function (pkg, fieldName) {
+    const collectors = new Set();
+    hortis.distinctObs(pkg, null, fieldName).forEach(value => value.split(";").forEach(lump => collectors.add(lump.trim())));
+    return [...collectors].filter(collector => collector);
+};
+
+/**
+ * Compute the predicates of a filter of the observations to those whose field includes a chosen value.
+ * @param {String|null} filterState - The chosen value, or null if none is chosen
+ * @param {String} fieldName - The field
+ * @return {Object[]} The predicates
+ */
+hortis.collectorFilter.predicates = (filterState, fieldName) => filterState ? [{field: fieldName, op: "contains", value: filterState}] : [];
+
+hortis.queryAutocompleteCollector = function (allCollectors, query, callback) {
+    const lowerQuery = query.toLowerCase();
+    callback(query.length < 3 ? [] : allCollectors.filter(collector => collector.toLowerCase().includes(lowerQuery)));
+};
+
+}).call(globalThis);
+//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/filters/hortis-collectorFilter.vue</script>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.curation-2">(function () {
 "use strict";
 
@@ -10747,26 +10793,6 @@ bioreportr.curation.loadHistory = function (historyFile, notesFile, hiddenNoteKi
 
 }).call(globalThis);
 //# sourceURL=../bioreportr/sfc/bioreportr-curation.vue</script>
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.filterControls-0">(function () {
-"use strict";
-
-// The button resetting every filter and checklist beneath the visualisation loader
-fluid.def("hortis.filterControls", {
-    $layers: ["fluid.sfcLayer","hortis.icons","fluid.component"],
-    filters: "{vizLoader hortis.filter}",
-    checklists: "{vizLoader hortis.checklist}",
-    resetAll: "$method:hortis.filterControls.resetAll({self}.filters, {self}.checklists)",
-    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
-"template":{"sfcLayer":"hortis.filterControls"}}}
-});
-
-hortis.filterControls.resetAll = function (filters, checklists) {
-    filters.forEach(filter => filter.reset());
-    checklists.forEach(checklist => checklist.reset());
-};
-
-}).call(globalThis);
-//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/filters/hortis-filterControls.vue</script>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.valueFilter-2">(function () {
 "use strict";
 
@@ -13567,846 +13593,6 @@ bioreportr.storyMap.whenLoaded = function (map) {
 //# sourceURL=../bioreportr/sfc/bioreportr-storyMap.vue</script>
     <link data-fluid-indent="4" data-fluid-hydrated="" id="fl-style-bioreportr.storyMap-0" href="../vendor/imerss-bioinfo/src/client/css/maplibre-gl.css" rel="stylesheet">
     <link data-fluid-indent="4" data-fluid-hydrated="" id="fl-style-bioreportr.storyMap-1" href="../vendor/imerss-bioinfo/src/client/css/mapbox-gl-draw.css" rel="stylesheet">
-    <script data-fluid-indent="4" data-fluid-hydrated="" fluid-src="../vendor/imerss-bioinfo/src/client/js/i6/checklist.js" id="fl-script-hortis.standardChecklist-4">(function () {/*
-Copyright 2023-2026 Antranig Basman
-Licensed under the Educational Community License (ECL), Version 2.0 or the New
-BSD license. You may not use this file except in compliance with one these
-Licenses.
-You may obtain a copy of the ECL 2.0 License and BSD License at
-https://github.com/fluid-project/infusion/raw/master/Infusion-LICENSE.txt
-*/
-
-"use strict";
-
-// The taxonomic checklist ported to Infusion 6 - corresponds to src/client/js/new/newChecklist.js.
-//
-// Unlike the Infusion 4/preact-signals version, the checklist's state is split as for fluid.substrateTree:
-// - `defaultFolds` is computed from the filtered tree alone,
-// - `filterState` holds the rows the user has selected, as the least set of taxon ids from which the selection follows -
-//   a selected row's descendants are selected with it, and are not listed - so that it may be held compactly in the URL,
-// - `userState` holds any rows the user has folded or unfolded,
-// - `idToState` is computed from both, deriving each row's indeterminate and hidden states.
-// No computation needs to know which of its inputs changed, nothing writes back into its own inputs, and the user's
-// selection survives any change in the rows in focus. The tree is rendered as a computed tree of VNodes rather than
-// one component per row.
-
-// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
-var hortis = fluid.registerNamespace("hortis");
-
-/**
- * A row of the taxon table, as indexed by `hortis.taxa.index`.
- * @typedef {Object} TaxonRow
- * @property {String} id - The row's taxon id
- * @property {String} [rank] - The row's taxonomic rank
- * @property {TaxonRow} [parent] - The row's parent
- * @property {TaxonRow[]} children - The row's children
- */
-
-/**
- * An entry in the filtered tree displayed by a checklist.
- * @typedef {Object} ChecklistEntry
- * @property {TaxonRow} row - The taxon row displayed by this entry
- * @property {ChecklistEntry[]} children - The entry's displayed children
- * @property {ChecklistEntry} parent - The entry's parent, which is the root entry for a top-level entry
- * @property {Number} index - The entry's index in a depth-first traversal of the tree
- */
-
-/**
- * The state of one row of a checklist.
- * @typedef {Object} RowState
- * @property {String} selected - One of "selected", "unselected" or "indeterminate"
- * @property {String} folded - One of "fixed" (has no children, or may not be folded), "folded", "unfolded", or
- * "hidden" (some ancestor is folded)
- */
-
-hortis.alwaysRejectRanks = [];
-
-// Variety of acceptChecklistRow following work with Andrew Simon where the importance is on the number of resolved
-// entities - as a result there are rules such as not producing a genus level entry if any are resolved to species level
-hortis.acceptChecklistRowAS = function (row, filterRanks, rowFocus) {
-    const acceptBasic = !filterRanks || filterRanks.includes(row.rank) || row.species;
-    const alwaysReject = hortis.alwaysRejectRanks.includes(row.rank);
-    // Special request from AS - suppress any checklist entry at species level if there are any ssp
-    const rejectSpecies = row.rank === "species" && row.children.length > 0;
-    // "taxonName" being set will be a proxy for "there is an entry in the curated summary" so we always accept
-    const acceptChecklist = row.taxonName;
-    return rowFocus[row.id] && (acceptBasic && !rejectSpecies && !alwaysReject || acceptChecklist);
-};
-
-hortis.acceptChecklistRowOBA = function (row, filterRanks, rowFocus) {
-    const acceptBasic = !filterRanks || filterRanks.includes(row.rank);
-    const alwaysReject = hortis.alwaysRejectRanks.includes(row.rank);
-    return rowFocus[row.id] && acceptBasic && !alwaysReject;
-};
-
-hortis.scientificComparator = function (entrya, entryb) {
-    return hortis.rowToScientific(entrya.row) > hortis.rowToScientific(entryb.row) ? 1 : -1;
-};
-
-fluid.def("hortis.checklist", {
-    $layers: "hortis.withTaxonTooltip",
-    // rowById: Object<String, TaxonRow>
-    // rowFocus: Object<String, Boolean> - the rows which may be displayed, e.g. those with observations surviving filters
-    // rootId: String
-    filterRanks: false, // or array of ranks to include - if set, counts as "simple"
-    disclosableRanks: null, // array of ranks whose rows are folded away by default
-    showRoot: false,
-    selectable: false,
-    unfoldable: false,
-    // Global name of the function deciding whether a row is displayed, accepting (row, filterRanks, rowFocus)
-    acceptRow: "hortis.acceptChecklistRowAS",
-    selectedId: null,
-    // Global name of a function accepting a taxon row and returning a VNode decorating its entry, or null if none
-    decorate: null,
-    // Method notified with the taxon id of a name clicked in the tree - by default, nothing happens
-    selectName: "$method:fluid.identity",
-    entries: "$compute:hortis.checklist.computeEntries({self}.rowById, {self}.rootId, {self}.rowFocus, {self}.filterRanks, {self}.showRoot, {self}.acceptRow)",
-    rootEntry: "{self}.entries.rootEntry",
-    idToEntry: "{self}.entries.idToEntry",
-    defaultFolds: "$compute:hortis.checklist.defaultFolds({self}.rootEntry, {self}.unfoldable, {self}.disclosableRanks)",
-    // Hash of the ids of the rows the user has selected to true, none of which descends from another
-    filterState: {
-        $reactiveRoot: {}
-    },
-    userState: {
-        $reactiveRoot: {
-            folded: {}
-        }
-    },
-    idToState: "$compute:hortis.checklist.idToState({self}.rootEntry, {self}.defaultFolds, {self}.userState, {self}.filterState)",
-    // The selection seen by the rest of the visualisation - all displayed rows if none is selected
-    rowSelection: "$compute:hortis.checklist.checksToSelection({self}.idToState)",
-    check: "$method:hortis.checklist.check({self}, {0}:id, {1}:checked)",
-    toggleFold: "$method:hortis.checklist.toggleFold({self}, {0}:id)",
-    foldToRank: "$method:hortis.checklist.foldToRank({self}, {0}:rank, {1}:expand)",
-    reset: "$method:hortis.checklist.reset({self})",
-    // The tree of rows, rendered wherever a template designates it with @id="tree"
-    tree: {
-        $component: {
-            $layers: "fluid.component",
-            view: {
-                $component: {
-                    $layers: "fluid.viewComponent",
-                    templateTree: "$compute:hortis.checklist.renderTree({checklist}, {checklist}.rootEntry, {checklist}.idToState, {checklist}.selectedId)"
-                }
-            }
-        }
-    }
-});
-
-// A row standing for observations with no taxon, e.g. a bee recorded on no plant
-hortis.checklist.NO_TAXON_ROW = Object.freeze({id: "0", taxonName: "None", children: []});
-
-/**
- * Filter the taxonomy beneath a row into the tree of entries displayed by a checklist. A row which is not accepted is
- * elided, its accepted descendants taking its place. Each level is sorted by scientific name.
- * @param {TaxonRow[]} rows - The rows at this level
- * @param {Number} depth - The depth of this level
- * @param {Function} accept - Accepts a row, returning `true` if it is to be displayed
- * @param {Boolean} showRoot - If `true`, rows at depth 0 are always displayed
- * @return {Object[]} The entries at this level, each with members `row` and `children`
- */
-hortis.checklist.filterTaxonomy = function (rows, depth, accept, showRoot) {
-    const togo = [];
-    rows.forEach(row => {
-        const children = hortis.checklist.filterTaxonomy(row.children, depth + 1, accept, showRoot);
-        if (accept(row) || depth === 0 && showRoot || row.id === "0") {
-            togo.push({row, children});
-        } else {
-            togo.push(...children);
-        }
-    });
-    return togo.sort(hortis.scientificComparator);
-};
-
-/**
- * Compute the tree of entries displayed by a checklist.
- * @param {Object<String, TaxonRow>} rowById - Map of taxon id to taxon row
- * @param {String} rootId - The id of the root of the taxonomy to be displayed
- * @param {Object<String, Boolean>} rowFocus - The rows which may be displayed
- * @param {String[]|Boolean} filterRanks - The ranks to be displayed, or `false` for all
- * @param {Boolean} showRoot - If `true`, the root is always displayed
- * @param {String} acceptRow - Global name of the function deciding whether a row is displayed
- * @return {Object} Members `rootEntry`, a synthetic entry holding the top-level entries as its children, and
- * `idToEntry`, a map of taxon id to each displayed entry
- */
-hortis.checklist.computeEntries = function (rowById, rootId, rowFocus, filterRanks, showRoot, acceptRow) {
-    const acceptFunc = fluid.getGlobalValue(acceptRow);
-    const accept = row => acceptFunc(row, filterRanks, rowFocus);
-    const rootRow = rowById[rootId];
-    const topRows = rootRow ? [rootRow, hortis.checklist.NO_TAXON_ROW] : [hortis.checklist.NO_TAXON_ROW];
-    const rootEntry = {children: hortis.checklist.filterTaxonomy(topRows, 0, accept, showRoot)};
-    const idToEntry = {};
-    let entryIndex = 0;
-    const indexEntry = function (entry, parent) {
-        idToEntry[entry.row.id] = entry;
-        entry.index = entryIndex++;
-        entry.parent = parent;
-        entry.children.forEach(child => indexEntry(child, entry));
-    };
-    rootEntry.children.forEach(entry => indexEntry(entry, rootEntry));
-    return {rootEntry, idToEntry};
-};
-
-/**
- * Compute the default fold state of each entry, before any action by the user. Top-level entries and those without
- * children are "fixed". An entry all of whose children are of disclosable ranks is "folded", and others are "unfolded".
- * @param {ChecklistEntry} rootEntry - The root entry
- * @param {Boolean} unfoldable - `true` if the user may fold and unfold entries
- * @param {String[]|null} disclosableRanks - Ranks whose entries are folded away by default
- * @return {Object<String, String>} Map of taxon id to default fold state
- */
-hortis.checklist.defaultFolds = function (rootEntry, unfoldable, disclosableRanks) {
-    const togo = {};
-    const isDisclosable = entry => !!disclosableRanks && disclosableRanks.includes(entry.row.rank);
-    const visit = function (entry, isTop) {
-        const hasChildren = entry.children.length > 0;
-        togo[entry.row.id] = isTop || !hasChildren || !unfoldable ? "fixed" :
-            entry.children.every(isDisclosable) ? "folded" : "unfolded";
-        entry.children.forEach(child => visit(child, false));
-    };
-    rootEntry.children.forEach(entry => visit(entry, true));
-    return togo;
-};
-
-/**
- * Compute the state of every displayed row from its default fold state and what the user has done. A row is
- * "selected" if the user's selection includes it or any of its ancestors, else "indeterminate" if any of its
- * descendants is selected. It is "hidden" if any of its ancestors is folded.
- * @param {ChecklistEntry} rootEntry - The root entry
- * @param {Object<String, String>} defaultFolds - Map of taxon id to default fold state
- * @param {Object} userState - Member `folded`, a map of taxon id to the fold state the user has chosen for it
- * @param {Object<String, Boolean>} filterState - Hash of the ids of the rows the user has selected to `true`
- * @return {Object<String, RowState>} Map of taxon id to row state
- */
-hortis.checklist.idToState = function (rootEntry, defaultFolds, userState, filterState) {
-    const togo = {};
-    const visit = function (entry, ancestorFolded, ancestorSelected) {
-        const id = entry.row.id;
-        const ownFold = defaultFolds[id] === "fixed" ? "fixed" : userState.folded[id] || defaultFolds[id];
-        const hidden = ancestorFolded || id === "0";
-        const childFolded = hidden || ownFold === "folded";
-        const ownSelected = ancestorSelected || !!filterState[id];
-        const childSelected = entry.children.map(child => visit(child, childFolded, ownSelected));
-        const selected = ownSelected ? "selected" :
-            childSelected.some(state => state !== "unselected") ? "indeterminate" : "unselected";
-        togo[id] = {selected, folded: hidden ? "hidden" : ownFold};
-        return selected;
-    };
-    rootEntry.children.forEach(entry => visit(entry, false, false));
-    return togo;
-};
-
-/**
- * Reduce a set of selected rows to the least set from which it follows, by omitting each row whose parent is selected.
- * @param {Object<String, Boolean>} selected - Hash of the ids of selected rows to `true`
- * @param {Object<String, ChecklistEntry>} idToEntry - Map of taxon id to entry
- * @return {Object<String, Boolean>} Hash of the ids of the selected rows whose parents are not selected to `true`
- */
-hortis.checklist.leastSelection = function (selected, idToEntry) {
-    return Object.fromEntries(Object.keys(selected).filter(id => {
-        const parentId = idToEntry[id]?.parent?.row?.id;
-        return !(parentId && selected[parentId]);
-    }).map(id => [id, true]));
-};
-
-/**
- * Compute the effective selection of a checklist from the states of its rows, according to the idiom that "no
- * selection is all selection". Hidden rows are not counted.
- * @param {Object<String, RowState>} idToState - Map of taxon id to row state
- * @return {Object<String, Boolean>} Hash of selected taxon ids to `true` - every displayed row, and the NO_TAXON row,
- * if none is selected
- */
-hortis.checklist.checksToSelection = function (idToState) {
-    const selection = {};
-    const selectAll = {"0": true};
-    let selected = 0;
-    Object.entries(idToState).forEach(([id, state]) => {
-        if (state.folded !== "hidden") {
-            if (state.selected === "selected") {
-                ++selected;
-                selection[id] = true;
-            }
-            selectAll[id] = true;
-        }
-    });
-    return selected === 0 ? selectAll : selection;
-};
-
-/**
- * Respond to the user checking or unchecking a row. The row's descendants follow it, and each of its ancestors becomes
- * selected exactly when all of its children are. When a row is selected, any folded ancestor is unfolded so that it
- * remains visible.
- * @param {hortis.checklist} that - The checklist
- * @param {String} id - The id of the row
- * @param {Boolean} checked - `true` if the row was checked
- */
-hortis.checklist.check = function (that, id, checked) {
-    const idToEntry = that.idToEntry;
-    const userState = that.userState;
-    // Every row which is selected, including the displayed descendants of those the user selected - rows which are not
-    // displayed, e.g. since none of their observations survive the other filters, keep their selection
-    const selected = {...that.filterState, ...Object.fromEntries(Object.entries(that.idToState)
-        .filter(([, state]) => state.selected === "selected").map(([id]) => [id, true]))};
-    const folded = {...userState.folded};
-    const entry = idToEntry[id];
-    const setState = function (entry) {
-        if (checked) {
-            selected[entry.row.id] = true;
-        } else {
-            delete selected[entry.row.id];
-        }
-        entry.children.forEach(setState);
-    };
-    setState(entry);
-    let parent = entry.parent;
-    while (parent.row) {
-        const parentId = parent.row.id;
-        if (parent.children.every(child => selected[child.row.id])) {
-            selected[parentId] = true;
-        } else {
-            delete selected[parentId];
-        }
-        // Test the ancestor's own fold, since an ancestor beneath a folded one is "hidden" in idToState
-        const defaultFold = that.defaultFolds[parentId];
-        const ownFold = defaultFold === "fixed" ? "fixed" : folded[parentId] || defaultFold;
-        if (checked && ownFold === "folded") {
-            folded[parentId] = "unfolded";
-        }
-        parent = parent.parent;
-    }
-    that.filterState = hortis.checklist.leastSelection(selected, idToEntry);
-    that.userState = {folded};
-};
-
-/**
- * Fold or unfold a row. When a row is unfolded, those of its children which have children of their own are shown
- * folded.
- * @param {hortis.checklist} that - The checklist
- * @param {String} id - The id of the row
- */
-hortis.checklist.toggleFold = function (that, id) {
-    const userState = that.userState;
-    const folded = {...userState.folded};
-    const newFolded = that.idToState[id].folded === "folded" ? "unfolded" : "folded";
-    folded[id] = newFolded;
-    if (newFolded === "unfolded") {
-        that.idToEntry[id].children.forEach(child => {
-            if (child.children.length > 0) {
-                folded[child.row.id] = "folded";
-            }
-        });
-    }
-    that.userState = {folded};
-};
-
-/**
- * Fold or unfold every row of a checklist so that it is displayed down to a particular taxonomic rank.
- * When expanding, every row ranked above the target rank is unfolded so that rows at the target rank become visible.
- * When collapsing, every row ranked at or below the target rank is folded so that no deeper rows are visible. Rows
- * which the operation does not address keep their current fold state.
- * @param {hortis.checklist} that - The checklist to be updated
- * @param {String} rank - The target rank, which must be one of the checklist's `filterRanks`
- * @param {Boolean} expand - `true` to expand all rows to the target rank, `false` to collapse all rows to it
- */
-hortis.checklist.foldToRank = function (that, rank, expand) {
-    const ranks = that.filterRanks;
-    const targetIndex = ranks.indexOf(rank);
-    const idToState = that.idToState;
-    const userState = that.userState;
-    const folded = {...userState.folded};
-    Object.values(that.idToEntry).forEach(entry => {
-        const id = entry.row.id;
-        const state = idToState[id];
-        if (state && state.folded !== "fixed" && entry.children.length > 0) {
-            const rankIndex = ranks.indexOf(entry.row.rank);
-            if (expand && rankIndex < targetIndex) {
-                folded[id] = "unfolded";
-            } else if (!expand && rankIndex >= targetIndex) {
-                folded[id] = "folded";
-            }
-        }
-    });
-    that.userState = {folded};
-};
-
-hortis.checklist.reset = function (that) {
-    that.filterState = {};
-};
-
-/**
- * Count the rows which the user has explicitly selected in a checklist - that is, selected rows whose parent is
- * not itself selected.
- * @param {Object<String, RowState>} idToState - Map of taxon id to row state
- * @param {Object<String, ChecklistEntry>} idToEntry - Map of taxon id to entry
- * @return {Number} The number of explicitly selected rows
- */
-hortis.checklist.countSelected = function (idToState, idToEntry) {
-    return Object.entries(idToState).filter(([id, state]) => {
-        const parentRow = idToEntry[id]?.parent?.row;
-        return state.selected === "selected" && !(parentRow && idToState[parentRow.id]?.selected === "selected");
-    }).length;
-};
-
-// Allows a selectable checklist to summarise its selection as a filter - see hortis.summarisedFilter
-fluid.def("hortis.checklist.withFilterSummary", {
-    $layers: "hortis.summarisedFilter",
-    summaryNouns: ["taxon", "taxa"],
-    filterSummary: "$compute:hortis.checklist.filterSummary({self}.idToState, {self}.idToEntry, {self}.summaryNouns)"
-});
-
-hortis.checklist.filterSummary = function (idToState, idToEntry, summaryNouns) {
-    return hortis.countSummary(hortis.checklist.countSelected(idToState, idToEntry), summaryNouns);
-};
-
-fluid.def("hortis.checklist.withOBA", {
-    acceptRow: "hortis.acceptChecklistRowOBA"
-});
-
-/** Rendering **/
-
-hortis.accessRowHulq = function (row) {
-    const togo = {
-        nativeName: row.hulquminumName,
-        scientificName: hortis.rowToScientific(row),
-        commonName: row.commonName
-    };
-    togo.featuredName = togo.nativeName || togo.commonName;
-    return togo;
-};
-
-/**
- * Render the control folding or unfolding a row.
- * @param {String} id - The row's taxon id
- * @param {String} folded - The row's fold state
- * @return {VNode} The fold control
- */
-hortis.checklist.foldNode = function (id, folded) {
-    const foldChar = folded === "folded" ? "chevron-right" : folded === "unfolded" ? "chevron-down" : "none";
-    const active = foldChar === "none" ? "" : " active";
-    return {tag: "span", attrs: {"data-row-id": id, "class": "pretty p-icon checklist-fold-control" + active}, children: [
-        {tag: "span", attrs: {"class": "state"}, children: [
-            {tag: "i", attrs: {"class": "icon mdi mdi-" + foldChar}, children: []},
-            {tag: "label", attrs: {}, children: []}
-        ]}
-    ]};
-};
-
-/**
- * Render a row's checkbox. Its checked and indeterminate states are written as literal attributes, which the
- * reconciler also writes to the corresponding live properties.
- * @param {String} id - The row's taxon id
- * @param {String} selected - The row's selection state
- * @return {VNode} The checkbox
- */
-hortis.checklist.checkboxNode = function (id, selected) {
-    const attrs = {type: "checkbox", "class": "checklist-check", "data-row-id": id};
-    if (selected === "selected") {
-        attrs.checked = "";
-    } else if (selected === "indeterminate") {
-        attrs.indeterminate = "";
-    }
-    return {tag: "span", attrs: {"class": "pretty p-icon"}, children: [
-        {tag: "input", attrs, children: []},
-        {tag: "span", attrs: {"class": "state p-success"}, children: [
-            {tag: "i", attrs: {"class": "icon mdi" + (selected === "indeterminate" ? "" : " mdi-check")}, children: []},
-            {tag: "label", attrs: {}, children: []}
-        ]}
-    ]};
-};
-
-/**
- * Render one entry of a checklist and, unless it is folded, its children.
- * @param {ChecklistEntry} entry - The entry to be rendered
- * @param {Object} options - Rendering options, with members `simple`, `selectable`, `unfoldable` and `selectedId`
- * @param {Object<String, RowState>} idToState - Map of taxon id to row state
- * @return {VNode} The rendered entry, an `li` element
- */
-hortis.checklist.entryNode = function (entry, options, idToState) {
-    const row = entry.row;
-    const id = row.id;
-    const rowState = idToState[id];
-    // Note: "species" really means "has obs " and could be a higher taxon - in the case of a simple checklist
-    // we promote e.g. a genus-level obs to species level so it appears inline
-    const rank = row.rank && !(options.simple && row.taxonName) ? row.rank : "species";
-    const selectedClass = rank === "species" && id === options.selectedId ? " checklist-selected" : "";
-    const accessed = hortis.accessRowHulq(row);
-    const nameNode = (clazz, children) => ({tag: "p", attrs: {"data-row-id": id, "class": clazz}, children});
-    const names = [];
-    if (accessed.nativeName) {
-        names.push(nameNode("checklist-hulq-name", [{tag: "em", attrs: {}, children: [{text: accessed.nativeName}]}]));
-    }
-    if (accessed.scientificName) {
-        // The name of a species or an infraspecific taxon may bear an annotation such as "ssp.", set in Roman type
-        const annotated = rank === "species" || !!hortis.infraRankAnnotations[rank];
-        names.push(nameNode("checklist-scientific-name",
-            annotated ? hortis.speciesNameNodes(accessed.scientificName) : [{text: accessed.scientificName}]));
-    }
-    if (accessed.commonName) {
-        names.push(nameNode("checklist-common-name", [{text: accessed.commonName}]));
-    }
-    const separated = names.flatMap((name, i) => i === 0 ? [name] : [{text: " - "}, name]);
-    const subList = rowState.folded === "folded" ? null : hortis.checklist.listNode(entry.children, options, idToState);
-    return {tag: "li", attrs: {"class": "checklist-row checklist-rank-" + rank + selectedClass}, children: [
-        ...(options.unfoldable ? [hortis.checklist.foldNode(id, rowState.folded)] : []),
-        ...(options.selectable ? [hortis.checklist.checkboxNode(id, rowState.selected)] : []),
-        ...(options.decorate ? [options.decorate(row)].filter(node => node) : []),
-        ...separated,
-        ...(subList ? [subList] : [])
-    ]};
-};
-
-/**
- * Render a list of checklist entries, omitting hidden ones.
- * @param {ChecklistEntry[]} entries - The entries to be rendered
- * @param {Object} options - Rendering options, as for `hortis.checklist.entryNode`
- * @param {Object<String, RowState>} idToState - Map of taxon id to row state
- * @return {VNode|null} The rendered list, a `ul` element, or `null` if no entry is showing
- */
-hortis.checklist.listNode = function (entries, options, idToState) {
-    const showing = entries.filter(entry => idToState[entry.row.id].folded !== "hidden");
-    return showing.length > 0 ? {tag: "ul", attrs: {}, children: showing.map(entry => hortis.checklist.entryNode(entry, options, idToState))} : null;
-};
-
-/**
- * Render the tree of a checklist, as the view of its `tree` subcomponent. The root, which is elided onto the view's
- * container, delegates clicks to
- * `hortis.checklist.click`. Everything beneath it is marked verbatim so that it is not scanned for template bindings.
- * @param {hortis.checklist} that - The checklist
- * @param {ChecklistEntry} rootEntry - The root entry
- * @param {Object<String, RowState>} idToState - Map of taxon id to row state
- * @param {String|null} selectedId - The id of the currently selected taxon, if any
- * @return {VNode} The tree to be rendered
- */
-hortis.checklist.renderTree = function (that, rootEntry, idToState, selectedId) {
-    const options = {
-        simple: !!that.filterRanks,
-        selectable: that.selectable,
-        unfoldable: that.unfoldable,
-        decorate: that.decorate ? fluid.getGlobalValue(that.decorate) : null,
-        selectedId
-    };
-    const list = hortis.checklist.listNode(rootEntry.children, options, idToState);
-    const hover = "hortis.checklist.hover({0}, {checklist})";
-    const root = {tag: "div", attrs: {
-        "@onclick": "hortis.checklist.click({0}, {checklist})",
-        "@onmouseover": hover,
-        "@onmousemove": hover,
-        "@onmouseleave": hover
-    }, children: list ? [fluid.markVerbatim(list)] : []};
-    return {tag: "fragment", children: [root]};
-};
-
-/**
- * Dispatch a click within a checklist to a fold control or a checkbox.
- * @param {Event} event - The click event
- * @param {hortis.checklist} that - The checklist
- */
-hortis.checklist.click = function (event, that) {
-    const fold = event.target.closest(".checklist-fold-control.active");
-    const check = event.target.closest("input.checklist-check");
-    const name = event.target.closest("p[data-row-id]");
-    if (fold) {
-        that.toggleFold(fold.dataset.rowId);
-    } else if (check) {
-        that.check(check.dataset.rowId, check.checked);
-    } else if (name) {
-        that.selectName(name.dataset.rowId);
-    }
-};
-
-/**
- * Show a tooltip for the taxon whose name is under the pointer, if any.
- * @param {Event} event - A mouse event within the checklist
- * @param {hortis.checklist} that - The checklist
- */
-hortis.checklist.hover = function (event, that) {
-    const name = event.type === "mouseleave" ? null : event.target.closest?.("p[data-row-id]");
-    that.hoverAt(name ? name.dataset.rowId : null, event);
-};
-
-/**
- * Bind a checklist's rank fold controls, which fold or unfold every row to a chosen rank.
- * @param {hortis.checklist} checklist - The checklist
- * @param {String[]} foldRanks - The ranks offered
- * @return {VNode} The controls
- */
-hortis.checklist.rankFoldTree = function (checklist, foldRanks) {
-    const options = foldRanks.map(rank => ({tag: "option", attrs: {value: rank}, children: [{text: hortis.capitalize(rank)}]}));
-    const select = (clazz, label, prompt) => ({tag: "select", attrs: {"class": "imerss-select " + clazz, "aria-label": label,
-        "@onchange": "hortis.checklist.rankFoldChange({0}, {checklist})"}, children: [
-        {tag: "option", attrs: {value: "", selected: "", disabled: ""}, children: [{text: prompt}]},
-        ...options
-    ]});
-    return {tag: "fragment", children: [{tag: "div", attrs: {}, children: [
-        select("imerss-expand-to", "Expand all rows to a taxonomic rank", "Expand all to…"),
-        select("imerss-collapse-to", "Collapse all rows to a taxonomic rank", "Collapse all to…")
-    ]}]};
-};
-
-hortis.checklist.rankFoldChange = function (event, checklist) {
-    const select = event.target;
-    checklist.foldToRank(select.value, select.classList.contains("imerss-expand-to"));
-    select.value = "";
-};
-
-// Adds a pair of controls allowing all rows of the checklist to be expanded or collapsed to a chosen taxonomic rank
-fluid.def("hortis.checklist.withRankFold", {
-    // The ranks offered by the controls - defaults to all filterRanks other than the topmost
-    foldRanks: "$compute:hortis.checklist.defaultFoldRanks({self}.filterRanks)",
-    rankFold: {
-        $component: {
-            $layers: "fluid.component",
-            view: {
-                $component: {
-                    $layers: "fluid.viewComponent",
-                    elideParent: false,
-                    templateTree: "$compute:hortis.checklist.rankFoldTree({checklist}, {checklist}.foldRanks)"
-                }
-            }
-        }
-    }
-});
-
-hortis.checklist.defaultFoldRanks = filterRanks => filterRanks.slice(1);
-
-/** Search **/
-
-// A search box over a checklist's displayed taxa - choosing a taxon selects it in the checklist, accreting a
-// multiple selection
-fluid.def("hortis.checklist.withSearch", {
-    // searchControlId: String - the id of the search box
-    search: {
-        $component: {
-            $layers: "hortis.checklist.search"
-        }
-    }
-});
-
-/**
- * Find the taxon rows displayed by a checklist, which are offered by its search.
- * @param {Object<String, ChecklistEntry>} idToEntry - Map of taxon id to entry
- * @return {TaxonRow[]} The displayed rows, apart from the NO_TAXON row
- */
-hortis.checklist.entryRows = function (idToEntry) {
-    return Object.values(idToEntry).map(entry => entry.row).filter(row => row.id !== "0");
-};
-
-hortis.checklist.querySearch = function (rows, query, callback, maxSuggestions) {
-    callback(hortis.lookupTaxon(rows, query, maxSuggestions));
-};
-
-hortis.checklist.confirmSearch = function (checklist, controlId, selection, dokkument) {
-    if (selection) {
-        checklist.check(selection.id, true);
-        // Clear the box once the widget has finished writing the confirmed value into it
-        setTimeout(() => hortis.autocomplete.clear(dokkument, controlId), 0);
-    }
-};
-
-// Adds a method `download`, which downloads as CSV the names of the leaf taxa selected in the checklist, or of all
-// those displayed if none is selected, which are of the ranks `copyChecklistRanks`
-fluid.def("hortis.checklist.withDownload", {
-    copyChecklistRanks: ["species"],
-    downloadFile: "taxa.csv",
-    allLeaves: "$compute:hortis.checklist.computeLeaves({self}.idToEntry, {self}.rowSelection, {self}.copyChecklistRanks)",
-    download: "$method:hortis.checklist.download({self}.allLeaves, {self}.downloadFile)"
-});
-
-/**
- * Find the scientific names of the leaf taxa beneath a selection, of the given ranks.
- * @param {Object<String, ChecklistEntry>} idToEntry - Map of taxon id to entry
- * @param {Object<String, Boolean>} selection - The selected taxon ids
- * @param {String[]} copyChecklistRanks - The ranks of the leaves to be listed
- * @return {String[]} The sorted names of the leaves
- */
-hortis.checklist.computeLeaves = function (idToEntry, selection, copyChecklistRanks) {
-    const leaves = {};
-    const appendLeaves = function (id) {
-        const entry = idToEntry[id];
-        // The NO_TAXON entry stands for no taxon, e.g. a bee recorded on no plant
-        if (entry && id !== "0") {
-            if (entry.children.length === 0) {
-                leaves[entry.row.id] = entry.row;
-            } else {
-                entry.children.forEach(child => appendLeaves(child.row.id));
-            }
-        }
-    };
-    Object.keys(selection).forEach(appendLeaves);
-    return Object.values(leaves).filter(leaf => copyChecklistRanks.includes(leaf.rank)).map(hortis.rowToScientific).sort();
-};
-
-hortis.checklist.download = function (allLeaves, downloadFile) {
-    hortis.triggerDownload(["taxon", ...allLeaves].join("\n"), "text/csv", downloadFile);
-};
-
-}).call(globalThis);
-//# sourceURL=../vendor/imerss-bioinfo/src/client/js/i6/checklist.js</script>
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.standardChecklist-5">(function () {
-"use strict";
-
-// The checklist of the standard visualisation, of the taxa of the observations surviving the filters. Its search
-// filters all observations to a single taxon, as does clicking a name, and it can be downloaded as CSV
-fluid.def("hortis.standardChecklist", {
-    $layers: ["fluid.sfcLayer","hortis.checklist.withDownload","hortis.checklist"],
-    label: "Species",
-    rootId: "48460", // Life
-    filterRanks: ["epifamily", "family", "tribe", "genus", "subgenus", "species"],
-    copyChecklistRanks: ["genus", "species"],
-    unfoldable: true,
-    searchControlId: "fli-imerss-checklist-search",
-    rowById: "{vizLoader}.taxa.rowById",
-    rowFocus: "{vizLoader}.taxaFromObs",
-    search: {
-        $component: {
-            $layers: "hortis.taxonSearchFilter"
-        }
-    },
-    selectName: "$method:hortis.standardChecklist.selectName({self}, {0}:id)",
-    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
-"template":{"sfcLayer":"hortis.standardChecklist"}}}
-});
-
-hortis.standardChecklist.selectName = function (that, id) {
-    that.search.select(id);
-    // The clicked row is about to be rerendered, so it will never receive the mouseleave which would dismiss its tooltip
-    that.hoverAt(null);
-};
-
-}).call(globalThis);
-//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/core/hortis-standardChecklist.vue</script>
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.solowSearch-4">(function () {
-"use strict";
-
-// The search of the species list, in the same box and with the same suggestions as the search of the atlas checklist -
-// see hortis.taxonSearchFilter. Rather than filtering, the species picked is selected in the list, which is scrolled to it
-fluid.def("bioreportr.solowSearch", {
-    $layers: ["fluid.sfcLayer","hortis.autocompleteHost"],
-    controlId: "mxcw-solow-search",
-    placeholder: "Search taxa ...",
-    minLength: 2,
-    renderSuggestion: "bioreportr.taxonSuggestion",
-    renderInputValue: "hortis.autocompleteInputForTaxonRow",
-    // The species picked shows the button clearing the search, as the checklist's does
-    filterState: "{solowTaxa}.selectedTaxon",
-    queryAutocomplete: "$method:bioreportr.searchTaxa({solowTaxa}.taxaFilters.allOutput, {0}:query, {1}:callback, {self}.maxSuggestions)",
-    confirmAutocomplete: "$method:bioreportr.solowSearch.confirm({solowTaxa}.taxaTable, {0}:selection, {global}.document, {global})",
-    reset: "$method:bioreportr.solowSearch.reset({solowTaxa}.taxaTable, {self}.controlId, {global}.document)",
-    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
-"template":{"sfcLayer":"bioreportr.solowSearch"}}}
-});
-
-/**
- * Select the species picked from the search in the list, and scroll the list to it.
- * @param {hortis.dataTable} table - The list of species
- * @param {TaxonRow|undefined} selection - The species picked - undefined if the search was left without a choice
- * @param {Document} dokkument - The document holding the list
- * @param {Window} window - The window holding it
- */
-bioreportr.solowSearch.confirm = function (table, selection, dokkument, window) {
-    if (selection) {
-        table.selectedRow = selection;
-        window.requestAnimationFrame(() => {
-            const index = table.displayRows.indexOf(selection);
-            const scrollEl = dokkument.querySelector(".mxcw-solow-taxa .hortis-dataTable-scroll");
-            if (index >= 0 && scrollEl) {
-                scrollEl.scrollTop = index * table.rowHeight;
-            }
-        });
-    }
-};
-
-/**
- * Clear the search, and the species selected in the list.
- * @param {hortis.dataTable} table - The list of species
- * @param {String} controlId - The id of the search box
- * @param {Document} dokkument - The document holding it
- */
-bioreportr.solowSearch.reset = function (table, controlId, dokkument) {
-    table.selectedRow = null;
-    hortis.autocomplete.clear(dokkument, controlId);
-};
-
-}).call(globalThis);
-//# sourceURL=../bioreportr/sfc/bioreportr-solowSearch.vue</script>
-    <style data-fluid-indent="4" data-fluid-hydrated="" id="fl-style-bioreportr.solowSearch-0">
-/* The search above the species list, labelled and set as the atlas checklist's search is in its header */
-.imerss-container .mxcw-solow-search {
-    display: grid;
-    grid-template-columns: 7.2em minmax(0, 1fr);
-    align-items: center;
-    column-gap: 8px;
-    padding: 2px 12px 2px 14px;
-    font-size: inherit;
-}
-.imerss-container .mxcw-solow-search > span:first-child {
-    font-size: var(--story-data);
-}
-.imerss-container .mxcw-solow-search .imerss-search-checklist {
-    margin: 0;
-}
-
-/*# sourceURL=../bioreportr/sfc/bioreportr-solowSearch.vue*/</style>
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.taxonSearchFilter-3">(function () {
-"use strict";
-
-// A search box over a checklist's displayed taxa, whose chosen taxon becomes a filter of all observations to those of
-// that taxon and the taxa beneath it - as used by the standard visualisation, whose checklist selects nothing itself.
-// Clicking a name in the checklist chooses its taxon, as if it had been picked from the search
-fluid.def("hortis.taxonSearchFilter", {
-    $layers: ["fluid.sfcLayer","hortis.autocompleteHost","hortis.obsFilter","hortis.urlMappedFilter"],
-    urlKey: "taxon",
-    urlCodec: "hortis.urlCodecs.taxonRow",
-    controlId: "{checklist}.searchControlId",
-    placeholder: "Search taxa ...",
-    minLength: 2,
-    renderSuggestion: "hortis.autocompleteSuggestionForTaxonRow",
-    renderInputValue: "hortis.autocompleteInputForTaxonRow",
-    rowById: "{vizLoader}.taxa.rowById",
-    // The chosen taxon row, or null if none is chosen
-    filterState: null,
-    rows: "$compute:hortis.checklist.entryRows({checklist}.idToEntry)",
-    filterName: "Taxon",
-    filterSummary: "$compute:hortis.collectorFilter.summarise({self}.filterState, {self}.filterName)",
-    queryAutocomplete: "$method:hortis.checklist.querySearch({self}.rows, {0}:query, {1}:callback, {self}.maxSuggestions)",
-    confirmAutocomplete: "$method:hortis.collectorFilter.confirm({self}, {0}:selection)",
-    select: "$method:hortis.taxonSearchFilter.select({self}, {0}:id, {global}.document)",
-    // The field of the observations holding their taxon
-    taxonField: "iNaturalistTaxonId",
-    predicates: "$compute:hortis.taxonSearchFilter.predicates({self}.filterState, {self}.taxonField)",
-    reset: "$method:hortis.collectorFilter.reset({self}, {global}.document)",
-    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
-"template":{"sfcLayer":"hortis.taxonSearchFilter"}}}
-});
-
-/**
- * Choose a taxon as if it had been picked from the search, writing its name into the search box
- * @param {hortis.taxonSearchFilter} that - The filter
- * @param {String} id - The taxon's id
- * @param {Document} dokkument - The document holding the search box
- */
-hortis.taxonSearchFilter.select = function (that, id, dokkument) {
-    const row = that.rowById[id];
-    if (row) {
-        that.filterState = row;
-        const input = dokkument.getElementById(that.controlId);
-        if (input) {
-            input.value = hortis.autocompleteInputForTaxonRow(row);
-        }
-    }
-};
-
-/**
- * Compute the predicates of a filter of the observations to those of a taxon, or of any taxon beneath it.
- * @param {TaxonRow|null} filterState - The chosen taxon, or null if none is chosen
- * @param {String} taxonField - The field of the observations holding their taxon
- * @return {Object[]} The predicates
- */
-hortis.taxonSearchFilter.predicates = (filterState, taxonField) => filterState ? [{field: taxonField, op: "within", taxa: [filterState.id]}] : [];
-
-}).call(globalThis);
-//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/filters/hortis-taxonSearchFilter.vue</script>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.sectionTab-1">(function () {
 "use strict";
 
@@ -19083,6 +18269,857 @@ bioreportr.curationForm.resetPosition = function (that) {
 
 
 /*# sourceURL=../bioreportr/sfc/bioreportr-curationForm.vue*/</style>
+    <script data-fluid-indent="4" data-fluid-hydrated="" fluid-src="../vendor/imerss-bioinfo/src/client/js/i6/checklist.js" id="fl-script-hortis.standardChecklist-4">(function () {/*
+Copyright 2023-2026 Antranig Basman
+Licensed under the Educational Community License (ECL), Version 2.0 or the New
+BSD license. You may not use this file except in compliance with one these
+Licenses.
+You may obtain a copy of the ECL 2.0 License and BSD License at
+https://github.com/fluid-project/infusion/raw/master/Infusion-LICENSE.txt
+*/
+
+"use strict";
+
+// The taxonomic checklist ported to Infusion 6 - corresponds to src/client/js/new/newChecklist.js.
+//
+// Unlike the Infusion 4/preact-signals version, the checklist's state is split as for fluid.substrateTree:
+// - `defaultFolds` is computed from the filtered tree alone,
+// - `filterState` holds the rows the user has selected, as the least set of taxon ids from which the selection follows -
+//   a selected row's descendants are selected with it, and are not listed - so that it may be held compactly in the URL,
+// - `userState` holds any rows the user has folded or unfolded,
+// - `idToState` is computed from both, deriving each row's indeterminate and hidden states.
+// No computation needs to know which of its inputs changed, nothing writes back into its own inputs, and the user's
+// selection survives any change in the rows in focus. The tree is rendered as a computed tree of VNodes rather than
+// one component per row.
+
+// noinspection ES6ConvertVarToLetConst // otherwise this is a duplicate on minifying
+var hortis = fluid.registerNamespace("hortis");
+
+/**
+ * A row of the taxon table, as indexed by `hortis.taxa.index`.
+ * @typedef {Object} TaxonRow
+ * @property {String} id - The row's taxon id
+ * @property {String} [rank] - The row's taxonomic rank
+ * @property {TaxonRow} [parent] - The row's parent
+ * @property {TaxonRow[]} children - The row's children
+ */
+
+/**
+ * An entry in the filtered tree displayed by a checklist.
+ * @typedef {Object} ChecklistEntry
+ * @property {TaxonRow} row - The taxon row displayed by this entry
+ * @property {ChecklistEntry[]} children - The entry's displayed children
+ * @property {ChecklistEntry} parent - The entry's parent, which is the root entry for a top-level entry
+ * @property {Number} index - The entry's index in a depth-first traversal of the tree
+ */
+
+/**
+ * The state of one row of a checklist.
+ * @typedef {Object} RowState
+ * @property {String} selected - One of "selected", "unselected" or "indeterminate"
+ * @property {String} folded - One of "fixed" (has no children, or may not be folded), "folded", "unfolded", or
+ * "hidden" (some ancestor is folded)
+ */
+
+hortis.alwaysRejectRanks = [];
+
+// Variety of acceptChecklistRow following work with Andrew Simon where the importance is on the number of resolved
+// entities - as a result there are rules such as not producing a genus level entry if any are resolved to species level
+hortis.acceptChecklistRowAS = function (row, filterRanks, rowFocus) {
+    const acceptBasic = !filterRanks || filterRanks.includes(row.rank) || row.species;
+    const alwaysReject = hortis.alwaysRejectRanks.includes(row.rank);
+    // Special request from AS - suppress any checklist entry at species level if there are any ssp
+    const rejectSpecies = row.rank === "species" && row.children.length > 0;
+    // "taxonName" being set will be a proxy for "there is an entry in the curated summary" so we always accept
+    const acceptChecklist = row.taxonName;
+    return rowFocus[row.id] && (acceptBasic && !rejectSpecies && !alwaysReject || acceptChecklist);
+};
+
+hortis.acceptChecklistRowOBA = function (row, filterRanks, rowFocus) {
+    const acceptBasic = !filterRanks || filterRanks.includes(row.rank);
+    const alwaysReject = hortis.alwaysRejectRanks.includes(row.rank);
+    return rowFocus[row.id] && acceptBasic && !alwaysReject;
+};
+
+hortis.scientificComparator = function (entrya, entryb) {
+    return hortis.rowToScientific(entrya.row) > hortis.rowToScientific(entryb.row) ? 1 : -1;
+};
+
+fluid.def("hortis.checklist", {
+    $layers: "hortis.withTaxonTooltip",
+    // rowById: Object<String, TaxonRow>
+    // rowFocus: Object<String, Boolean> - the rows which may be displayed, e.g. those with observations surviving filters
+    // rootId: String
+    filterRanks: false, // or array of ranks to include - if set, counts as "simple"
+    disclosableRanks: null, // array of ranks whose rows are folded away by default
+    showRoot: false,
+    selectable: false,
+    unfoldable: false,
+    // Global name of the function deciding whether a row is displayed, accepting (row, filterRanks, rowFocus)
+    acceptRow: "hortis.acceptChecklistRowAS",
+    selectedId: null,
+    // Global name of a function accepting a taxon row and returning a VNode decorating its entry, or null if none
+    decorate: null,
+    // Method notified with the taxon id of a name clicked in the tree - by default, nothing happens
+    selectName: "$method:fluid.identity",
+    entries: "$compute:hortis.checklist.computeEntries({self}.rowById, {self}.rootId, {self}.rowFocus, {self}.filterRanks, {self}.showRoot, {self}.acceptRow)",
+    rootEntry: "{self}.entries.rootEntry",
+    idToEntry: "{self}.entries.idToEntry",
+    defaultFolds: "$compute:hortis.checklist.defaultFolds({self}.rootEntry, {self}.unfoldable, {self}.disclosableRanks)",
+    // Hash of the ids of the rows the user has selected to true, none of which descends from another
+    filterState: {
+        $reactiveRoot: {}
+    },
+    userState: {
+        $reactiveRoot: {
+            folded: {}
+        }
+    },
+    idToState: "$compute:hortis.checklist.idToState({self}.rootEntry, {self}.defaultFolds, {self}.userState, {self}.filterState)",
+    // The selection seen by the rest of the visualisation - all displayed rows if none is selected
+    rowSelection: "$compute:hortis.checklist.checksToSelection({self}.idToState)",
+    check: "$method:hortis.checklist.check({self}, {0}:id, {1}:checked)",
+    toggleFold: "$method:hortis.checklist.toggleFold({self}, {0}:id)",
+    foldToRank: "$method:hortis.checklist.foldToRank({self}, {0}:rank, {1}:expand)",
+    reset: "$method:hortis.checklist.reset({self})",
+    // The tree of rows, rendered wherever a template designates it with @id="tree"
+    tree: {
+        $component: {
+            $layers: "fluid.component",
+            view: {
+                $component: {
+                    $layers: "fluid.viewComponent",
+                    templateTree: "$compute:hortis.checklist.renderTree({checklist}, {checklist}.rootEntry, {checklist}.idToState, {checklist}.selectedId)"
+                }
+            }
+        }
+    }
+});
+
+// A row standing for observations with no taxon, e.g. a bee recorded on no plant
+hortis.checklist.NO_TAXON_ROW = Object.freeze({id: "0", taxonName: "None", children: []});
+
+/**
+ * Filter the taxonomy beneath a row into the tree of entries displayed by a checklist. A row which is not accepted is
+ * elided, its accepted descendants taking its place. Each level is sorted by scientific name.
+ * @param {TaxonRow[]} rows - The rows at this level
+ * @param {Number} depth - The depth of this level
+ * @param {Function} accept - Accepts a row, returning `true` if it is to be displayed
+ * @param {Boolean} showRoot - If `true`, rows at depth 0 are always displayed
+ * @return {Object[]} The entries at this level, each with members `row` and `children`
+ */
+hortis.checklist.filterTaxonomy = function (rows, depth, accept, showRoot) {
+    const togo = [];
+    rows.forEach(row => {
+        const children = hortis.checklist.filterTaxonomy(row.children, depth + 1, accept, showRoot);
+        if (accept(row) || depth === 0 && showRoot || row.id === "0") {
+            togo.push({row, children});
+        } else {
+            togo.push(...children);
+        }
+    });
+    return togo.sort(hortis.scientificComparator);
+};
+
+/**
+ * Compute the tree of entries displayed by a checklist.
+ * @param {Object<String, TaxonRow>} rowById - Map of taxon id to taxon row
+ * @param {String} rootId - The id of the root of the taxonomy to be displayed
+ * @param {Object<String, Boolean>} rowFocus - The rows which may be displayed
+ * @param {String[]|Boolean} filterRanks - The ranks to be displayed, or `false` for all
+ * @param {Boolean} showRoot - If `true`, the root is always displayed
+ * @param {String} acceptRow - Global name of the function deciding whether a row is displayed
+ * @return {Object} Members `rootEntry`, a synthetic entry holding the top-level entries as its children, and
+ * `idToEntry`, a map of taxon id to each displayed entry
+ */
+hortis.checklist.computeEntries = function (rowById, rootId, rowFocus, filterRanks, showRoot, acceptRow) {
+    const acceptFunc = fluid.getGlobalValue(acceptRow);
+    const accept = row => acceptFunc(row, filterRanks, rowFocus);
+    const rootRow = rowById[rootId];
+    const topRows = rootRow ? [rootRow, hortis.checklist.NO_TAXON_ROW] : [hortis.checklist.NO_TAXON_ROW];
+    const rootEntry = {children: hortis.checklist.filterTaxonomy(topRows, 0, accept, showRoot)};
+    const idToEntry = {};
+    let entryIndex = 0;
+    const indexEntry = function (entry, parent) {
+        idToEntry[entry.row.id] = entry;
+        entry.index = entryIndex++;
+        entry.parent = parent;
+        entry.children.forEach(child => indexEntry(child, entry));
+    };
+    rootEntry.children.forEach(entry => indexEntry(entry, rootEntry));
+    return {rootEntry, idToEntry};
+};
+
+/**
+ * Compute the default fold state of each entry, before any action by the user. Top-level entries and those without
+ * children are "fixed". An entry all of whose children are of disclosable ranks is "folded", and others are "unfolded".
+ * @param {ChecklistEntry} rootEntry - The root entry
+ * @param {Boolean} unfoldable - `true` if the user may fold and unfold entries
+ * @param {String[]|null} disclosableRanks - Ranks whose entries are folded away by default
+ * @return {Object<String, String>} Map of taxon id to default fold state
+ */
+hortis.checklist.defaultFolds = function (rootEntry, unfoldable, disclosableRanks) {
+    const togo = {};
+    const isDisclosable = entry => !!disclosableRanks && disclosableRanks.includes(entry.row.rank);
+    const visit = function (entry, isTop) {
+        const hasChildren = entry.children.length > 0;
+        togo[entry.row.id] = isTop || !hasChildren || !unfoldable ? "fixed" :
+            entry.children.every(isDisclosable) ? "folded" : "unfolded";
+        entry.children.forEach(child => visit(child, false));
+    };
+    rootEntry.children.forEach(entry => visit(entry, true));
+    return togo;
+};
+
+/**
+ * Compute the state of every displayed row from its default fold state and what the user has done. A row is
+ * "selected" if the user's selection includes it or any of its ancestors, else "indeterminate" if any of its
+ * descendants is selected. It is "hidden" if any of its ancestors is folded.
+ * @param {ChecklistEntry} rootEntry - The root entry
+ * @param {Object<String, String>} defaultFolds - Map of taxon id to default fold state
+ * @param {Object} userState - Member `folded`, a map of taxon id to the fold state the user has chosen for it
+ * @param {Object<String, Boolean>} filterState - Hash of the ids of the rows the user has selected to `true`
+ * @return {Object<String, RowState>} Map of taxon id to row state
+ */
+hortis.checklist.idToState = function (rootEntry, defaultFolds, userState, filterState) {
+    const togo = {};
+    const visit = function (entry, ancestorFolded, ancestorSelected) {
+        const id = entry.row.id;
+        const ownFold = defaultFolds[id] === "fixed" ? "fixed" : userState.folded[id] || defaultFolds[id];
+        const hidden = ancestorFolded || id === "0";
+        const childFolded = hidden || ownFold === "folded";
+        const ownSelected = ancestorSelected || !!filterState[id];
+        const childSelected = entry.children.map(child => visit(child, childFolded, ownSelected));
+        const selected = ownSelected ? "selected" :
+            childSelected.some(state => state !== "unselected") ? "indeterminate" : "unselected";
+        togo[id] = {selected, folded: hidden ? "hidden" : ownFold};
+        return selected;
+    };
+    rootEntry.children.forEach(entry => visit(entry, false, false));
+    return togo;
+};
+
+/**
+ * Reduce a set of selected rows to the least set from which it follows, by omitting each row whose parent is selected.
+ * @param {Object<String, Boolean>} selected - Hash of the ids of selected rows to `true`
+ * @param {Object<String, ChecklistEntry>} idToEntry - Map of taxon id to entry
+ * @return {Object<String, Boolean>} Hash of the ids of the selected rows whose parents are not selected to `true`
+ */
+hortis.checklist.leastSelection = function (selected, idToEntry) {
+    return Object.fromEntries(Object.keys(selected).filter(id => {
+        const parentId = idToEntry[id]?.parent?.row?.id;
+        return !(parentId && selected[parentId]);
+    }).map(id => [id, true]));
+};
+
+/**
+ * Compute the effective selection of a checklist from the states of its rows, according to the idiom that "no
+ * selection is all selection". Hidden rows are not counted.
+ * @param {Object<String, RowState>} idToState - Map of taxon id to row state
+ * @return {Object<String, Boolean>} Hash of selected taxon ids to `true` - every displayed row, and the NO_TAXON row,
+ * if none is selected
+ */
+hortis.checklist.checksToSelection = function (idToState) {
+    const selection = {};
+    const selectAll = {"0": true};
+    let selected = 0;
+    Object.entries(idToState).forEach(([id, state]) => {
+        if (state.folded !== "hidden") {
+            if (state.selected === "selected") {
+                ++selected;
+                selection[id] = true;
+            }
+            selectAll[id] = true;
+        }
+    });
+    return selected === 0 ? selectAll : selection;
+};
+
+/**
+ * Respond to the user checking or unchecking a row. The row's descendants follow it, and each of its ancestors becomes
+ * selected exactly when all of its children are. When a row is selected, any folded ancestor is unfolded so that it
+ * remains visible.
+ * @param {hortis.checklist} that - The checklist
+ * @param {String} id - The id of the row
+ * @param {Boolean} checked - `true` if the row was checked
+ */
+hortis.checklist.check = function (that, id, checked) {
+    const idToEntry = that.idToEntry;
+    const userState = that.userState;
+    // Every row which is selected, including the displayed descendants of those the user selected - rows which are not
+    // displayed, e.g. since none of their observations survive the other filters, keep their selection
+    const selected = {...that.filterState, ...Object.fromEntries(Object.entries(that.idToState)
+        .filter(([, state]) => state.selected === "selected").map(([id]) => [id, true]))};
+    const folded = {...userState.folded};
+    const entry = idToEntry[id];
+    const setState = function (entry) {
+        if (checked) {
+            selected[entry.row.id] = true;
+        } else {
+            delete selected[entry.row.id];
+        }
+        entry.children.forEach(setState);
+    };
+    setState(entry);
+    let parent = entry.parent;
+    while (parent.row) {
+        const parentId = parent.row.id;
+        if (parent.children.every(child => selected[child.row.id])) {
+            selected[parentId] = true;
+        } else {
+            delete selected[parentId];
+        }
+        // Test the ancestor's own fold, since an ancestor beneath a folded one is "hidden" in idToState
+        const defaultFold = that.defaultFolds[parentId];
+        const ownFold = defaultFold === "fixed" ? "fixed" : folded[parentId] || defaultFold;
+        if (checked && ownFold === "folded") {
+            folded[parentId] = "unfolded";
+        }
+        parent = parent.parent;
+    }
+    that.filterState = hortis.checklist.leastSelection(selected, idToEntry);
+    that.userState = {folded};
+};
+
+/**
+ * Fold or unfold a row. When a row is unfolded, those of its children which have children of their own are shown
+ * folded.
+ * @param {hortis.checklist} that - The checklist
+ * @param {String} id - The id of the row
+ */
+hortis.checklist.toggleFold = function (that, id) {
+    const userState = that.userState;
+    const folded = {...userState.folded};
+    const newFolded = that.idToState[id].folded === "folded" ? "unfolded" : "folded";
+    folded[id] = newFolded;
+    if (newFolded === "unfolded") {
+        that.idToEntry[id].children.forEach(child => {
+            if (child.children.length > 0) {
+                folded[child.row.id] = "folded";
+            }
+        });
+    }
+    that.userState = {folded};
+};
+
+/**
+ * Fold or unfold every row of a checklist so that it is displayed down to a particular taxonomic rank.
+ * When expanding, every row ranked above the target rank is unfolded so that rows at the target rank become visible.
+ * When collapsing, every row ranked at or below the target rank is folded so that no deeper rows are visible. Rows
+ * which the operation does not address keep their current fold state.
+ * @param {hortis.checklist} that - The checklist to be updated
+ * @param {String} rank - The target rank, which must be one of the checklist's `filterRanks`
+ * @param {Boolean} expand - `true` to expand all rows to the target rank, `false` to collapse all rows to it
+ */
+hortis.checklist.foldToRank = function (that, rank, expand) {
+    const ranks = that.filterRanks;
+    const targetIndex = ranks.indexOf(rank);
+    const idToState = that.idToState;
+    const userState = that.userState;
+    const folded = {...userState.folded};
+    Object.values(that.idToEntry).forEach(entry => {
+        const id = entry.row.id;
+        const state = idToState[id];
+        if (state && state.folded !== "fixed" && entry.children.length > 0) {
+            const rankIndex = ranks.indexOf(entry.row.rank);
+            if (expand && rankIndex < targetIndex) {
+                folded[id] = "unfolded";
+            } else if (!expand && rankIndex >= targetIndex) {
+                folded[id] = "folded";
+            }
+        }
+    });
+    that.userState = {folded};
+};
+
+hortis.checklist.reset = function (that) {
+    that.filterState = {};
+};
+
+/**
+ * Count the rows which the user has explicitly selected in a checklist - that is, selected rows whose parent is
+ * not itself selected.
+ * @param {Object<String, RowState>} idToState - Map of taxon id to row state
+ * @param {Object<String, ChecklistEntry>} idToEntry - Map of taxon id to entry
+ * @return {Number} The number of explicitly selected rows
+ */
+hortis.checklist.countSelected = function (idToState, idToEntry) {
+    return Object.entries(idToState).filter(([id, state]) => {
+        const parentRow = idToEntry[id]?.parent?.row;
+        return state.selected === "selected" && !(parentRow && idToState[parentRow.id]?.selected === "selected");
+    }).length;
+};
+
+// Allows a selectable checklist to summarise its selection as a filter - see hortis.summarisedFilter
+fluid.def("hortis.checklist.withFilterSummary", {
+    $layers: "hortis.summarisedFilter",
+    summaryNouns: ["taxon", "taxa"],
+    filterSummary: "$compute:hortis.checklist.filterSummary({self}.idToState, {self}.idToEntry, {self}.summaryNouns)"
+});
+
+hortis.checklist.filterSummary = function (idToState, idToEntry, summaryNouns) {
+    return hortis.countSummary(hortis.checklist.countSelected(idToState, idToEntry), summaryNouns);
+};
+
+fluid.def("hortis.checklist.withOBA", {
+    acceptRow: "hortis.acceptChecklistRowOBA"
+});
+
+/** Rendering **/
+
+hortis.accessRowHulq = function (row) {
+    const togo = {
+        nativeName: row.hulquminumName,
+        scientificName: hortis.rowToScientific(row),
+        commonName: row.commonName
+    };
+    togo.featuredName = togo.nativeName || togo.commonName;
+    return togo;
+};
+
+/**
+ * Render the control folding or unfolding a row.
+ * @param {String} id - The row's taxon id
+ * @param {String} folded - The row's fold state
+ * @return {VNode} The fold control
+ */
+hortis.checklist.foldNode = function (id, folded) {
+    const foldChar = folded === "folded" ? "chevron-right" : folded === "unfolded" ? "chevron-down" : "none";
+    const active = foldChar === "none" ? "" : " active";
+    return {tag: "span", attrs: {"data-row-id": id, "class": "pretty p-icon checklist-fold-control" + active}, children: [
+        {tag: "span", attrs: {"class": "state"}, children: [
+            {tag: "i", attrs: {"class": "icon mdi mdi-" + foldChar}, children: []},
+            {tag: "label", attrs: {}, children: []}
+        ]}
+    ]};
+};
+
+/**
+ * Render a row's checkbox. Its checked and indeterminate states are written as literal attributes, which the
+ * reconciler also writes to the corresponding live properties.
+ * @param {String} id - The row's taxon id
+ * @param {String} selected - The row's selection state
+ * @return {VNode} The checkbox
+ */
+hortis.checklist.checkboxNode = function (id, selected) {
+    const attrs = {type: "checkbox", "class": "checklist-check", "data-row-id": id};
+    if (selected === "selected") {
+        attrs.checked = "";
+    } else if (selected === "indeterminate") {
+        attrs.indeterminate = "";
+    }
+    return {tag: "span", attrs: {"class": "pretty p-icon"}, children: [
+        {tag: "input", attrs, children: []},
+        {tag: "span", attrs: {"class": "state p-success"}, children: [
+            {tag: "i", attrs: {"class": "icon mdi" + (selected === "indeterminate" ? "" : " mdi-check")}, children: []},
+            {tag: "label", attrs: {}, children: []}
+        ]}
+    ]};
+};
+
+/**
+ * Render one entry of a checklist and, unless it is folded, its children.
+ * @param {ChecklistEntry} entry - The entry to be rendered
+ * @param {Object} options - Rendering options, with members `simple`, `selectable`, `unfoldable` and `selectedId`
+ * @param {Object<String, RowState>} idToState - Map of taxon id to row state
+ * @return {VNode} The rendered entry, an `li` element
+ */
+hortis.checklist.entryNode = function (entry, options, idToState) {
+    const row = entry.row;
+    const id = row.id;
+    const rowState = idToState[id];
+    // Note: "species" really means "has obs " and could be a higher taxon - in the case of a simple checklist
+    // we promote e.g. a genus-level obs to species level so it appears inline
+    const rank = row.rank && !(options.simple && row.taxonName) ? row.rank : "species";
+    const selectedClass = rank === "species" && id === options.selectedId ? " checklist-selected" : "";
+    const accessed = hortis.accessRowHulq(row);
+    const nameNode = (clazz, children) => ({tag: "p", attrs: {"data-row-id": id, "class": clazz}, children});
+    const names = [];
+    if (accessed.nativeName) {
+        names.push(nameNode("checklist-hulq-name", [{tag: "em", attrs: {}, children: [{text: accessed.nativeName}]}]));
+    }
+    if (accessed.scientificName) {
+        // The name of a species or an infraspecific taxon may bear an annotation such as "ssp.", set in Roman type
+        const annotated = rank === "species" || !!hortis.infraRankAnnotations[rank];
+        names.push(nameNode("checklist-scientific-name",
+            annotated ? hortis.speciesNameNodes(accessed.scientificName) : [{text: accessed.scientificName}]));
+    }
+    if (accessed.commonName) {
+        names.push(nameNode("checklist-common-name", [{text: accessed.commonName}]));
+    }
+    const separated = names.flatMap((name, i) => i === 0 ? [name] : [{text: " - "}, name]);
+    const subList = rowState.folded === "folded" ? null : hortis.checklist.listNode(entry.children, options, idToState);
+    return {tag: "li", attrs: {"class": "checklist-row checklist-rank-" + rank + selectedClass}, children: [
+        ...(options.unfoldable ? [hortis.checklist.foldNode(id, rowState.folded)] : []),
+        ...(options.selectable ? [hortis.checklist.checkboxNode(id, rowState.selected)] : []),
+        ...(options.decorate ? [options.decorate(row)].filter(node => node) : []),
+        ...separated,
+        ...(subList ? [subList] : [])
+    ]};
+};
+
+/**
+ * Render a list of checklist entries, omitting hidden ones.
+ * @param {ChecklistEntry[]} entries - The entries to be rendered
+ * @param {Object} options - Rendering options, as for `hortis.checklist.entryNode`
+ * @param {Object<String, RowState>} idToState - Map of taxon id to row state
+ * @return {VNode|null} The rendered list, a `ul` element, or `null` if no entry is showing
+ */
+hortis.checklist.listNode = function (entries, options, idToState) {
+    const showing = entries.filter(entry => idToState[entry.row.id].folded !== "hidden");
+    return showing.length > 0 ? {tag: "ul", attrs: {}, children: showing.map(entry => hortis.checklist.entryNode(entry, options, idToState))} : null;
+};
+
+/**
+ * Render the tree of a checklist, as the view of its `tree` subcomponent. The root, which is elided onto the view's
+ * container, delegates clicks to
+ * `hortis.checklist.click`. Everything beneath it is marked verbatim so that it is not scanned for template bindings.
+ * @param {hortis.checklist} that - The checklist
+ * @param {ChecklistEntry} rootEntry - The root entry
+ * @param {Object<String, RowState>} idToState - Map of taxon id to row state
+ * @param {String|null} selectedId - The id of the currently selected taxon, if any
+ * @return {VNode} The tree to be rendered
+ */
+hortis.checklist.renderTree = function (that, rootEntry, idToState, selectedId) {
+    const options = {
+        simple: !!that.filterRanks,
+        selectable: that.selectable,
+        unfoldable: that.unfoldable,
+        decorate: that.decorate ? fluid.getGlobalValue(that.decorate) : null,
+        selectedId
+    };
+    const list = hortis.checklist.listNode(rootEntry.children, options, idToState);
+    const hover = "hortis.checklist.hover({0}, {checklist})";
+    const root = {tag: "div", attrs: {
+        "@onclick": "hortis.checklist.click({0}, {checklist})",
+        "@onmouseover": hover,
+        "@onmousemove": hover,
+        "@onmouseleave": hover
+    }, children: list ? [fluid.markVerbatim(list)] : []};
+    return {tag: "fragment", children: [root]};
+};
+
+/**
+ * Dispatch a click within a checklist to a fold control or a checkbox.
+ * @param {Event} event - The click event
+ * @param {hortis.checklist} that - The checklist
+ */
+hortis.checklist.click = function (event, that) {
+    const fold = event.target.closest(".checklist-fold-control.active");
+    const check = event.target.closest("input.checklist-check");
+    const name = event.target.closest("p[data-row-id]");
+    if (fold) {
+        that.toggleFold(fold.dataset.rowId);
+    } else if (check) {
+        that.check(check.dataset.rowId, check.checked);
+    } else if (name) {
+        that.selectName(name.dataset.rowId);
+    }
+};
+
+/**
+ * Show a tooltip for the taxon whose name is under the pointer, if any.
+ * @param {Event} event - A mouse event within the checklist
+ * @param {hortis.checklist} that - The checklist
+ */
+hortis.checklist.hover = function (event, that) {
+    const name = event.type === "mouseleave" ? null : event.target.closest?.("p[data-row-id]");
+    that.hoverAt(name ? name.dataset.rowId : null, event);
+};
+
+/**
+ * Bind a checklist's rank fold controls, which fold or unfold every row to a chosen rank.
+ * @param {hortis.checklist} checklist - The checklist
+ * @param {String[]} foldRanks - The ranks offered
+ * @return {VNode} The controls
+ */
+hortis.checklist.rankFoldTree = function (checklist, foldRanks) {
+    const options = foldRanks.map(rank => ({tag: "option", attrs: {value: rank}, children: [{text: hortis.capitalize(rank)}]}));
+    const select = (clazz, label, prompt) => ({tag: "select", attrs: {"class": "imerss-select " + clazz, "aria-label": label,
+        "@onchange": "hortis.checklist.rankFoldChange({0}, {checklist})"}, children: [
+        {tag: "option", attrs: {value: "", selected: "", disabled: ""}, children: [{text: prompt}]},
+        ...options
+    ]});
+    return {tag: "fragment", children: [{tag: "div", attrs: {}, children: [
+        select("imerss-expand-to", "Expand all rows to a taxonomic rank", "Expand all to…"),
+        select("imerss-collapse-to", "Collapse all rows to a taxonomic rank", "Collapse all to…")
+    ]}]};
+};
+
+hortis.checklist.rankFoldChange = function (event, checklist) {
+    const select = event.target;
+    checklist.foldToRank(select.value, select.classList.contains("imerss-expand-to"));
+    select.value = "";
+};
+
+// Adds a pair of controls allowing all rows of the checklist to be expanded or collapsed to a chosen taxonomic rank
+fluid.def("hortis.checklist.withRankFold", {
+    // The ranks offered by the controls - defaults to all filterRanks other than the topmost
+    foldRanks: "$compute:hortis.checklist.defaultFoldRanks({self}.filterRanks)",
+    rankFold: {
+        $component: {
+            $layers: "fluid.component",
+            view: {
+                $component: {
+                    $layers: "fluid.viewComponent",
+                    elideParent: false,
+                    templateTree: "$compute:hortis.checklist.rankFoldTree({checklist}, {checklist}.foldRanks)"
+                }
+            }
+        }
+    }
+});
+
+hortis.checklist.defaultFoldRanks = filterRanks => filterRanks.slice(1);
+
+/** Search **/
+
+// A search box over a checklist's displayed taxa - choosing a taxon selects it in the checklist, accreting a
+// multiple selection
+fluid.def("hortis.checklist.withSearch", {
+    // searchControlId: String - the id of the search box
+    search: {
+        $component: {
+            $layers: "hortis.checklist.search"
+        }
+    }
+});
+
+/**
+ * Find the taxon rows displayed by a checklist, which are offered by its search.
+ * @param {Object<String, ChecklistEntry>} idToEntry - Map of taxon id to entry
+ * @return {TaxonRow[]} The displayed rows, apart from the NO_TAXON row
+ */
+hortis.checklist.entryRows = function (idToEntry) {
+    return Object.values(idToEntry).map(entry => entry.row).filter(row => row.id !== "0");
+};
+
+hortis.checklist.querySearch = function (rows, query, callback, maxSuggestions) {
+    callback(hortis.lookupTaxon(rows, query, maxSuggestions));
+};
+
+hortis.checklist.confirmSearch = function (checklist, controlId, selection, dokkument) {
+    if (selection) {
+        checklist.check(selection.id, true);
+        // Clear the box once the widget has finished writing the confirmed value into it
+        setTimeout(() => hortis.autocomplete.clear(dokkument, controlId), 0);
+    }
+};
+
+// Adds a method `download`, which downloads as CSV the names of the leaf taxa selected in the checklist, or of all
+// those displayed if none is selected, which are of the ranks `copyChecklistRanks`
+fluid.def("hortis.checklist.withDownload", {
+    copyChecklistRanks: ["species"],
+    downloadFile: "taxa.csv",
+    allLeaves: "$compute:hortis.checklist.computeLeaves({self}.idToEntry, {self}.rowSelection, {self}.copyChecklistRanks)",
+    download: "$method:hortis.checklist.download({self}.allLeaves, {self}.downloadFile)"
+});
+
+/**
+ * Find the scientific names of the leaf taxa beneath a selection, of the given ranks.
+ * @param {Object<String, ChecklistEntry>} idToEntry - Map of taxon id to entry
+ * @param {Object<String, Boolean>} selection - The selected taxon ids
+ * @param {String[]} copyChecklistRanks - The ranks of the leaves to be listed
+ * @return {String[]} The sorted names of the leaves
+ */
+hortis.checklist.computeLeaves = function (idToEntry, selection, copyChecklistRanks) {
+    const leaves = {};
+    const appendLeaves = function (id) {
+        const entry = idToEntry[id];
+        // The NO_TAXON entry stands for no taxon, e.g. a bee recorded on no plant
+        if (entry && id !== "0") {
+            if (entry.children.length === 0) {
+                leaves[entry.row.id] = entry.row;
+            } else {
+                entry.children.forEach(child => appendLeaves(child.row.id));
+            }
+        }
+    };
+    Object.keys(selection).forEach(appendLeaves);
+    return Object.values(leaves).filter(leaf => copyChecklistRanks.includes(leaf.rank)).map(hortis.rowToScientific).sort();
+};
+
+hortis.checklist.download = function (allLeaves, downloadFile) {
+    hortis.triggerDownload(["taxon", ...allLeaves].join("\n"), "text/csv", downloadFile);
+};
+
+}).call(globalThis);
+//# sourceURL=../vendor/imerss-bioinfo/src/client/js/i6/checklist.js</script>
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.standardChecklist-5">(function () {
+"use strict";
+
+// The checklist of the standard visualisation, of the taxa of the observations surviving the filters. Its search
+// filters all observations to a single taxon, as does clicking a name, and it can be downloaded as CSV
+fluid.def("hortis.standardChecklist", {
+    $layers: ["fluid.sfcLayer","hortis.checklist.withDownload","hortis.checklist"],
+    label: "Species",
+    rootId: "48460", // Life
+    filterRanks: ["epifamily", "family", "tribe", "genus", "subgenus", "species"],
+    copyChecklistRanks: ["genus", "species"],
+    unfoldable: true,
+    searchControlId: "fli-imerss-checklist-search",
+    rowById: "{vizLoader}.taxa.rowById",
+    rowFocus: "{vizLoader}.taxaFromObs",
+    search: {
+        $component: {
+            $layers: "hortis.taxonSearchFilter"
+        }
+    },
+    selectName: "$method:hortis.standardChecklist.selectName({self}, {0}:id)",
+    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
+"template":{"sfcLayer":"hortis.standardChecklist"}}}
+});
+
+hortis.standardChecklist.selectName = function (that, id) {
+    that.search.select(id);
+    // The clicked row is about to be rerendered, so it will never receive the mouseleave which would dismiss its tooltip
+    that.hoverAt(null);
+};
+
+}).call(globalThis);
+//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/core/hortis-standardChecklist.vue</script>
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-bioreportr.solowSearch-4">(function () {
+"use strict";
+
+// The search of the species list, in the same box and with the same suggestions as the search of the atlas checklist -
+// see hortis.taxonSearchFilter. Rather than filtering, the species picked is selected in the list, which is scrolled to it
+fluid.def("bioreportr.solowSearch", {
+    $layers: ["fluid.sfcLayer","hortis.autocompleteHost"],
+    controlId: "mxcw-solow-search",
+    placeholder: "Search taxa ...",
+    minLength: 2,
+    renderSuggestion: "bioreportr.taxonSuggestion",
+    renderInputValue: "hortis.autocompleteInputForTaxonRow",
+    // The species picked shows the button clearing the search, as the checklist's does
+    filterState: "{solowTaxa}.selectedTaxon",
+    queryAutocomplete: "$method:bioreportr.searchTaxa({solowTaxa}.taxaFilters.allOutput, {0}:query, {1}:callback, {self}.maxSuggestions)",
+    confirmAutocomplete: "$method:bioreportr.solowSearch.confirm({solowTaxa}.taxaTable, {0}:selection, {global}.document, {global})",
+    reset: "$method:bioreportr.solowSearch.reset({solowTaxa}.taxaTable, {self}.controlId, {global}.document)",
+    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
+"template":{"sfcLayer":"bioreportr.solowSearch"}}}
+});
+
+/**
+ * Select the species picked from the search in the list, and scroll the list to it.
+ * @param {hortis.dataTable} table - The list of species
+ * @param {TaxonRow|undefined} selection - The species picked - undefined if the search was left without a choice
+ * @param {Document} dokkument - The document holding the list
+ * @param {Window} window - The window holding it
+ */
+bioreportr.solowSearch.confirm = function (table, selection, dokkument, window) {
+    if (selection) {
+        table.selectedRow = selection;
+        window.requestAnimationFrame(() => {
+            const index = table.displayRows.indexOf(selection);
+            const scrollEl = dokkument.querySelector(".mxcw-solow-taxa .hortis-dataTable-scroll");
+            if (index >= 0 && scrollEl) {
+                scrollEl.scrollTop = index * table.rowHeight;
+            }
+        });
+    }
+};
+
+/**
+ * Clear the search, and the species selected in the list.
+ * @param {hortis.dataTable} table - The list of species
+ * @param {String} controlId - The id of the search box
+ * @param {Document} dokkument - The document holding it
+ */
+bioreportr.solowSearch.reset = function (table, controlId, dokkument) {
+    table.selectedRow = null;
+    hortis.autocomplete.clear(dokkument, controlId);
+};
+
+}).call(globalThis);
+//# sourceURL=../bioreportr/sfc/bioreportr-solowSearch.vue</script>
+    <style data-fluid-indent="4" data-fluid-hydrated="" id="fl-style-bioreportr.solowSearch-0">
+/* The search above the species list, labelled and set as the atlas checklist's search is in its header */
+.imerss-container .mxcw-solow-search {
+    display: grid;
+    grid-template-columns: 7.2em minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    padding: 2px 12px 2px 14px;
+    font-size: inherit;
+}
+.imerss-container .mxcw-solow-search > span:first-child {
+    font-size: var(--story-data);
+}
+.imerss-container .mxcw-solow-search .imerss-search-checklist {
+    margin: 0;
+}
+
+/*# sourceURL=../bioreportr/sfc/bioreportr-solowSearch.vue*/</style>
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.taxonSearchFilter-3">(function () {
+"use strict";
+
+// A search box over a checklist's displayed taxa, whose chosen taxon becomes a filter of all observations to those of
+// that taxon and the taxa beneath it - as used by the standard visualisation, whose checklist selects nothing itself.
+// Clicking a name in the checklist chooses its taxon, as if it had been picked from the search
+fluid.def("hortis.taxonSearchFilter", {
+    $layers: ["fluid.sfcLayer","hortis.autocompleteHost","hortis.obsFilter","hortis.urlMappedFilter"],
+    urlKey: "taxon",
+    urlCodec: "hortis.urlCodecs.taxonRow",
+    controlId: "{checklist}.searchControlId",
+    placeholder: "Search taxa ...",
+    minLength: 2,
+    renderSuggestion: "hortis.autocompleteSuggestionForTaxonRow",
+    renderInputValue: "hortis.autocompleteInputForTaxonRow",
+    rowById: "{vizLoader}.taxa.rowById",
+    // The chosen taxon row, or null if none is chosen
+    filterState: null,
+    rows: "$compute:hortis.checklist.entryRows({checklist}.idToEntry)",
+    filterName: "Taxon",
+    filterSummary: "$compute:hortis.collectorFilter.summarise({self}.filterState, {self}.filterName)",
+    queryAutocomplete: "$method:hortis.checklist.querySearch({self}.rows, {0}:query, {1}:callback, {self}.maxSuggestions)",
+    confirmAutocomplete: "$method:hortis.collectorFilter.confirm({self}, {0}:selection)",
+    select: "$method:hortis.taxonSearchFilter.select({self}, {0}:id, {global}.document)",
+    // The field of the observations holding their taxon
+    taxonField: "iNaturalistTaxonId",
+    predicates: "$compute:hortis.taxonSearchFilter.predicates({self}.filterState, {self}.taxonField)",
+    reset: "$method:hortis.collectorFilter.reset({self}, {global}.document)",
+    view: {"$component":{    $layers: ["fluid.sfcTemplateViewComponent"],
+"template":{"sfcLayer":"hortis.taxonSearchFilter"}}}
+});
+
+/**
+ * Choose a taxon as if it had been picked from the search, writing its name into the search box
+ * @param {hortis.taxonSearchFilter} that - The filter
+ * @param {String} id - The taxon's id
+ * @param {Document} dokkument - The document holding the search box
+ */
+hortis.taxonSearchFilter.select = function (that, id, dokkument) {
+    const row = that.rowById[id];
+    if (row) {
+        that.filterState = row;
+        const input = dokkument.getElementById(that.controlId);
+        if (input) {
+            input.value = hortis.autocompleteInputForTaxonRow(row);
+        }
+    }
+};
+
+/**
+ * Compute the predicates of a filter of the observations to those of a taxon, or of any taxon beneath it.
+ * @param {TaxonRow|null} filterState - The chosen taxon, or null if none is chosen
+ * @param {String} taxonField - The field of the observations holding their taxon
+ * @return {Object[]} The predicates
+ */
+hortis.taxonSearchFilter.predicates = (filterState, taxonField) => filterState ? [{field: taxonField, op: "within", taxa: [filterState.id]}] : [];
+
+}).call(globalThis);
+//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/filters/hortis-taxonSearchFilter.vue</script>
+    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.icons-0">(function () {
+"use strict";
+
+// The icons of the BBEA visualisation's interface, shared by several of its components. A component whose template
+// refers to one of them bears this layer, so that the icons are injected into any document it renders into
+fluid.def("hortis.icons", {
+    $layers: ["fluid.sfcLayer","fluid.component"]
+});
+
+}).call(globalThis);
+//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/core/hortis-icons.vue</script>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.autocomplete-0" fluid-client="" fluid-src="../vendor/accessible-autocomplete/dist/accessible-autocomplete.min.js" src="../vendor/accessible-autocomplete/dist/accessible-autocomplete.min.js"></script>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.autocomplete-1">(function () {
 "use strict";
@@ -19131,17 +19168,6 @@ hortis.autocomplete.bind = function (that, host, container, accessibleAutocomple
 }).call(globalThis);
 //# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/components/hortis-autocomplete.vue</script>
     <link data-fluid-indent="4" data-fluid-hydrated="" id="fl-style-hortis.autocomplete-0" href="../vendor/accessible-autocomplete/dist/accessible-autocomplete.min.css" rel="stylesheet">
-    <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.icons-0">(function () {
-"use strict";
-
-// The icons of the BBEA visualisation's interface, shared by several of its components. A component whose template
-// refers to one of them bears this layer, so that the icons are injected into any document it renders into
-fluid.def("hortis.icons", {
-    $layers: ["fluid.sfcLayer","fluid.component"]
-});
-
-}).call(globalThis);
-//# sourceURL=../vendor/imerss-bioinfo/src/client/sfc/core/hortis-icons.vue</script>
     <script data-fluid-indent="4" data-fluid-hydrated="" id="fl-script-hortis.valueFilter.row-1">(function () {
 "use strict";
 
@@ -19848,7 +19874,7 @@ name.</p></div><div class="mxcw-curation-form-holder mxcw-curation-form-root"><d
         <input aria-label="Extirpation probability 0.75–1" data-value="0.75" type="checkbox">
         <span style="background: #abd941" class="mxcw-ep-swatch"></span>
         <div class="imerss-row-label">0.75–1</div>
-    </div></div><div class="mxcw-ep-ends"><span>likely present</span><span>likely lost</span></div></div></div><div><div class="imerss-value-filter imerss-filter"><div class="imerss-filter-title">Conservation:</div><div class="imerss-filter-body imerss-value-filter-rows"><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Of concern</div></div><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Secure</div></div></div></div></div></div></div><div class="imerss-reporter imerss-record-reporter mxcw-solow-reporter"><p>Displaying <b>785</b> of <span>785</span> taxa</p></div><div class="imerss-panel-label mxcw-solow-search"><span>Plants</span><span class="imerss-search-checklist"><span class="imerss-filter-autocomplete"><div></div><div class="imerss-filter-clear imerss-basic-tooltip fl-hidden" title="Reset this filter"><svg height="24" width="24"><use href="#imerss-i-x-circle-close" /></svg></div></span><svg height="32" width="32"><use href="#imerss-i-search-wide" /></svg></span></div><div class="hortis-dataTable-wrap"><div class="hortis-dataTable-scroll"><table><thead><tr><th class="hortis-dataTable-select-cell"></th><th><div class="hortis-dataTable-sort-wrap">Taxon name<button aria-label="Sort by Taxon name" data-key="scientificName" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">EP<button aria-label="Sort by EP" data-key="solow_EP" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sort-descending" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">Status<button aria-label="Sort by Status" data-key="reportingStatus" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">Records<button aria-label="Sort by Records" data-key="n_obs" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">Unmapped<button aria-label="Sort by Unmapped" data-key="n_unmapped" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">Common name<button aria-label="Sort by Common name" data-key="commonName" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th></tr></thead><tbody><tr data-row-index="0" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="0" type="checkbox" class="hortis-dataTable-row-check"></td><td>Polemonium viscosum</td><td>1</td><td>Historical</td><td>11</td><td><span title="6 of 11 records have no coordinates" class="mxcw-georef-flag">⚠ 6</span></td><td>sky pilot</td></tr><tr data-row-index="1" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="1" type="checkbox" class="hortis-dataTable-row-check"></td><td>Potentilla hyparctica</td><td>0.998</td><td>Historical</td><td>5</td><td></td><td>Arctic cinquefoil</td></tr><tr data-row-index="2" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="2" type="checkbox" class="hortis-dataTable-row-check"></td><td>Anemone parviflora</td><td>0.966</td><td>Historical</td><td>4</td><td><span title="1 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>small-flower anemone</td></tr><tr data-row-index="3" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="3" type="checkbox" class="hortis-dataTable-row-check"></td><td>Podagrostis humilis</td><td>0.929</td><td>Historical</td><td>10</td><td><span title="2 of 10 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>alpine bentgrass</td></tr><tr data-row-index="4" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="4" type="checkbox" class="hortis-dataTable-row-check"></td><td>Saxifraga cespitosa</td><td>0.926</td><td>Historical</td><td>9</td><td><span title="1 of 9 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>tufted saxifrage</td></tr><tr data-row-index="5" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="5" type="checkbox" class="hortis-dataTable-row-check"></td><td>Agrostis variabilis</td><td>0.893</td><td>Historical</td><td>9</td><td><span title="1 of 9 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>mountain bentgrass</td></tr><tr data-row-index="6" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="6" type="checkbox" class="hortis-dataTable-row-check"></td><td>Draba incerta</td><td>0.876</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Yellowstone whitlow-grass</td></tr><tr data-row-index="7" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="7" type="checkbox" class="hortis-dataTable-row-check"></td><td>Bistorta vivipara</td><td>0.845</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>alpine bistort</td></tr><tr data-row-index="8" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="8" type="checkbox" class="hortis-dataTable-row-check"></td><td>Kalmia microphylla var. microphylla</td><td>0.802</td><td>Historical</td><td>7</td><td><span title="2 of 7 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>bog laurel</td></tr><tr data-row-index="9" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="9" type="checkbox" class="hortis-dataTable-row-check"></td><td>Elymus violaceus</td><td>0.792</td><td>Historical</td><td>3</td><td></td><td>high wildrye</td></tr><tr data-row-index="10" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="10" type="checkbox" class="hortis-dataTable-row-check"></td><td>Poa lettermanii</td><td>0.775</td><td>Historical</td><td>4</td><td><span title="1 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>letterman's blue grass</td></tr><tr data-row-index="11" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="11" type="checkbox" class="hortis-dataTable-row-check"></td><td>Draba stenoloba</td><td>0.749</td><td>Historical</td><td>6</td><td><span title="2 of 6 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>Alaska draba</td></tr><tr data-row-index="12" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="12" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex pyrenaica</td><td>0.749</td><td>Historical</td><td>6</td><td><span title="2 of 6 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>Pyrenean sedge</td></tr><tr data-row-index="13" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="13" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex preslii</td><td>0.706</td><td>Historical</td><td>5</td><td><span title="2 of 5 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>Presl's sedge</td></tr><tr data-row-index="14" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="14" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex illota</td><td>0.699</td><td>Historical</td><td>6</td><td><span title="1 of 6 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>sheep sedge</td></tr><tr data-row-index="15" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="15" type="checkbox" class="hortis-dataTable-row-check"></td><td>Cherleria obtusiloba</td><td>0.683</td><td>Historical</td><td>1</td><td></td><td>alpine sandwort</td></tr><tr data-row-index="16" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="16" type="checkbox" class="hortis-dataTable-row-check"></td><td>Luzula spicata</td><td>0.683</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>spiked woodrush</td></tr><tr data-row-index="17" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="17" type="checkbox" class="hortis-dataTable-row-check"></td><td>Pleuropogon refractus</td><td>0.683</td><td>Historical</td><td>5</td><td><span title="1 of 5 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>nodding semaphore grass</td></tr><tr data-row-index="18" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="18" type="checkbox" class="hortis-dataTable-row-check"></td><td>Draba albertina</td><td>0.683</td><td>Historical</td><td>1</td><td></td><td>slender draba</td></tr><tr data-row-index="19" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="19" type="checkbox" class="hortis-dataTable-row-check"></td><td>Poa paucispicula</td><td>0.682</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Alaska bluegrass</td></tr><tr data-row-index="20" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="20" type="checkbox" class="hortis-dataTable-row-check"></td><td>Senecio lugens</td><td>0.676</td><td>Historical</td><td>1</td><td></td><td>black-tip groundsel</td></tr><tr data-row-index="21" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="21" type="checkbox" class="hortis-dataTable-row-check"></td><td>Taraxacum alaskanum</td><td>0.676</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Alaska dandelion</td></tr><tr data-row-index="22" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="22" type="checkbox" class="hortis-dataTable-row-check"></td><td>Epilobium clavatum</td><td>0.67</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>clavate-fruit willowherb</td></tr><tr data-row-index="23" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="23" type="checkbox" class="hortis-dataTable-row-check"></td><td>Lappula occidentalis</td><td>0.657</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>flatspine stickseed</td></tr><tr data-row-index="24" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="24" type="checkbox" class="hortis-dataTable-row-check"></td><td>Potentilla uniflora</td><td>0.657</td><td>Historical</td><td>1</td><td></td><td>one-flower cinquefoil</td></tr><tr data-row-index="25" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="25" type="checkbox" class="hortis-dataTable-row-check"></td><td>Juncus supiniformis</td><td>0.651</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>hair-leaved rush</td></tr><tr data-row-index="26" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="26" type="checkbox" class="hortis-dataTable-row-check"></td><td>Melampyrum lineare</td><td>0.651</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>narrowleaf cow wheat</td></tr><tr data-row-index="27" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="27" type="checkbox" class="hortis-dataTable-row-check"></td><td>Callitriche heterophylla var. heterophylla</td><td>0.651</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>northern water-starwort</td></tr><tr data-row-index="28" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="28" type="checkbox" class="hortis-dataTable-row-check"></td><td>Veronica alpina</td><td>0.651</td><td>Historical</td><td>1</td><td></td><td>alpine speedwell</td></tr><tr data-row-index="29" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="29" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex albonigra</td><td>0.651</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>black-and-white sedge</td></tr><tr data-row-index="30" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="30" type="checkbox" class="hortis-dataTable-row-check"></td><td>Festuca saximontana var. purpusiana</td><td>0.648</td><td>Historical</td><td>4</td><td></td><td>Rocky Mountain fescue</td></tr><tr data-row-index="31" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="31" type="checkbox" class="hortis-dataTable-row-check"></td><td>Cassiope tetragona</td><td>0.593</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Arctic bell-heather</td></tr><tr data-row-index="32" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="32" type="checkbox" class="hortis-dataTable-row-check"></td><td>Stellaria crassifolia</td><td>0.581</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>fleshy stitchwort</td></tr><tr data-row-index="33" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="33" type="checkbox" class="hortis-dataTable-row-check"></td><td>Gentiana glauca</td><td>0.581</td><td>Historical</td><td>3</td><td><span title="2 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>glaucous gentian</td></tr><tr data-row-index="34" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="34" type="checkbox" class="hortis-dataTable-row-check"></td><td>Festuca brachyphylla</td><td>0.575</td><td>Historical</td><td>3</td><td><span title="2 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>shortleaf fescue</td></tr><tr data-row-index="35" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="35" type="checkbox" class="hortis-dataTable-row-check"></td><td>Luzula wahlenbergii</td><td>0.555</td><td>Historical</td><td>3</td><td></td><td>Wahlenberg's woodrush</td></tr><tr data-row-index="36" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="36" type="checkbox" class="hortis-dataTable-row-check"></td><td>Antennaria alpina</td><td>0.555</td><td>Historical</td><td>4</td><td><span title="2 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>alpine pussytoes</td></tr><tr data-row-index="37" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="37" type="checkbox" class="hortis-dataTable-row-check"></td><td>Poa stenantha</td><td>0.534</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>narrow-flower bluegrass</td></tr><tr data-row-index="38" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="38" type="checkbox" class="hortis-dataTable-row-check"></td><td>Bromus marginatus</td><td>0.534</td><td>Historical</td><td>1</td><td></td><td>mountain brome</td></tr><tr data-row-index="39" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="39" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex foenea</td><td>0.525</td><td>Historical</td><td>4</td><td><span title="1 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>straw sedge</td></tr><tr data-row-index="40" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="40" type="checkbox" class="hortis-dataTable-row-check"></td><td>Micranthes rufidula</td><td>0.513</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>rustyhair saxifrage</td></tr><tr data-row-index="41" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="41" type="checkbox" class="hortis-dataTable-row-check"></td><td>Rorippa curvipes</td><td>0.502</td><td>Historical</td><td>1</td><td></td><td>Rocky Mountain yellowcress</td></tr><tr data-row-index="42" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="42" type="checkbox" class="hortis-dataTable-row-check"></td><td>Botrypus virginianus</td><td>0.488</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>rattlesnake fern</td></tr><tr data-row-index="43" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="43" type="checkbox" class="hortis-dataTable-row-check"></td><td>Eriocoma hymenoides</td><td>0.487</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>sand ricegrass</td></tr><tr data-row-index="44" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="44" type="checkbox" class="hortis-dataTable-row-check"></td><td>Castilleja parviflora var. parviflora</td><td>0.481</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>small-flowered paintbrush</td></tr><tr data-row-index="45" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="45" type="checkbox" class="hortis-dataTable-row-check"></td><td>Calamagrostis purpurea</td><td>0.475</td><td>Historical</td><td>4</td><td><span title="2 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>Scandinavian small-reed</td></tr><tr data-row-index="46" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="46" type="checkbox" class="hortis-dataTable-row-check"></td><td>Agoseris glauca</td><td>0.473</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>pale agoseris</td></tr><tr data-row-index="47" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="47" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex garberi</td><td>0.465</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>elk sedge</td></tr><tr data-row-index="48" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="48" type="checkbox" class="hortis-dataTable-row-check"></td><td>Stellaria calycantha</td><td>0.455</td><td>Historical</td><td>9</td><td><span title="1 of 9 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>northern starwort</td></tr><tr data-row-index="49" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="49" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex bolanderi</td><td>0.455</td><td>Historical</td><td>1</td><td></td><td>Bolander's sedge</td></tr><tr data-row-index="50" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="50" type="checkbox" class="hortis-dataTable-row-check"></td><td>Erigeron glabellus var. pubescens</td><td>0.439</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>quantum fleabane</td></tr><tr data-row-index="51" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="51" type="checkbox" class="hortis-dataTable-row-check"></td><td>Isoetes occidentalis</td><td>0.434</td><td>Historical</td><td>4</td><td><span title="1 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>western quillwort</td></tr><tr data-row-index="52" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="52" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex microptera</td><td>0.434</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>small-winged sedge</td></tr><tr data-row-index="53" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="53" type="checkbox" class="hortis-dataTable-row-check"></td><td>Elymus hirsutus</td><td>0.424</td><td>Historical</td><td>4</td><td><span title="2 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>boreal wild rye</td></tr><tr data-row-index="54" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="54" type="checkbox" class="hortis-dataTable-row-check"></td><td>Arnica gracilis</td><td>0.412</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>slender leopardbane</td></tr><tr data-row-index="55" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="55" type="checkbox" class="hortis-dataTable-row-check"></td><td>Erigeron aureus</td><td>0.412</td><td>Historical</td><td>1</td><td><span title="1 of 1 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>alpine yellow fleabane</td></tr><tr data-row-index="56" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="56" type="checkbox" class="hortis-dataTable-row-check"></td><td>Montia diffusa</td><td>0.407</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>diffuse montia</td></tr><tr data-row-index="57" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="57" type="checkbox" class="hortis-dataTable-row-check"></td><td>Deschampsia elongata</td><td>0.403</td><td>Historical</td><td>3</td><td><span title="3 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 3</span></td><td>slender hairgrass</td></tr><tr data-row-index="58" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="58" type="checkbox" class="hortis-dataTable-row-check"></td><td>Lepidium virginicum ssp. menziesii</td><td>0.403</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Menzies' pepperweed</td></tr><tr data-row-index="59" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="59" type="checkbox" class="hortis-dataTable-row-check"></td><td>Draba lonchocarpa</td><td>0.39</td><td>Historical</td><td>1</td><td></td><td>spear-fruited draba</td></tr><tr style="height:19212.5px" class="hortis-dataTable-spacer"><td colspan="7"></td></tr></tbody></table></div><div class="hortis-dataTable-pagination"><span class="hortis-dataTable-pageInfo">1–20 of 785</span><div class="hortis-dataTable-pageControls"><button disabled data-move="start">Start</button><button disabled data-move="prev">← Prev</button><button data-move="next">Next →</button><button data-move="end">End</button></div></div></div></div></div></div></div></div></div>
+    </div></div><div class="mxcw-ep-ends"><span>likely present</span><span>likely lost</span></div></div></div><div><div class="imerss-value-filter imerss-filter"><div class="imerss-filter-title">Introduction:</div><div class="imerss-filter-body imerss-value-filter-rows"><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Native</div></div><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Exotic</div></div><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Unknown</div></div></div></div><div class="imerss-value-filter imerss-filter"><div class="imerss-filter-title">Conservation:</div><div class="imerss-filter-body imerss-value-filter-rows"><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Of concern</div></div><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Secure</div></div></div></div><div class="imerss-value-filter imerss-filter"><div class="imerss-filter-title">Graminoid:</div><div class="imerss-filter-body imerss-value-filter-rows"><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Graminoid</div></div><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Other</div></div></div></div><div class="imerss-value-filter imerss-filter"><div class="imerss-filter-title">Evidence:</div><div class="imerss-filter-body imerss-value-filter-rows"><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Vouchered</div></div><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Not vouchered</div></div><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Unknown</div></div></div></div><div class="imerss-value-filter imerss-filter"><div class="imerss-filter-title">Rank:</div><div class="imerss-filter-body imerss-value-filter-rows"><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Species</div></div><div class="imerss-filter-row"><div class="imerss-row-checkbox"><span class="pretty p-icon"><input type="checkbox" class="checklist-check"><span class="state p-success"><i class="icon mdi mdi-check"></i><label></label></span></span></div><div class="imerss-row-label">Subspecies or variety</div></div></div></div></div></div></div><div class="imerss-reporter imerss-record-reporter mxcw-solow-reporter"><p>Displaying <b>1,184</b> of <span>1,184</span> taxa</p></div><div class="imerss-panel-label mxcw-solow-search"><span>Plants</span><span class="imerss-search-checklist"><span class="imerss-filter-autocomplete"><div></div><div class="imerss-filter-clear imerss-basic-tooltip fl-hidden" title="Reset this filter"><svg height="24" width="24"><use href="#imerss-i-x-circle-close" /></svg></div></span><svg height="32" width="32"><use href="#imerss-i-search-wide" /></svg></span></div><div class="hortis-dataTable-wrap"><div class="hortis-dataTable-scroll"><table><thead><tr><th class="hortis-dataTable-select-cell"></th><th><div class="hortis-dataTable-sort-wrap">Taxon name<button aria-label="Sort by Taxon name" data-key="scientificName" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">EP<button aria-label="Sort by EP" data-key="solow_EP" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sort-descending" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">Status<button aria-label="Sort by Status" data-key="reportingStatus" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">Records<button aria-label="Sort by Records" data-key="n_obs" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">Unmapped<button aria-label="Sort by Unmapped" data-key="n_unmapped" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th><th><div class="hortis-dataTable-sort-wrap">Common name<button aria-label="Sort by Common name" data-key="commonName" class="hortis-dataTable-sort"><svg class="hortis-dataTable-icon"><use href="#sortable" /></svg></button></div></th></tr></thead><tbody><tr data-row-index="0" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="0" type="checkbox" class="hortis-dataTable-row-check"></td><td>Polemonium viscosum</td><td>1</td><td>Historical</td><td>11</td><td><span title="6 of 11 records have no coordinates" class="mxcw-georef-flag">⚠ 6</span></td><td>sky pilot</td></tr><tr data-row-index="1" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="1" type="checkbox" class="hortis-dataTable-row-check"></td><td>Potentilla hyparctica</td><td>0.998</td><td>Historical</td><td>5</td><td></td><td>Arctic cinquefoil</td></tr><tr data-row-index="2" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="2" type="checkbox" class="hortis-dataTable-row-check"></td><td>Anemone parviflora</td><td>0.966</td><td>Historical</td><td>4</td><td><span title="1 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>small-flower anemone</td></tr><tr data-row-index="3" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="3" type="checkbox" class="hortis-dataTable-row-check"></td><td>Podagrostis humilis</td><td>0.929</td><td>Historical</td><td>10</td><td><span title="2 of 10 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>alpine bentgrass</td></tr><tr data-row-index="4" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="4" type="checkbox" class="hortis-dataTable-row-check"></td><td>Saxifraga cespitosa</td><td>0.926</td><td>Historical</td><td>9</td><td><span title="1 of 9 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>tufted saxifrage</td></tr><tr data-row-index="5" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="5" type="checkbox" class="hortis-dataTable-row-check"></td><td>Agrostis variabilis</td><td>0.893</td><td>Historical</td><td>9</td><td><span title="1 of 9 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>mountain bentgrass</td></tr><tr data-row-index="6" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="6" type="checkbox" class="hortis-dataTable-row-check"></td><td>Draba incerta</td><td>0.876</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Yellowstone whitlow-grass</td></tr><tr data-row-index="7" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="7" type="checkbox" class="hortis-dataTable-row-check"></td><td>Bistorta vivipara</td><td>0.845</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>alpine bistort</td></tr><tr data-row-index="8" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="8" type="checkbox" class="hortis-dataTable-row-check"></td><td>Kalmia microphylla var. microphylla</td><td>0.802</td><td>Historical</td><td>7</td><td><span title="2 of 7 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>bog laurel</td></tr><tr data-row-index="9" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="9" type="checkbox" class="hortis-dataTable-row-check"></td><td>Elymus violaceus</td><td>0.792</td><td>Historical</td><td>3</td><td></td><td>high wildrye</td></tr><tr data-row-index="10" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="10" type="checkbox" class="hortis-dataTable-row-check"></td><td>Poa lettermanii</td><td>0.775</td><td>Historical</td><td>4</td><td><span title="1 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>letterman's blue grass</td></tr><tr data-row-index="11" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="11" type="checkbox" class="hortis-dataTable-row-check"></td><td>Draba stenoloba</td><td>0.749</td><td>Historical</td><td>6</td><td><span title="2 of 6 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>Alaska draba</td></tr><tr data-row-index="12" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="12" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex pyrenaica</td><td>0.749</td><td>Historical</td><td>6</td><td><span title="2 of 6 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>Pyrenean sedge</td></tr><tr data-row-index="13" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="13" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex preslii</td><td>0.706</td><td>Historical</td><td>5</td><td><span title="2 of 5 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>Presl's sedge</td></tr><tr data-row-index="14" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="14" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex illota</td><td>0.699</td><td>Historical</td><td>6</td><td><span title="1 of 6 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>sheep sedge</td></tr><tr data-row-index="15" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="15" type="checkbox" class="hortis-dataTable-row-check"></td><td>Cherleria obtusiloba</td><td>0.683</td><td>Historical</td><td>1</td><td></td><td>alpine sandwort</td></tr><tr data-row-index="16" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="16" type="checkbox" class="hortis-dataTable-row-check"></td><td>Luzula spicata</td><td>0.683</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>spiked woodrush</td></tr><tr data-row-index="17" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="17" type="checkbox" class="hortis-dataTable-row-check"></td><td>Pleuropogon refractus</td><td>0.683</td><td>Historical</td><td>5</td><td><span title="1 of 5 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>nodding semaphore grass</td></tr><tr data-row-index="18" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="18" type="checkbox" class="hortis-dataTable-row-check"></td><td>Draba albertina</td><td>0.683</td><td>Historical</td><td>1</td><td></td><td>slender draba</td></tr><tr data-row-index="19" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="19" type="checkbox" class="hortis-dataTable-row-check"></td><td>Poa paucispicula</td><td>0.682</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Alaska bluegrass</td></tr><tr data-row-index="20" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="20" type="checkbox" class="hortis-dataTable-row-check"></td><td>Viola affinis</td><td>0.676</td><td>Historical</td><td>1</td><td></td><td>Le Conte's violet</td></tr><tr data-row-index="21" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="21" type="checkbox" class="hortis-dataTable-row-check"></td><td>Senecio lugens</td><td>0.676</td><td>Historical</td><td>1</td><td></td><td>black-tip groundsel</td></tr><tr data-row-index="22" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="22" type="checkbox" class="hortis-dataTable-row-check"></td><td>Taraxacum alaskanum</td><td>0.676</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Alaska dandelion</td></tr><tr data-row-index="23" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="23" type="checkbox" class="hortis-dataTable-row-check"></td><td>Epilobium clavatum</td><td>0.67</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>clavate-fruit willowherb</td></tr><tr data-row-index="24" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="24" type="checkbox" class="hortis-dataTable-row-check"></td><td>Lappula occidentalis</td><td>0.657</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>flatspine stickseed</td></tr><tr data-row-index="25" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="25" type="checkbox" class="hortis-dataTable-row-check"></td><td>Potentilla uniflora</td><td>0.657</td><td>Historical</td><td>1</td><td></td><td>one-flower cinquefoil</td></tr><tr data-row-index="26" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="26" type="checkbox" class="hortis-dataTable-row-check"></td><td>Juncus supiniformis</td><td>0.651</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>hair-leaved rush</td></tr><tr data-row-index="27" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="27" type="checkbox" class="hortis-dataTable-row-check"></td><td>Melampyrum lineare</td><td>0.651</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>narrowleaf cow wheat</td></tr><tr data-row-index="28" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="28" type="checkbox" class="hortis-dataTable-row-check"></td><td>Callitriche heterophylla var. heterophylla</td><td>0.651</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>northern water-starwort</td></tr><tr data-row-index="29" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="29" type="checkbox" class="hortis-dataTable-row-check"></td><td>Veronica alpina</td><td>0.651</td><td>Historical</td><td>1</td><td></td><td>alpine speedwell</td></tr><tr data-row-index="30" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="30" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex albonigra</td><td>0.651</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>black-and-white sedge</td></tr><tr data-row-index="31" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="31" type="checkbox" class="hortis-dataTable-row-check"></td><td>Festuca saximontana var. purpusiana</td><td>0.648</td><td>Historical</td><td>4</td><td></td><td>Rocky Mountain fescue</td></tr><tr data-row-index="32" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="32" type="checkbox" class="hortis-dataTable-row-check"></td><td>Cassiope tetragona</td><td>0.593</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Arctic bell-heather</td></tr><tr data-row-index="33" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="33" type="checkbox" class="hortis-dataTable-row-check"></td><td>Stellaria crassifolia</td><td>0.581</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>fleshy stitchwort</td></tr><tr data-row-index="34" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="34" type="checkbox" class="hortis-dataTable-row-check"></td><td>Gentiana glauca</td><td>0.581</td><td>Historical</td><td>3</td><td><span title="2 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>glaucous gentian</td></tr><tr data-row-index="35" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="35" type="checkbox" class="hortis-dataTable-row-check"></td><td>Festuca brachyphylla</td><td>0.575</td><td>Historical</td><td>3</td><td><span title="2 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>shortleaf fescue</td></tr><tr data-row-index="36" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="36" type="checkbox" class="hortis-dataTable-row-check"></td><td>Luzula wahlenbergii</td><td>0.555</td><td>Historical</td><td>3</td><td></td><td>Wahlenberg's woodrush</td></tr><tr data-row-index="37" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="37" type="checkbox" class="hortis-dataTable-row-check"></td><td>Antennaria alpina</td><td>0.555</td><td>Historical</td><td>4</td><td><span title="2 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>alpine pussytoes</td></tr><tr data-row-index="38" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="38" type="checkbox" class="hortis-dataTable-row-check"></td><td>Poa stenantha</td><td>0.534</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>narrow-flower bluegrass</td></tr><tr data-row-index="39" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="39" type="checkbox" class="hortis-dataTable-row-check"></td><td>Bromus marginatus</td><td>0.534</td><td>Historical</td><td>1</td><td></td><td>mountain brome</td></tr><tr data-row-index="40" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="40" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex foenea</td><td>0.525</td><td>Historical</td><td>4</td><td><span title="1 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>straw sedge</td></tr><tr data-row-index="41" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="41" type="checkbox" class="hortis-dataTable-row-check"></td><td>Micranthes rufidula</td><td>0.513</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>rustyhair saxifrage</td></tr><tr data-row-index="42" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="42" type="checkbox" class="hortis-dataTable-row-check"></td><td>Rorippa curvipes</td><td>0.502</td><td>Historical</td><td>1</td><td></td><td>Rocky Mountain yellowcress</td></tr><tr data-row-index="43" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="43" type="checkbox" class="hortis-dataTable-row-check"></td><td>Botrypus virginianus</td><td>0.488</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>rattlesnake fern</td></tr><tr data-row-index="44" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="44" type="checkbox" class="hortis-dataTable-row-check"></td><td>Eriocoma hymenoides</td><td>0.487</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>sand ricegrass</td></tr><tr data-row-index="45" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="45" type="checkbox" class="hortis-dataTable-row-check"></td><td>Castilleja parviflora var. parviflora</td><td>0.481</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>small-flowered paintbrush</td></tr><tr data-row-index="46" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="46" type="checkbox" class="hortis-dataTable-row-check"></td><td>Calamagrostis purpurea</td><td>0.475</td><td>Historical</td><td>4</td><td><span title="2 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>Scandinavian small-reed</td></tr><tr data-row-index="47" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="47" type="checkbox" class="hortis-dataTable-row-check"></td><td>Agoseris glauca</td><td>0.473</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>pale agoseris</td></tr><tr data-row-index="48" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="48" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex garberi</td><td>0.465</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>elk sedge</td></tr><tr data-row-index="49" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="49" type="checkbox" class="hortis-dataTable-row-check"></td><td>Stellaria calycantha</td><td>0.455</td><td>Historical</td><td>9</td><td><span title="1 of 9 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>northern starwort</td></tr><tr data-row-index="50" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="50" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex bolanderi</td><td>0.455</td><td>Historical</td><td>1</td><td></td><td>Bolander's sedge</td></tr><tr data-row-index="51" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="51" type="checkbox" class="hortis-dataTable-row-check"></td><td>Erigeron glabellus var. pubescens</td><td>0.439</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>quantum fleabane</td></tr><tr data-row-index="52" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="52" type="checkbox" class="hortis-dataTable-row-check"></td><td>Isoetes occidentalis</td><td>0.434</td><td>Historical</td><td>4</td><td><span title="1 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>western quillwort</td></tr><tr data-row-index="53" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="53" type="checkbox" class="hortis-dataTable-row-check"></td><td>Carex microptera</td><td>0.434</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>small-winged sedge</td></tr><tr data-row-index="54" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="54" type="checkbox" class="hortis-dataTable-row-check"></td><td>Elymus hirsutus</td><td>0.424</td><td>Historical</td><td>4</td><td><span title="2 of 4 records have no coordinates" class="mxcw-georef-flag">⚠ 2</span></td><td>boreal wild rye</td></tr><tr data-row-index="55" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="55" type="checkbox" class="hortis-dataTable-row-check"></td><td>Arnica gracilis</td><td>0.412</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>slender leopardbane</td></tr><tr data-row-index="56" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="56" type="checkbox" class="hortis-dataTable-row-check"></td><td>Erigeron aureus</td><td>0.412</td><td>Historical</td><td>1</td><td><span title="1 of 1 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>alpine yellow fleabane</td></tr><tr data-row-index="57" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="57" type="checkbox" class="hortis-dataTable-row-check"></td><td>Montia diffusa</td><td>0.407</td><td>Historical</td><td>2</td><td><span title="1 of 2 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>diffuse montia</td></tr><tr data-row-index="58" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="58" type="checkbox" class="hortis-dataTable-row-check"></td><td>Deschampsia elongata</td><td>0.403</td><td>Historical</td><td>3</td><td><span title="3 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 3</span></td><td>slender hairgrass</td></tr><tr data-row-index="59" class="hortis-dataTable-selectable-row"><td class="hortis-dataTable-select-cell"><input data-row-index="59" type="checkbox" class="hortis-dataTable-row-check"></td><td>Lepidium virginicum ssp. menziesii</td><td>0.403</td><td>Historical</td><td>3</td><td><span title="1 of 3 records have no coordinates" class="mxcw-georef-flag">⚠ 1</span></td><td>Menzies' pepperweed</td></tr><tr style="height:29786px" class="hortis-dataTable-spacer"><td colspan="7"></td></tr></tbody></table></div><div class="hortis-dataTable-pagination"><span class="hortis-dataTable-pageInfo">1–20 of 1184</span><div class="hortis-dataTable-pageControls"><button disabled data-move="start">Start</button><button disabled data-move="prev">← Prev</button><button data-move="next">Next →</button><button data-move="end">End</button></div></div></div></div></div></div></div></div></div>
       <footer class="hextra-footer hx-bg-gray-100 hx-pb-[env(safe-area-inset-bottom)] dark:hx-bg-neutral-900 print:hx-bg-transparent"><div class="hextra-custom-footer hx-max-w-screen-xl hx-pl-[max(env(safe-area-inset-left),1.5rem)] hx-pr-[max(env(safe-area-inset-right),1.5rem)] hx-text-gray-600 dark:hx-text-gray-400"></div><div class="imerss-copyright">
         IMERSS · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>
       </div></footer>

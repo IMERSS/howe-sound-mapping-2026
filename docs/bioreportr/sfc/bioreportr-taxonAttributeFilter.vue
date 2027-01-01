@@ -19,6 +19,8 @@
 //                 a value chosen in either being chosen in both
 //   paneValues  - optionally, the values to which it is fixed on a pane, by the pane's key, e.g. {Protected: ["native"]}
 //                 for a pane which assesses only the native flora - applied there, and not shown
+//   listFilter  - optionally, the urlKey and urlCodec of the extirpation risk pane's filter of the record, for one which
+//                 holds a state of its own there, e.g. to open on the native flora - see bioreportr-solowTaxa.vue
 // No value chosen leaves the records unfiltered. A taxon kept off the checklist is filtered by its attributes as any
 // other - see bioreportr.checklistStatusFilter
 fluid.def("bioreportr.taxonAttributeFilter", {

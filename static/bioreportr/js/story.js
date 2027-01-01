@@ -1504,7 +1504,7 @@ bioreportr.share.plantsShown = function (storyPage) {
 };
 
 // The keys of the hash which select no records by themselves
-bioreportr.share.paneKeys = ["pane", "gallery", "ep", "radius", "taxon", "plant", "record"];
+bioreportr.share.paneKeys = ["pane", "gallery", "ep", "introduction", "radius", "taxon", "plant", "record"];
 
 /**
  * The file of the page standing for what the story page shows when it is shared, so that the site it is shared on
@@ -1532,7 +1532,8 @@ bioreportr.share.file = function (storyPage, hash) {
         selection = bioreportr.share.representative(events.filter(event => event.year === latest).map(({taxon}) => ({row: rowById[taxon.id], records: 1})));
     } else if (paneKey === "Solow") {
         // The plants of the list stand in its order, the likeliest lost first
-        const shown = hash.ep || hash.provincial_concern ? read(storyPage.solowTaxa.taxaTable.displayRows) : [];
+        const keys = ["ep", ...read(storyPage.taxaFilterRecords).map(bioreportr.solowTaxa.urlKey)];
+        const shown = keys.some(key => hash[key]) ? read(storyPage.solowTaxa.taxaTable.displayRows) : [];
         const first = shown.find(bioreportr.share.hasOpenPhoto);
         selection = first && `selection-${first.id}.html`;
     } else if ((storyPage.activePane?.visibleFilters || hash.year) && Object.keys(hash).some(key => hortis.isValue(hash[key]) && !bioreportr.share.paneKeys.includes(key))) {
