@@ -213,7 +213,16 @@ bioreportr.georefNote = function (rows) {
     return message && `<div class="mxcw-georef-note">\u26A0 ${message}</div>`;
 };
 
-bioreportr.eventDay = eventDate => String(eventDate ?? "").substring(0, 10);
+/**
+ * Write the date of a record without its time, as fully as it was given, e.g. "1967-07-18", "1914-08" or "1915" - of a
+ * period, both its ends if they differ, e.g. "1961/1962".
+ * @param {String} eventDate - The date, in the ISO 8601 form of Darwin Core
+ * @return {String} The date, empty if there is none
+ */
+bioreportr.eventDay = function (eventDate) {
+    const [first, last] = String(eventDate ?? "").split("/").map(part => part.substring(0, 10));
+    return last && last !== first && /^\d{4}/.test(last) ? `${first}/${last}` : first;
+};
 
 /**
  * Cluster observations into populations - each observation lies within the radius of another of its population.

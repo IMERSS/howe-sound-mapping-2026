@@ -46,7 +46,7 @@ fluid.def("bioreportr.atlasPanel", {
     checklistTaxon: "$compute:bioreportr.atlas.resolveTaxon({self}.taxa.rowById, {self}.checklist.search.filterState)",
     // Drawn from every record, so that a taxon kept off the checklist, chosen through the Checklist status filter, shows
     // its own - see bioreportr.checklistStatusFilter
-    atlasRecords: "$compute:bioreportr.atlas.taxonRecords({self}.pkg, {self}.everyObs, {self}.checklistTaxon, {self}.sightingPredicates)",
+    atlasRecords: "$compute:bioreportr.atlas.taxonRecords({self}.pkg, {self}.everyObs, {self}.checklistTaxon, {self}.sightingPredicates, {self}.datesInFull)",
     atlasPanelMarkup: `$compute:bioreportr.atlas.panelMarkup({self}.checklistTaxon, {self}.atlasRecords,
         {self}.curation.historyById, {self}.curationHistorySources, {self}.curation.byTaxon, {self}.recordAnnotations, atlas, {self}.statusLabels)`,
     // Clicks within the panel - its invitation to add a note
@@ -58,7 +58,8 @@ fluid.def("bioreportr.atlasPanel", {
     taxonPanelPanes: ["Status", "Curation"],
     taxonPanelVisible: "$compute:bioreportr.atlas.panelVisible({self}.taxonPanel.markup, {self}.activePaneKey, {self}.taxonPanelPanes)",
     // The extirpation risk pane shows the same panel of its chosen plant, with its regional EP
-    solowDatedObs: "$compute:bioreportr.atlas.datedObsOfTaxon({self}.pkg, {self}.solowTaxa.selectedTaxon, {self}.sightingPredicates)",
+    solowSightings: "$compute:bioreportr.atlas.datedObsOfTaxon({self}.pkg, {self}.solowTaxa.selectedTaxon, {self}.sightingPredicates)",
+    solowDatedObs: "$compute:bioreportr.recordsInFull({self}.pkg, {self}.solowSightings, {self}.datesInFull)",
     // The populations mapped by the extirpation risk pane are drawn from dated sightings alone, since an undated record
     // gives no time of sighting for its population's EP - the records table still lists every record
     solowEPObs: "$compute:bioreportr.atlas.datedObsOfTaxon({self}.pkg, {self}.solowTaxa.selectedTaxon, {self}.sightingPredicates, {self}.recordAnnotations)",
@@ -702,7 +703,8 @@ bioreportr.atlas.history = function (records, thisYear = new Date().getFullYear(
     }
     const months = new Array(12).fill(0);
     records.forEach(record => {
-        const [year, month] = String(record.eventDate).split("-").map(Number);
+        // A record of a period, e.g. "1961/1962", is counted where it began
+        const [year, month] = String(record.eventDate).split("/")[0].split("-").map(Number);
         const index = Math.floor((year - first) / 10);
         if (index >= 0 && index < decades.length) {
             ++decades[index].count;

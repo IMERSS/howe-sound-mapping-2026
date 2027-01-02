@@ -52,7 +52,7 @@ fluid.def("bioreportr.protectedAreas", {
     shown: "$effect:bioreportr.protectedAreas.showSelection({storyPage}.selectedRegion, {self}.baseRegion, {self}.active, {global})",
     // The plant chosen in the checklist, with its records within the selected region, shown in a smaller panel beside
     // the chart, in place of the atlas's
-    regionRecords: "$compute:bioreportr.atlas.taxonRecords({storyPage}.pkg, {storyPage}.finalFilteredObs, {storyPage}.checklistTaxon, {storyPage}.sightingPredicates)",
+    regionRecords: "$compute:bioreportr.atlas.taxonRecords({storyPage}.pkg, {storyPage}.finalFilteredObs, {storyPage}.checklistTaxon, {storyPage}.sightingPredicates, {storyPage}.datesInFull)",
     panelMarkup: "$compute:bioreportr.protectedAreas.panelMarkup({storyPage}.checklistTaxon, {self}.regionRecords, {storyPage}.selectedRegion, {storyPage}.statusLabels)",
     // The native species reported in no protected area, and the ids of the native species, those of conservation
     // concern and those reported within a KBA - see bioreportr.protectedAreas.regionFilter

@@ -885,6 +885,52 @@ bioreportr.formatCount = count => String(count);
 
 bioreportr.year = eventDate => String(eventDate ?? "").substring(0, 4);
 
+/**
+ * Write out the date of a record as fully as it was given, e.g. "July 18, 1967", "August 1914" or "1915" - of a period,
+ * its first and last years if they differ, or else the date on which it began.
+ * @param {String} eventDate - The date, in the ISO 8601 form of Darwin Core
+ * @return {String} The date, empty if there is none
+ */
+bioreportr.dateText = function (eventDate) {
+    const [first, last] = String(eventDate ?? "").split("/");
+    const [, year, month, day] = /^(\d{4})(?:-(\d\d))?(?:-(\d\d))?/.exec(first) || [];
+    const lastYear = /^\d{4}(?!\d)/.exec(last || "")?.[0];
+    return !year ? "" : lastYear && lastYear !== year ? `${year}\u2013${lastYear}` : !month ? year :
+        new Date(Date.UTC(year, month - 1, day || 1)).toLocaleDateString("en-CA",
+            {year: "numeric", month: "long", day: day && "numeric", timeZone: "UTC"});
+};
+
+/**
+ * Load the dates of the records in full once the page is shown, so that its first display doesn't wait for them. Until
+ * then, a date known only to its year or month reads as the first day of it - see `detailed` of hortis.dataLoader.
+ * @param {bioreportr.storyPage} storyPage - The story page, whose package is read within, so that nothing is loaded early
+ * @param {Boolean} revealed - Whether the page is shown
+ * @return {VizPackage|null} The package with its details, or `null` until the page is shown
+ */
+bioreportr.storyPage.loadDates = (storyPage, revealed) => revealed ? storyPage.dataLoader.detailed : null;
+
+bioreportr.storyPage.markDatesInFull = function (storyPage, detailed) {
+    if (detailed) {
+        storyPage.datesInFull = true;
+    }
+};
+
+/**
+ * Read a taxon's records again once their dates are held in full, leaving those drawn on the map as they are.
+ * @param {VizPackage} pkg - The data package
+ * @param {Object[]} rows - The records
+ * @param {Boolean} datesInFull - Whether their dates are held in full
+ * @return {Object[]} The records
+ */
+bioreportr.recordsInFull = (pkg, rows, datesInFull) => datesInFull ?
+    hortis.qdl.rowObjects(fluid.unwrapProxy(pkg).tables.obs, rows.map(row => row[hortis.qdl.rowIndexSymbol])) : rows;
+
+// The values of the card of a record on the map - as hortis.libreMap.obsTooltipValues, but with its date alone, without its time
+bioreportr.obsTooltipValues = (row, rowById) => ({
+    ...hortis.libreMap.obsTooltipValues(row, rowById),
+    eventDate: bioreportr.eventDay(row.eventDate) || "Unknown"
+});
+
 bioreportr.obsDateComparator = (a, b) => a.eventDate < b.eventDate ? -1 : a.eventDate > b.eventDate ? 1 : 0;
 
 bioreportr.tip.heading = text => `<div class="mxcw-tip-heading">${text}</div>`;

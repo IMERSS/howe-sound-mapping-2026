@@ -137,17 +137,6 @@ bioreportr.traces.buildEvents = function (taxaRows, byTaxon, statusById, recentY
 };
 
 /**
- * Format the date of a record in full, or as its year alone if it has no day.
- * @param {String} eventDate - The date of the record
- * @return {String} The formatted date
- */
-bioreportr.traces.formatDate = function (eventDate) {
-    const [year, month, day] = eventDate.substring(0, 10).split("-").map(Number);
-    return day ? new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-CA", {year: "numeric", month: "long", day: "numeric", timeZone: "UTC"}) :
-        String(year);
-};
-
-/**
  * Render the card shown on hovering over a marker, with a space for its photo.
  * @param {TraceEvent} event - The event of the marker
  * @param {Number} recentYear - The year from which a record counts as recent - the story's own, see
@@ -162,7 +151,7 @@ bioreportr.traces.renderCard = function (event, recentYear) {
     const place = record.locality ? `<div>${encode(record.locality)}</div>` : "";
     return `<div class="mxcw-trace-photo"></div><div class="mxcw-trace-kind" data-kind="${kind}">${bioreportr.traces.icon(kind)}${bioreportr.traces.kinds[kind].label}</div>
         <div class="mxcw-trace-name">${encode(taxon.scientificName)}</div>${common}
-        <div>${bioreportr.traces.formatDate(record.eventDate)}${recorder ? ", " + encode(recorder) : ""}</div>${place}
+        <div>${bioreportr.dateText(record.eventDate)}${recorder ? ", " + encode(recorder) : ""}</div>${place}
         <div class="mxcw-trace-significance">${bioreportr.traces.kinds[kind].significance.replace("%recentYear", recentYear)}</div>
         <div class="mxcw-trace-action">Find this plant &rarr;</div>`;
 };
@@ -317,7 +306,9 @@ bioreportr.traces.showCard = function (state, event, element) {
     const {card} = state.overlay, {innerWidth, innerHeight} = state.window;
     bioreportr.traces.cancelHide(state);
     bioreportr.traces.holdMarker(state, element);
-    card.innerHTML = bioreportr.traces.renderCard(event, state.storyPage.recentYear);
+    // The record is read again, since its date may have been held in full only since the timeline was built
+    const record = state.storyPage.byTaxon.rowOf(event.record[hortis.qdl.rowIndexSymbol]);
+    card.innerHTML = bioreportr.traces.renderCard({...event, record}, state.storyPage.recentYear);
     card.classList.add("mxcw-trace-card-visible");
     const anchor = element.getBoundingClientRect(), box = card.getBoundingClientRect();
     // Close beside the marker, so that the pointer can cross to the card before it hides

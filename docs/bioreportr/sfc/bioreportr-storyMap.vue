@@ -50,6 +50,14 @@ fluid.def("bioreportr.storyMap", {
             renderTooltip: "$method:bioreportr.cellTooltip.render({libreMap}.obsQuantiser.grid, {vizLoader}.taxa.rowById, {0}:cellId)"
         }
     },
+    // The card of a record shows its date without its time
+    obsTooltipValues: "bioreportr.obsTooltipValues",
+    recordSelector: {
+        $component: {
+            // The records are read again once their dates are held in full - see bioreportr.storyPage.loadDates
+            recordIndex: "$compute:hortis.libreMap.recordIndex({vizLoader}.pkg, {self}.idField, {storyPage}.datesInFull)"
+        }
+    },
     // The map's own test for having loaded may miss it - see bioreportr.storyMap.whenLoaded
     readyMap: {
         $effect: [{

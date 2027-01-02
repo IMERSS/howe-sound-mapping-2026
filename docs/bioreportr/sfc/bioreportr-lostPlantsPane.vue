@@ -1,4 +1,5 @@
 <fluid-import src="bioreportr-atlasPanel.vue"></fluid-import>
+<fluid-import src="bioreportr-list.vue"></fluid-import>
 <script src="../js/story.js"></script>
 <script>
 "use strict";
@@ -120,13 +121,15 @@ bioreportr.lostPlants.loadExcluded = function (file) {
 /**
  * Select the plants of each gallery once the pane is first shown - until then there are none. The members of the story
  * page and the pane are read within, rather than as arguments, so that none of them is derived until the pane is shown.
+ * The package is read with its details, which hold the date of a record in full - without them, one known only to its year
+ * or month reads as the first day of it.
  * @param {bioreportr.storyPage} storyPage - The story page
  * @param {bioreportr.lostPlants} that - The pane's component
  * @param {Object<String, Boolean>} activatedPanes - The panes which have been shown
  * @return {Object<String, Object[]>} The plants of each gallery - see bioreportr.lostPlants.select
  */
 bioreportr.lostPlants.plantsOnceShown = (storyPage, that, activatedPanes) => activatedPanes.LostPlants ?
-    bioreportr.lostPlants.select(storyPage.taxa.allRows, storyPage.pkg, that, storyPage.recordAnnotations, storyPage.statusById,
+    bioreportr.lostPlants.select(storyPage.taxa.allRows, storyPage.dataLoader.detailed, that, storyPage.recordAnnotations, storyPage.statusById,
         storyPage.sightingPredicates, that.galleries, that.excluded, that.rediscovered) : {};
 
 /**
@@ -148,26 +151,38 @@ bioreportr.lostPlants.plantsOnceShown = (storyPage, that, activatedPanes) => act
  * @param {Object[]} excluded - The taxa kept off the list - see bioreportr.lostPlants.loadExcluded
  * @param {Object[]} [rediscovered] - The lost plants found again - see scripts/prepare_rediscovered.R
  * @return {Object<String, Object[]>} The plants of each gallery, by its key, each with members `taxon`, `nRecords`,
- * `nUnmapped` and `lastRecorded`, for an excluded taxon `excluded`, its row, and for a plant found again `found`, its row
+ * `nUnmapped` and `lastRecord`, the latest of its records, with at least its `eventDate`, or null if it has none, for an
+ * excluded taxon `excluded`, its row, and for a plant found again `found`, its row
  */
 bioreportr.lostPlants.select = function (taxaRows, pkg, options, annotations, statusById, sightingPredicates, galleries, excluded, rediscovered) {
-    // The sightings of each taxon counted towards EP, how many of them can't be mapped, and the year of the last - by one
+    // The sightings of each taxon counted towards EP, how many of them can't be mapped, and the last - by one
     // query grouping them by taxon
-    const year = {year: "eventDate"};
     const unmapped = {not: {all: bioreportr.coordinatePredicates}};
     const result = hortis.query(pkg, {
         from: "obs",
         where: [...bioreportr.notExcludedFromEPPredicates(fluid.unwrapProxy(annotations)), ...fluid.makeArray(fluid.unwrapProxy(sightingPredicates))],
         groupBy: ["iNaturalistTaxonId"],
-        measures: {nRecords: {count: true}, nUnmapped: {count: true, filter: [unmapped]}, lastRecorded: {max: year}}
+        measures: {nRecords: {count: true}, nUnmapped: {count: true, filter: [unmapped]}, rows: {rows: true}}
     });
     const sightings = new Map();
+    const obs = fluid.unwrapProxy(pkg).tables.obs;
     for (let g = 0; g < result.groups; ++g) {
+        const last = bioreportr.list.lastRow(obs, result.measures.rows, g);
         sightings.set(String(result.keys.iNaturalistTaxonId[g]), {
-            nRecords: result.measures.nRecords[g], nUnmapped: result.measures.nUnmapped[g], lastRecorded: result.measures.lastRecorded[g]
+            nRecords: result.measures.nRecords[g], nUnmapped: result.measures.nUnmapped[g], lastRecord: last === -1 ? null : hortis.qdl.rowObject(obs, last)
         });
     }
-    const withSightings = taxon => ({taxon, ...(sightings.get(taxon.id) || {nRecords: 0, nUnmapped: 0, lastRecorded: NaN})});
+    // The last of all the records of each taxon kept off the list, among them those not counted as sightings, e.g. as planted
+    const all = hortis.query(pkg, {from: "obs", groupBy: ["iNaturalistTaxonId"], measures: {rows: {rows: true}}});
+    const excludedIds = new Set((excluded || []).map(row => String(row.id)));
+    const lastById = new Map();
+    for (let g = 0; g < all.groups; ++g) {
+        const id = String(all.keys.iNaturalistTaxonId[g]);
+        if (excludedIds.has(id)) {
+            lastById.set(id, hortis.qdl.rowObject(obs, bioreportr.list.lastRow(obs, all.measures.rows, g)));
+        }
+    }
+    const withSightings = taxon => ({taxon, ...(sightings.get(taxon.id) || {nRecords: 0, nUnmapped: 0, lastRecord: null})});
     const ofStatus = status => taxaRows
         .filter(taxon => taxon.inSummary && taxon.introduction_status === "native" && statusById[taxon.id] === status)
         .map(withSightings);
@@ -178,7 +193,8 @@ bioreportr.lostPlants.select = function (taxaRows, pkg, options, annotations, st
     const taxonById = new Map(taxaRows.map(taxon => [String(taxon.id), taxon]));
     const ofGroup = group => (excluded || []).filter(row => fluid.makeArray(group).includes(row.group)).map(row => ({
         taxon: {id: row.id, scientificName: row.scientificName, commonName: row.commonName},
-        nRecords: +row.n_records || 0, nUnmapped: 0, lastRecorded: parseInt(row.last_record_date, 10), excluded: row
+        nRecords: +row.n_records || 0, nUnmapped: 0, excluded: row,
+        lastRecord: bioreportr.lostPlants.lastOfExcluded(row, lastById.get(String(row.id)))
     }));
     return fluid.transform(galleries, ({status, group, order}, key) => {
         const plants = group ? ofGroup(group) : ofStatus(status);
@@ -232,6 +248,40 @@ bioreportr.lostPlants.confidenceLabel = excluded => excluded?.confidence ? `${ex
     excluded?.group === "unlisted" ? "not yet scored" : "";
 
 /**
+ * The last record of a taxon kept off the list - that held by the site, unless the row of the taxon gives a later date, as
+ * it does when it counts records which the site holds under another name, whose recorder is then not known.
+ * @param {Object} row - The row of the taxon - see bioreportr.lostPlants.loadExcluded
+ * @param {Object} [record] - The last of its records held by the site, if it holds any
+ * @return {Object} The record, with at least its `eventDate`
+ */
+bioreportr.lostPlants.lastOfExcluded = function (row, record) {
+    const day = date => String(date ?? "").substring(0, 10);
+    return record && day(record.eventDate) >= day(row.last_record_date) ? record : {eventDate: row.last_record_date};
+};
+
+/**
+ * Name the recorders of a record, e.g. "Adolf Ceska and Oldriska Ceska" - one given surname first is turned about.
+ * @param {Object} record - The record
+ * @return {String} The recorders, empty if they aren't known
+ */
+bioreportr.lostPlants.recorderText = function (record) {
+    const names = String(record.recordedBy ?? "").split(/[;|]/).map(name => name.trim().replace(/^([^\s,]+),\s*([^\s,]+(?: [^\s,]+){0,2})$/, "$2 $1"))
+        .filter(name => name && !/^(unknown|anonymous|n\/?a)$/i.test(name));
+    return names.length > 1 ? names.slice(0, -1).join(", ") + " and " + fluid.peek(names) : names[0] || "";
+};
+
+/**
+ * When a plant was last recorded, and by whom, so far as its last record gives either.
+ * @param {Object} plant - A plant as selected by `bioreportr.lostPlants.select`
+ * @return {String[]} The date and the recorders, as two lines, or whichever of them is known
+ */
+bioreportr.lostPlants.lastRecordedLines = function ({lastRecord}) {
+    const date = lastRecord ? bioreportr.dateText(lastRecord.eventDate) : "";
+    const recorder = lastRecord ? bioreportr.lostPlants.recorderText(lastRecord) : "";
+    return [date && `Last recorded ${date}`, recorder && (date ? `by ${recorder}` : `Recorded by ${recorder}, undated`)].filter(Boolean);
+};
+
+/**
  * Render one plant of the gallery, as a card which turns over to show its curatorial notes.
  * @param {Object} plant - A plant as selected by `bioreportr.lostPlants.select`
  * @param {Object} [photo] - Its photo record from the iNaturalist API - a plant with no openly licensed photo is shown
@@ -241,7 +291,8 @@ bioreportr.lostPlants.confidenceLabel = excluded => excluded?.confidence ? `${ex
 bioreportr.lostPlants.renderCard = function (plant, photo) {
     const encode = hortis.dataTable.encode;
     const name = encode(plant.taxon.scientificName);
-    const details = [plant.taxon.commonName, plant.lastRecorded && "last recorded " + plant.lastRecorded].filter(Boolean).join(" · ");
+    const details = [plant.taxon.commonName, ...bioreportr.lostPlants.lastRecordedLines(plant)].filter(Boolean)
+        .map(line => `<span class="mxcw-lost-details">${encode(line)}</span>`).join("");
     const unmapped = !plant.excluded && plant.nRecords > 0 && plant.nUnmapped === plant.nRecords ? "<span class=\"mxcw-lost-unmapped\">⚠ no mapped records</span>" : "";
     const confidence = bioreportr.lostPlants.confidenceLabel(plant.excluded);
     // A lost plant found again is marked with a check over its photo, and when it was found
@@ -255,7 +306,7 @@ bioreportr.lostPlants.renderCard = function (plant, photo) {
         <button type="button" class="mxcw-lost-front" aria-expanded="false"${plant.found ? " title=\"Found again since the search began\"" : ""}>
             ${image}${found}
             <span class="mxcw-lost-name">${bioreportr.lostPlants.nameMarkup(plant.taxon.scientificName)}</span>
-            <span class="mxcw-lost-details">${encode(details)}</span>
+            ${details}
             ${foundLine}${reason}${unmapped}
             <span class="mxcw-lost-credit">${encode(credit)}</span>
         </button>
@@ -484,7 +535,7 @@ bioreportr.lostPlants.backMarkup = function (plant, {historyById, sources, byTax
     ] : [
         bioreportr.atlas.statusLabel(taxon.reportingStatus, statusLabels),
         plant.nRecords && plural(plant.nRecords, "record"),
-        !Number.isNaN(plant.lastRecorded) && "last seen " + plant.lastRecorded
+        bioreportr.lostPlants.lastRecordedLines(plant).join(" ")
     ]).filter(Boolean).map(fact => encode(String(fact))).join(" · ");
     const history = excluded?.group === "unlisted" ?
         "<p class=\"mxcw-curation-none\">Not yet reviewed.</p>" :

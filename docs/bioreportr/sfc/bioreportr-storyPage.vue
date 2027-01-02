@@ -251,8 +251,8 @@ fluid.def("bioreportr.storyPage", {
     obsTable: {
         $component: {
             $layers: "hortis.dataTable",
-            // The rows are read from the data package only as they are shown
-            rows: "$compute:hortis.selectionRowSource({vizLoader}.pkg, {vizLoader}.finalFilteredObs)",
+            // The rows are read from the data package only as they are shown, and again once their dates are held in full
+            rows: "$compute:hortis.selectionRowSource({vizLoader}.pkg, {vizLoader}.finalFilteredObs, {storyPage}.datesInFull)",
             columns: "{storyPage}.heldRecordColumns",
             // Clicking a record shows its marker alone on the map - see hortis.libreMap.recordSelector
             rowSelectable: true,
@@ -351,6 +351,8 @@ fluid.def("bioreportr.storyPage", {
         }
     },
     solowTaxonObs: "$compute:bioreportr.solowObsForTaxon({self}.pkg, {self}.solowTaxa.selectedTaxon)",
+    // The same records as they are listed, with their dates in full
+    solowListedObs: "$compute:bioreportr.recordsInFull({self}.pkg, {self}.solowTaxonObs, {self}.datesInFull)",
     // The annotations of records the project keeps, e.g. of planted populations, as a CSV file relative to the story page,
     // if it has any - records they suspend from the calculation of extirpation probability are left out of the populations
     recordAnnotationsFile: null,
@@ -372,7 +374,7 @@ fluid.def("bioreportr.storyPage", {
         $component: {
             $layers: "bioreportr.solowTaxonInfo",
             taxon: "{storyPage}.solowTaxa.selectedTaxon",
-            taxonObsRows: "{storyPage}.solowTaxonObs"
+            taxonObsRows: "{storyPage}.solowListedObs"
         }
     },
     solowHasTaxon: "$compute:hortis.isValue({self}.solowTaxa.selectedTaxon)",
@@ -389,7 +391,7 @@ fluid.def("bioreportr.storyPage", {
     solowRecordsTable: {
         $component: {
             $layers: "hortis.dataTable",
-            rows: "{storyPage}.solowTaxonObs",
+            rows: "{storyPage}.solowListedObs",
             columns: "$compute:bioreportr.withoutColumn({storyPage}.heldRecordColumns, scientificName)",
             sortable: true,
             sortColumn: "eventDate",
@@ -401,7 +403,7 @@ fluid.def("bioreportr.storyPage", {
     },
     solowRecordsCollapsed: true,
     toggleSolowRecords: "$method:bioreportr.storyPage.toggle({self}, solowRecordsCollapsed)",
-    downloadSolowRecords: "$method:bioreportr.storyPage.downloadTaxonObs({self}.solowTaxa.selectedTaxon, {self}.solowTaxonObs, {self}.regionIndirectionRows, {self}.darwinCoreTerms)",
+    downloadSolowRecords: "$method:bioreportr.storyPage.downloadTaxonObs({self}.solowTaxa.selectedTaxon, {self}.solowListedObs, {self}.regionIndirectionRows, {self}.darwinCoreTerms)",
     solowClusters: "$compute:bioreportr.solow.clusters({self}.solowEPObs, {self}.solowRadius.radius, {self}.solowParams)",
     solowMapLayer: {
         $component: {
@@ -456,6 +458,10 @@ fluid.def("bioreportr.storyPage", {
     revealed: false,
     reveal: "$effect:bioreportr.storyPage.reveal({self}, {self}.loaded, {self}.map.map, {global})",
     revealLater: "$effect:bioreportr.storyPage.revealLater({self}, {self}.loaded, {global})",
+    // Becomes true once the dates of the records are held in full - whatever shows a date refers to it, so as to read it again
+    datesInFull: false,
+    detailedPkg: "$compute:bioreportr.storyPage.loadDates({self}, {self}.revealed)",
+    markDatesInFull: "$effect:bioreportr.storyPage.markDatesInFull({self}, {self}.detailedPkg)",
     filtersCollapsed: true,
     // Closes the menu of any search box which opens while the box hasn't the focus - as each does when a taxon is
     // chosen otherwise than through it, e.g. in the checklist, whose name is then written into the box - see

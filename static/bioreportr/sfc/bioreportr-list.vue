@@ -126,6 +126,26 @@ bioreportr.list.title = function (that, storyPage) {
 };
 
 /**
+ * Find the last record of a group of records - the latest dated, or failing any date, the first catalogued.
+ * @param {Object} obs - The table of records
+ * @param {Object} rows - The `rows` measure of a query, with members `offsets` and `values`
+ * @param {Number} group - The index of the group
+ * @return {Number} The index of the record's row, or -1 if the group is empty
+ */
+bioreportr.list.lastRow = function (obs, {offsets, values}, group) {
+    const days = obs.columns.eventDate.days;
+    let last = -1, lastDay = -Infinity;
+    for (let i = offsets[group]; i < offsets[group + 1]; ++i) {
+        const day = days[values[i]];
+        if (last === -1 || day > lastDay) {
+            last = values[i];
+            lastDay = isNaN(day) ? lastDay : day;
+        }
+    }
+    return last;
+};
+
+/**
  * Summarise the records of each taxon of a selection, by one query grouping them by taxon: their number, how many have
  * coordinates, the years of the first and last, and the last record itself.
  * @param {VizPackage} pkg - The data package
@@ -142,19 +162,9 @@ bioreportr.list.stats = function (pkg, selection) {
             firstYear: {min: year}, lastYear: {max: year}, rows: {rows: true}
         }}, selection);
         const obs = fluid.unwrapProxy(pkg).tables.obs;
-        const days = obs.columns.eventDate.days;
-        const {offsets, values} = result.measures.rows;
         togo = new Map();
         for (let g = 0; g < result.groups; ++g) {
-            // The last record is the latest dated, or failing any date, the last catalogued
-            let last = -1, lastDay = -Infinity;
-            for (let i = offsets[g]; i < offsets[g + 1]; ++i) {
-                const day = days[values[i]];
-                if (last === -1 || day > lastDay) {
-                    last = values[i];
-                    lastDay = isNaN(day) ? lastDay : day;
-                }
-            }
+            const last = bioreportr.list.lastRow(obs, result.measures.rows, g);
             togo.set(String(result.keys.iNaturalistTaxonId[g]), {
                 records: result.measures.records[g], mapped: result.measures.mapped[g],
                 firstYear: result.measures.firstYear[g], lastYear: result.measures.lastYear[g],

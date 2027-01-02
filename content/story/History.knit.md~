@@ -6,6 +6,8 @@ knit: (function(input, ...) { source(here::here("R/knit_render.R"), local = TRUE
 paneHandlerLayers: ["reknitr.obsMapPaneHandler"]
 visibleGrid: true
 visibleObsTable: false
+# The taxon whose photo is shown when this pane is shared, e.g. on social media - see writeSharePages in storyBuild.js
+shareTaxon: 47543 # salmonberry
 ---
 
 ## History of collection activities within the region
